@@ -1933,7 +1933,7 @@ const mRighe=()=>{const f=mF(massa.f);const L=mVisibili();if(!L.length)return '<
   return L.map(g=>`<li><label class="mrow-l"><input type="checkbox" data-ms="${esc(g.n)}"${massa.sel.has(g.n)?' checked':''}> <span><b>${esc(g.n)}</b><small>${f?esc(f.t)+': '+(f.k==='_nasc'?(g.nascosto?'nascosto':'visibile'):f.k==='_base'?(g.base?'attività di base':'gioco'):(mVal(g,f).map(esc).join(', ')||'—')):''}</small></span></label></li>`).join('')};
 const aggApply=()=>{const b=$('mapply');if(b){b.disabled=!massa.sel.size;b.textContent=`Applica a ${massa.sel.size} ${massa.sel.size===1?'gioco':'giochi'}`}
   const h=$('mhid');if(h){const V=new Set(mVisibili().map(g=>g.n));const k=[...massa.sel].filter(n=>!V.has(n)).length;h.textContent=k?`Attenzione: ${k} ${k===1?'gioco selezionato non è visibile':'giochi selezionati non sono visibili'} con questa ricerca, ma ${k===1?'verrà modificato':'verranno modificati'} lo stesso.`:''}};
-const APP_URL='https://claude.ai/artifact/Dxa97DzeDokyDueDbWQeug', GUIDA_URL='https://claude.ai/artifact/3Y3KHnmbkzsxB2Yo8zCRp5';
+const APP_URL=FB_CFG?location.origin+location.pathname:'https://claude.ai/artifact/Dxa97DzeDokyDueDbWQeug', GUIDA_URL='https://claude.ai/artifact/3Y3KHnmbkzsxB2Yo8zCRp5';
 const testoInvito=u=>`Ciao ${u.nome.split(' ')[0]}! Fischio d'inizio: da oggi sei ufficialmente nella squadra di Ludarium! (Niente riscaldamento, promesso.)
 
 Ecco lo schema di gioco:
