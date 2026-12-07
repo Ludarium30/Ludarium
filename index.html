@@ -991,7 +991,7 @@ del.dx{color:#b3192b;text-decoration:line-through;text-decoration-thickness:2px;
 .simt{margin:0;font-weight:700}.simnota{margin:0 0 6px}
 #cmpsheet{z-index:30}#cmpsheet .form{max-width:980px}
 .cmpgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.cmpcol{border:1px solid var(--line);border-radius:14px;padding:12px;background:var(--card)}.cmpcol h3{margin:0 0 6px;font-size:1.05em}.cmpcol h4{margin:10px 0 2px;font-size:.9em;color:var(--soft)}.cmpcol p{margin:0;line-height:1.45}
-.cmpcol mark{background:#ffe9a8;color:inherit;border-radius:3px;padding:0 1px}
+.cmpcol mark{background:#ffe9a8;color:#1b2233;border-radius:3px;padding:0 1px}
 @media (max-width:700px){.cmpgrid{grid-template-columns:1fr}}
 .simp{list-style:none;padding:0;margin:0}.simp li{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}.simp li b{flex:1 1 260px}
 details>summary{min-height:44px;box-sizing:border-box}.riep .lnk{min-width:44px;min-height:44px}
@@ -1017,6 +1017,33 @@ details>summary{min-height:44px;box-sizing:border-box}.riep .lnk{min-width:44px;
 .lzsvb select{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:16px}
 .lzsvb:focus-within{outline:3px solid #f2a07b;outline-offset:3px}
 .ipad,.ipad body,.ipad *{touch-action:manipulation}
+.stelle.s10{display:grid;grid-template-columns:repeat(10,minmax(0,44px));gap:2px;max-width:460px}
+.stelle.s10 .stella{width:100%;min-width:0}.stelle.s10 .stella svg{width:min(30px,100%);height:auto}
+@media(max-width:480px){.stelle.s10{grid-template-columns:repeat(5,44px);gap:4px 6px}}
+.mioV{color:var(--ink)}
+.legbox{margin:18px 0 6px;padding:14px 16px;border-radius:14px;background:var(--blueb);border:1px solid #cdd9fb;border:1px solid light-dark(#cdd9fb,#2c3d6b)}
+.legbox h4{margin:0 0 6px;font-size:16px;color:var(--blue)}
+.legl{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px}
+.legc{display:inline-flex;align-items:center;gap:2px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:2px 4px 2px 14px;min-height:44px}
+.legc .lnk{border:0;background:none;color:var(--blue);font:inherit;font-weight:700;cursor:pointer;text-align:left;padding:8px 6px 8px 0}
+.legx{width:36px;height:36px;border:0;border-radius:50%;background:var(--tint);color:var(--soft);font-size:18px;cursor:pointer}
+.legq{width:100%;font:inherit;font-size:16px;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--tint);color:var(--ink);margin:0 0 10px}
+.legres{list-style:none;margin:0;padding:0;max-height:min(50vh,420px);overflow-y:auto}
+.legres button{display:flex;flex-direction:column;align-items:flex-start;width:100%;text-align:left;padding:12px;min-height:48px;border:0;border-bottom:1px solid var(--line);background:none;color:var(--ink);font:inherit;cursor:pointer}
+.legres button:hover{background:var(--blueb)}.legres small{color:var(--soft);font-size:13px}
+.legh{padding:6px 2px;color:var(--soft);font-size:13px;font-weight:700}
+.tagq{width:28px;height:28px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--blue);font-weight:800;font-size:14px;cursor:pointer;line-height:1;align-self:center}
+.fgtop{margin:0 0 12px}.fgtop .lnk,.lnk.fg{border:0;background:none;color:var(--blue);font:inherit;font-weight:700;text-decoration:underline;cursor:pointer;padding:6px 0;min-height:40px}
+.fgform{max-width:920px}
+.fggrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.fgcard{border:1px solid var(--line);border-radius:14px;padding:14px;background:var(--tint)}
+.fgcard h3{display:flex;align-items:center;gap:8px;margin:0 0 6px;font-size:17px;color:var(--blue)}.fgcard h3 .ico{width:20px;height:20px}
+.fgcard p{margin:0 0 10px;font-size:14px}
+.fgcard ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.fgcard li{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px}.fgcard li small{color:var(--soft);font-size:13px}
+.fgsel{margin:10px 0 0!important;font-size:13px!important;color:var(--soft)}
+.fgstar{color:var(--or);font-size:20px;line-height:1}
+.fineform .chips .chip[aria-pressed=true]{background:var(--blue);color:var(--on);border-color:var(--blue)}
 @supports (color:light-dark(#000,#fff)){:root{--bg:#ffffff;--bg:light-dark(#ffffff,#10141d);--ink:#1b2233;--ink:light-dark(#1b2233,#eef1f6);--soft:#646b78;--soft:light-dark(#646b78,#a3abb9);--line:#e3e5e9;--line:light-dark(#e3e5e9,#2a3140);--card:#ffffff;--card:light-dark(#ffffff,#161b26);--tint:#f2f3f5;--tint:light-dark(#f2f3f5,#1c2230);--grey:#dfe2e7;--grey:light-dark(#dfe2e7,#3a4252);--blue:#1f4fd1;--blue:light-dark(#1f4fd1,#8fb0ff);--blueb:#edf2ff;--blueb:light-dark(#edf2ff,#1c2a4f);--green:#12906a;--green:light-dark(#12906a,#4cc59b);--or:#e85d12;--or:light-dark(#e85d12,#ff8a45);--orb:#fff1e8;--orb:light-dark(#fff1e8,#3a2414);--on:#fff;--on:light-dark(#fff,#0f1420)}}@supports (color:light-dark(#000,#fff)){.c-or{--cb:#fff1e8;--cb:light-dark(#fff1e8,#3a2214);--cc:#d4520c;--cc:light-dark(#d4520c,#ff9d63)}}@supports (color:light-dark(#000,#fff)){.c-rd{--cb:#fdecec;--cb:light-dark(#fdecec,#3a1a1a);--cc:#c62f2f;--cc:light-dark(#c62f2f,#ff8a8a)}}@supports (color:light-dark(#000,#fff)){.c-vi{--cb:#f1ecfd;--cb:light-dark(#f1ecfd,#261f3d);--cc:#6b4fc2;--cc:light-dark(#6b4fc2,#c3b2ff)}}@supports (color:light-dark(#000,#fff)){.c-gr{--cb:#e7f5ec;--cb:light-dark(#e7f5ec,#173222);--cc:#1d7a4c;--cc:light-dark(#1d7a4c,#8fd9b0)}}@supports (color:light-dark(#000,#fff)){.smc.zero{--cc:#8a93a3;--cc:light-dark(#8a93a3,#7d8596)}}@supports (color:light-dark(#000,#fff)){.g-giochi{--gc:#1f4fd1;--gc:light-dark(#1f4fd1,#9db5ff);--gb:#e8eefc;--gb:light-dark(#e8eefc,#1c2747)}}@supports (color:light-dark(#000,#fff)){.g-colleghi{--gc:#1d7a4c;--gc:light-dark(#1d7a4c,#8fd9b0);--gb:#e6f4ec;--gb:light-dark(#e6f4ec,#173222)}}@supports (color:light-dark(#000,#fff)){.g-impost{--gc:#6b4fc2;--gc:light-dark(#6b4fc2,#c3b2ff);--gb:#f0ebfc;--gb:light-dark(#f0ebfc,#261f3d)}}@supports (color:light-dark(#000,#fff)){:root.natale{--blue:#1b6b45;--blue:light-dark(#1b6b45,#6fd19b);--blueb:#e8f3ec;--blueb:light-dark(#e8f3ec,#16301f);--or:#b8323f;--or:light-dark(#b8323f,#ff8a95);--orb:#fbeef0;--orb:light-dark(#fbeef0,#3a1a1e);--green:#1b6b45;--green:light-dark(#1b6b45,#6fd19b);--bg:#fffdf8;--bg:light-dark(#fffdf8,#0f1712);--tint:#f7f2e9;--tint:light-dark(#f7f2e9,#17231b);--line:#e9e1d2;--line:light-dark(#e9e1d2,#2b3a30)}}@supports (color:light-dark(#000,#fff)){:root.natale.contrasto{--bg:#fff;--bg:light-dark(#fff,#000);--card:#fff;--card:light-dark(#fff,#000);--tint:#fff;--tint:light-dark(#fff,#000);--blue:#00502a;--blue:light-dark(#00502a,#7dffb0);--blueb:#fff;--blueb:light-dark(#fff,#000);--or:#9b0d1f;--or:light-dark(#9b0d1f,#ff8a95);--orb:#fff;--orb:light-dark(#fff,#000);--green:#00502a;--green:light-dark(#00502a,#7dffb0);--line:#000;--line:light-dark(#000,#fff)}}@supports (color:light-dark(#000,#fff)){:root.pasqua{--blue:#2b7a57;--blue:light-dark(#2b7a57,#8fdcb4);--blueb:#e6f5ec;--blueb:light-dark(#e6f5ec,#16302a);--or:#c2410c;--or:light-dark(#c2410c,#ffb070);--orb:#fff3c4;--orb:light-dark(#fff3c4,#3a2e12);--green:#3f8f57;--green:light-dark(#3f8f57,#8fd9a6);--bg:#fffcee;--bg:light-dark(#fffcee,#14130f);--tint:#fff8dc;--tint:light-dark(#fff8dc,#1e1c14)}}@supports (color:light-dark(#000,#fff)){.pasqua .g-giochi{--gc:#c2410c;--gc:light-dark(#c2410c,#ffb070);--gb:#fff3c4;--gb:light-dark(#fff3c4,#3a2e12)}}@supports (color:light-dark(#000,#fff)){.pasqua .g-impost{--gc:#b3245d;--gc:light-dark(#b3245d,#ffa3c6);--gb:#ffe4ee;--gb:light-dark(#ffe4ee,#3a1f2b)}}@supports (color:light-dark(#000,#fff)){.pasqua .smc.c-gr,.pasqua .g-colleghi{--cc:#2b7a57;--cc:light-dark(#2b7a57,#8fdcb4)}}@supports (color:light-dark(#000,#fff)){:root.pasqua.contrasto{--bg:#fff;--bg:light-dark(#fff,#000);--card:#fff;--card:light-dark(#fff,#000);--tint:#fff;--tint:light-dark(#fff,#000);--blue:#00613a;--blue:light-dark(#00613a,#7dffb0);--blueb:#fff;--blueb:light-dark(#fff,#000);--or:#a3124f;--or:light-dark(#a3124f,#ff9ad0);--orb:#fff;--orb:light-dark(#fff,#000);--green:#00613a;--green:light-dark(#00613a,#7dffb0);--line:#000;--line:light-dark(#000,#fff)}}@supports (color:light-dark(#000,#fff)){:root.contrasto{--bg:#fff;--bg:light-dark(#fff,#000);--card:#fff;--card:light-dark(#fff,#000);--tint:#fff;--tint:light-dark(#fff,#000);--ink:#000;--ink:light-dark(#000,#fff);--soft:#000;--soft:light-dark(#000,#fff);--line:#000;--line:light-dark(#000,#fff);--grey:#000;--grey:light-dark(#000,#fff);--blue:#0033a0;--blue:light-dark(#0033a0,#ffe600);--blueb:#fff;--blueb:light-dark(#fff,#000);--or:#a33100;--or:light-dark(#a33100,#ffe600);--orb:#fff;--orb:light-dark(#fff,#000);--green:#005a32;--green:light-dark(#005a32,#7dffb0);--on:#fff;--on:light-dark(#fff,#000)}}@supports (color:light-dark(#000,#fff)){:root:not(.natale):not(.pasqua):not(.contrasto){--bg:#f8faf9;--bg:light-dark(#f8faf9,#0f181b);--ink:#17262b;--ink:light-dark(#17262b,#e8f1f2);--soft:#5b6b70;--soft:light-dark(#5b6b70,#a6b6ba);--line:#e1e8e6;--line:light-dark(#e1e8e6,#24363b);--card:#fff;--card:light-dark(#fff,#152226);--tint:#f1f5f4;--tint:light-dark(#f1f5f4,#1a2a2e);--grey:#d8e2df;--grey:light-dark(#d8e2df,#33474c);--blue:#0f6e82;--blue:light-dark(#0f6e82,#6dd3e0);--blueb:#e5f3f5;--blueb:light-dark(#e5f3f5,#133238);--green:#1f8a5f;--green:light-dark(#1f8a5f,#5fd0a0);--or:#c0532f;--or:light-dark(#c0532f,#ff9f86);--orb:#fdeee8;--orb:light-dark(#fdeee8,#3a1f17);--on:#fff;--on:light-dark(#fff,#0f181b)}}@supports (color:light-dark(#000,#fff)){:root:not(.natale):not(.pasqua):not(.contrasto) .g-giochi{--gc:#0f6e82;--gc:light-dark(#0f6e82,#6dd3e0);--gb:#e5f3f5;--gb:light-dark(#e5f3f5,#133238)}}</style>
 </head>
 <body>
@@ -1196,6 +1223,18 @@ details>summary{min-height:44px;box-sizing:border-box}.riep .lnk{min-width:44px;
     <div class="acts qacts"><button type="button" class="btn danger" id="qrif" hidden>Rifiuta</button><button type="button" class="btn" id="qfull">Scheda completa</button><span class="sp"></span><button type="button" class="btn" id="qskip">Salta</button><button type="button" class="btn main" id="qok">Approva e pubblica</button></div>
     <button type="button" class="qx" id="qclose" aria-label="Chiudi">✕</button></div>
 </div>
+<div class="sheet" id="fgsheet" role="dialog" aria-modal="true" aria-labelledby="fgt">
+  <div class="form fgform"><button type="button" class="aix" id="fgx" aria-label="Chiudi">×</button><h2 id="fgt">Cosa vogliono dire i filtri</h2><div id="fgbody"></div>
+    <div class="acts"><span class="sp"></span><button type="button" class="btn main" id="fgok">Ho capito</button></div></div></div>
+<div class="sheet" id="legsheet" role="dialog" aria-modal="true" aria-labelledby="legt">
+  <div class="form"><button type="button" class="aix" id="legx" aria-label="Chiudi">×</button><h2 id="legt">Collega a un gioco molto simile</h2>
+    <p class="hint" style="margin:0 0 12px" id="legsub"></p><input type="search" id="legq" class="legq" placeholder="Cerca un gioco per nome" autocomplete="off" maxlength="80" aria-label="Cerca un gioco">
+    <ul class="legres" id="legres"></ul></div></div>
+<div class="sheet" id="finesheet" role="dialog" aria-modal="true" aria-labelledby="finet">
+  <div class="form fineform"><button type="button" class="aix" id="finex" aria-label="Chiudi">×</button><h2 id="finet">Com'è andata?</h2><p class="hint" id="finesub" style="margin:0 0 10px"></p>
+    <span class="fl">Il tuo voto</span><div class="stelle" id="finestelle" role="group" aria-label="Voto da 1 a 5"></div><p class="hint" id="finevt" style="margin:0 0 14px">1 stella = poco adatto, 5 stelle = ottimo.</p>
+    <div id="finecl"></div>
+    <div class="acts"><button type="button" class="btn" id="fineno">Salta</button><span class="sp"></span><button type="button" class="btn main" id="fineok">Salva</button></div></div></div>
 <div class="sheet" id="clqsheet" role="dialog" aria-modal="true" aria-labelledby="clqt">
   <div class="form clqform"><button type="button" class="aix" id="clqx" aria-label="Chiudi">×</button><h2 id="clqt">Con quale classe l'hai fatto?</h2><p class="hint" style="margin:0 0 12px">Tocca la classe: lo trovi in «Le mie classi». Vale come un voto per questo gioco.</p><div class="chips" id="clqc"></div>
     <div class="acts"><span class="sp"></span><button type="button" class="btn" id="clqno">Non con una classe</button></div></div></div>
@@ -1344,7 +1383,7 @@ const giocoOk=g=>{if(!obj(g)||typeof g.n!=='string'||!g.n.replace(INVIS,'').trim
   const o={stato:'pubblicato',autore:'Amministratore',...g,n:g.n.replace(INVIS,'').trim().slice(0,120),o:s(g.o),g:s(g.g),v:s(g.v),r:Array.isArray(g.r)?g.r.filter(x=>typeof x==='string'):[]};
   if(!STATI_OK.includes(o.stato))o.stato='attesa';
   ['svg','img','d','autore','own','bozzaDa','motivo','motivoMod','motivoModDa','varDi'].forEach(k=>{if(o[k]!=null&&typeof o[k]!=='string')delete o[k]});
-  ['bozza','voti','prec'].forEach(k=>{if(o[k]!=null&&!obj(o[k]))delete o[k]});['alias','diversoDa'].forEach(k=>{if(o[k]!=null)o[k]=Array.isArray(o[k])?o[k].filter(x=>typeof x==='string'):[]});
+  ['bozza','voti','prec'].forEach(k=>{if(o[k]!=null&&!obj(o[k]))delete o[k]});['alias','diversoDa','legati'].forEach(k=>{if(o[k]!=null)o[k]=Array.isArray(o[k])?o[k].filter(x=>typeof x==='string'):[]});
   if(o.adatt!=null)o.adatt=Array.isArray(o.adatt)?o.adatt.filter(a=>obj(a)&&typeof a.sport==='string'&&typeof a.testo==='string'):[];
   ['pub','cestino','ctrl','proposto'].forEach(k=>{if(o[k]!=null&&typeof o[k]!=='number')delete o[k]});return o};
 let GIOCHI = (()=>{const vis=new Set();return leggiA('bacheca-giochi-v3').map(giocoOk).filter(g=>{if(!g)return false;const k=norm(g.n);if(vis.has(k))return false;vis.add(k);return true}).map(completa)})();
@@ -1459,8 +1498,15 @@ const coppieSimili=()=>{const B=simBase();if(B.P)return B.P;const D=diversiSet()
   const fatto=new Set();idx.forEach(I=>{if(I.length>200)return;for(let x=0;x<I.length;x++)for(let y=x+1;y<I.length;y++){const i=I[x],j=I[y],k=i*100000+j;if(fatto.has(k))continue;fatto.add(k);
     if(D.has(coppia(L[i].n,L[j].n)))continue;const v=somiglia(L[i],L[j],B);if(v>=SIM_SI)P.push({a:L[i],b:L[j],s:v})}});
   return B.P=P.sort((x,y)=>y.s-x.s)};
-const simBox=g=>{if(ruolo!=='adm')return '';const L=similiA(g,3);const vd=g.varDi?`<p class="simnota">${esc(g.autore)} dice che è <b>una variante di «${esc(g.varDi)}»</b>.</p>`:(g.diversoDa||[]).length?`<p class="simnota">${esc(g.autore)} dice che è diverso da ${g.diversoDa.map(x=>'«'+esc(x)+'»').join(', ')}.</p>`:'';
-  if(!L.length&&!vd)return '';return `<div class="simbox2" style="flex-basis:100%">${vd}${L.length?`<p class="simt">Giochi simili già presenti:</p><ul>${L.map(x=>`<li><b>«${esc(x.g.n)}»</b> <span class="simlab${x.s>=SIM_MOLTO?' molto':''}">${simLab(x.s)}</span><button type="button" class="btn sm" data-cmp="${esc(g.n)}" data-cmpb="${esc(x.g.n)}">Confronta</button></li>`).join('')}</ul>`:''}</div>`};
+const simBox=g=>{if(ruolo!=='adm')return '';const L=similiA(g,3).filter(x=>!(g.legati||[]).includes(x.g.n));const vd=g.varDi?`<p class="simnota">${esc(g.autore)} dice che è <b>una variante di «${esc(g.varDi)}»</b>.</p>`:(g.diversoDa||[]).length?`<p class="simnota">${esc(g.autore)} dice che è diverso da ${g.diversoDa.map(x=>'«'+esc(x)+'»').join(', ')}.</p>`:'';
+  if(!L.length&&!vd)return '';return `<div class="simbox2" style="flex-basis:100%">${vd}${L.length?`<p class="simt">Giochi simili già presenti:</p><ul>${L.map(x=>`<li><b>«${esc(x.g.n)}»</b> <span class="simlab${x.s>=SIM_MOLTO?' molto':''}">${simLab(x.s)}</span><button type="button" class="btn sm" data-cmp="${esc(g.n)}" data-cmpb="${esc(x.g.n)}">Confronta</button><button type="button" class="btn sm" data-leg="${esc(g.n)}" data-legb="${esc(x.g.n)}">Collega</button></li>`).join('')}</ul>`:''}</div>`};
+// giochi collegati dall'amministratore perché molto simili: compaiono in fondo a entrambi
+const legatiDi=g=>(g.legati||[]).map(n=>trova(n)).filter(x=>x&&x!==g&&(ruolo==='adm'?x.stato!=='personale':x.stato==='pubblicato'&&visibile(x)));
+const legBox=g=>{if(g.stato==='personale')return '';const L=legatiDi(g),adm=ruolo==='adm';if(!L.length&&!adm)return '';
+  return `<div class="legbox"><h4>Giochi simili${L.length?'':''}</h4>${L.length?`<p class="hint" style="margin:0 0 8px">${adm?'Collegati da te perché molto simili.':'L\'amministratore li ha collegati perché molto simili: dai un\'occhiata anche a questi.'}</p><div class="legl">${L.map(x=>`<span class="legc"><button type="button" class="lnk" data-apri="${esc(x.n)}">${esc(x.n)}</button>${adm?`<button type="button" class="legx" data-unleg="${esc(g.n)}" data-legb="${esc(x.n)}" aria-label="Scollega ${esc(x.n)}">×</button>`:''}</span>`).join('')}</div>`:''}
+    ${adm?`<button type="button" class="btn sm" data-legcerca="${esc(g.n)}">${L.length?'Collega un altro gioco':'Collega a un gioco molto simile'}</button>`:''}</div>`};
+const collega=(a,b)=>{const A=trova(a),B=trova(b);if(!A||!B||A===B)return false;A.legati=[...new Set([...(A.legati||[]),B.n])];B.legati=[...new Set([...(B.legati||[]),A.n])];salvaGiochi();return true};
+const scollega=(a,b)=>{const A=trova(a),B=trova(b);if(A)A.legati=(A.legati||[]).filter(x=>x!==b);if(B)B.legati=(B.legati||[]).filter(x=>x!==a);salvaGiochi()};
 // un gioco resta "nuovo" per i primi 3 ingressi dell'utente dopo la pubblicazione
 const sogliaNuovi=u=>{const I=u.ingr||[];return I.length>=4?I[3]:(u.base??(Date.now()-14*864e5))};
 const nuovoPer=g=>g.stato==='pubblicato'&&g.pub&&utente&&g.pub>sogliaNuovi(utente);
@@ -1518,7 +1564,33 @@ const ico=(k,v)=>icoSvg((k==='mat'&&IM[v])||(v&&IV[k]?.[v])||IP[k]||IP._);
 // solo l'icona del valore, se ne ha una sua (per i pulsanti dei filtri)
 const icoV=(k,v)=>{const p=(k==='mat'&&IM[v])||IV[k]?.[v];return p?icoSvg(p):''};
 const livello=c=>/media/i.test(c)?'med':'pri';
-const costruisciFiltri=()=>{$('filters').innerHTML = FILTRI.map(f=>`<div class="grp"><h3>${ico(f.k)}${esc(f.t)}</h3><div class="chips">${
+
+// spiegazioni dei filtri, per chi è nuovo
+const FG_DESCR={classi:'Le classi per cui il gioco è adatto. Un gioco può andare bene per più classi.',
+  sport:'Lo sport che il gioco aiuta a preparare (movimenti, regole, fondamentali). Se non c\'è nessuno sport, è un gioco generico, adatto a tutti.',
+  coop:'Come giocano i bambini: ognuno per sé (Singola), a coppie, a gruppi di tre (Terzetti), in piccoli gruppi o tutti insieme come una squadra.',
+  mat:'Gli attrezzi che servono. «Nessun materiale» vuol dire che si gioca a mani libere. Nei filtri, se scegli dei materiali vedi i giochi che usano solo quelli.',
+  svolg:'Come si conta chi vince. «A punti»: si sommano i punti fatti. «A round»: si gioca a manche e chi vince la manche prende un punto. Anche il punteggio della modalità lezione segue questa scelta.',
+  durata:'Il tempo indicativo del gioco, spiegazione compresa.',
+  obiettivi:'Che cosa allena il gioco. Spesso sono più di uno.'};
+const FG_OPZ={'Singola':'ognuno gioca da solo','Coppie':'si gioca in due','Terzetti':'gruppi da tre','Piccoli gruppi':'gruppi da 4–6','Squadra':'tutti insieme, una o più squadre',
+  'Riscaldamento':'attivare il corpo all\'inizio della lezione','Coordinazione':'muovere insieme mani, piedi, occhi','Equilibrio':'stare stabili, fermi o in movimento','Velocità':'reagire e correre in fretta',
+  'Orientamento spaziale':'capire dove sono io, gli altri e gli oggetti','Collaborazione':'lavorare insieme per uno scopo','Inclusione':'tutti partecipano, anche chi ha più difficoltà','Percezione corporea':'conoscere e sentire il proprio corpo',
+  'A punti':'si sommano i punti','A round':'si gioca a manche'};
+const apriGuidaFiltri=()=>{const b=$('fgbody');b.innerHTML=`<p class="lead" style="margin:0 0 14px">Ogni gioco ha delle <b>etichette</b> (le vedi in alto quando lo apri). Le stesse voci servono come <b>filtri</b> per trovare i giochi giusti: tocca «Filtri» sopra l'elenco e scegli quello che ti serve.</p>
+  <div class="fggrid">${FILTRI.map(f=>`<section class="fgcard"><h3>${ico(f.k)}${esc(f.t)}</h3><p>${esc(FG_DESCR[f.k]||f.hint||'Una caratteristica del gioco scelta dall\'amministratore.')}</p>
+    <ul>${f.o.map(o=>`<li><span class="tag${f.k==='classi'?' '+livello(o):f.k==='durata'?' t':f.k==='obiettivi'?' ob':''}">${ico(f.k,o)}${esc(o)}</span>${FG_OPZ[o]?`<small>${esc(FG_OPZ[o])}</small>`:''}</li>`).join('')}</ul>
+    <p class="fgsel">${f.multi?'Nei filtri puoi sceglierne più di una.':'Nei filtri ne scegli una.'}</p></section>`).join('')}
+    <section class="fgcard"><h3>Le altre etichette</h3><ul class="fgaltre">
+      <li><span class="nuovo-b">Nuovo</span><small>gioco aggiunto da poco: resta «nuovo» per i tuoi primi accessi</small></li>
+      <li><span class="lv nat">Natale</span><small>gioco natalizio: si vede dal 6 al 28 dicembre</small></li>
+      <li><span class="stato attesa">In attesa</span><small>gioco proposto, l'amministratore lo deve ancora approvare</small></li>
+      <li><span class="stato personale">Solo tuo</span><small>è nella tua bacheca: lo vedi solo tu finché non lo proponi</small></li>
+      <li><span class="tag miss">da completare</span><small>manca un'informazione: l'amministratore la aggiungerà</small></li>
+      <li><span class="fgstar">★</span><small>la stella accanto al gioco lo mette nei tuoi preferiti</small></li></ul></section></div>`;
+  $('fgsheet').classList.add('on');document.body.style.overflow='hidden';setTimeout(()=>$('fgx').focus({preventScroll:true}),60)};
+const chiudiGuidaFiltri=()=>{$('fgsheet').classList.remove('on');document.body.style.overflow=fullN||document.querySelector('.sheet.on')?'hidden':''};
+const costruisciFiltri=()=>{$('filters').innerHTML = `<p class="fgtop"><button type="button" class="lnk" data-guidaf="1">Cosa vogliono dire questi filtri?</button></p>`+FILTRI.map(f=>`<div class="grp"><h3>${ico(f.k)}${esc(f.t)}</h3><div class="chips">${
   f.o.map(o=>`<button class="chip" data-k="${f.k}" data-v="${esc(o)}" aria-pressed="false">${icoV(f.k,o)}${esc(o)}</button>`).join('')}</div>${f.hint?`<p class="hint">${f.hint}</p>`:''}</div>`).join('')+'<div class="freset"><button class="btn" id="reset">Azzera filtri</button></div>'};
 costruisciFiltri();
 
@@ -1592,15 +1664,19 @@ const azioni = g=>{
 let elimPronto=null;
 const STELLA='<svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9z"/></svg>';
 const mediaVoti=g=>{const v=Object.values(g.voti||{});return v.length?{m:v.reduce((a,b)=>a+b,0)/v.length,n:v.length,v}:null};
+// voto da 1 a 5 stelle
+const VMAX=5;
+const stelle10=(mio,attr)=>[...Array(VMAX)].map((_,i)=>{const s=i+1;return `<button type="button" class="stella${s<=mio?' on':''}" ${attr(s)} aria-label="${s} ${s===1?'stella':'stelle'} su ${VMAX}" aria-pressed="${s===mio}">${STELLA}</button>`}).join('');
 const votoBox=g=>{
-  if(ruolo==='adm'){const mv=mediaVoti(g);if(!mv)return `<div class="voto"><span class="fl">Voti dei colleghi</span><p class="hint" style="margin:0">Nessun voto ancora.</p></div>`;
-    return `<div class="voto"><span class="fl">Voti dei colleghi</span><span class="media-v">★ ${mv.m.toFixed(1).replace('.',',')} su 5</span> · ${mv.n} ${mv.n===1?'voto':'voti'}
-      <div class="distr">${[5,4,3,2,1].map(s=>{const c=mv.v.filter(x=>x===s).length;return `<span>${s} ★</span><span><i style="width:${c/mv.n*100}%"></i></span><span>${c}</span>`}).join('')}</div>
-      <p class="hint">Solo gli amministratori vedono i voti di tutti.</p></div>`}
   const mio=(g.voti||{})[utente?.codice]||0;
-  return `<div class="voto"><span class="fl">Il tuo voto</span><div class="stelle" role="group" aria-label="Voto da 1 a 5">${[1,2,3,4,5].map(s=>`<button class="stella${s<=mio?' on':''}" data-voto="${s}" data-g="${esc(g.n)}" aria-label="${s} ${s===1?'stella':'stelle'}" aria-pressed="${s===mio}">${STELLA}</button>`).join('')}</div>
-    <p class="hint" style="margin:0">1 stella = poco adatto, 5 stelle = ottimo. ${mio?`Hai dato ${mio} ${mio===1?'stella':'stelle'}. `:''}Il tuo voto è visibile solo a te e all'amministratore.</p>
-    ${mio?`<button class="btn sm" data-novoto="${esc(g.n)}" style="margin-top:8px">Togli il voto</button>`:''}</div>`};
+  const mioBox=`<div class="voto"><span class="fl">Il tuo voto</span><div class="stelle" role="group" aria-label="Voto da 1 a ${VMAX}">${stelle10(mio,s=>`data-voto="${s}" data-g="${esc(g.n)}"`)}</div>
+    <p class="hint" style="margin:0">${mio?`<b class="mioV">Hai dato ${mio} ${mio===1?'stella':'stelle'} su ${VMAX}.</b> `:`1 stella = poco adatto, ${VMAX} stelle = ottimo. `}Il tuo voto è visibile solo a te${ruolo==='adm'?'':' e all\'amministratore'}.</p>
+    ${mio?`<button class="btn sm" data-novoto="${esc(g.n)}" style="margin-top:8px">Togli il voto</button>`:''}</div>`;
+  if(ruolo==='adm'){const mv=mediaVoti(g);const tutti=!mv?`<div class="voto"><span class="fl">Voti dei colleghi</span><p class="hint" style="margin:0">Nessun voto ancora.</p></div>`:
+    `<div class="voto"><span class="fl">Voti dei colleghi</span><span class="media-v">★ ${mv.m.toFixed(1).replace('.',',')} su ${VMAX}</span> · ${mv.n} ${mv.n===1?'voto':'voti'}
+      <div class="distr">${[...Array(VMAX)].map((_,i)=>VMAX-i).map(s=>{const c=mv.v.filter(x=>x===s).length;return `<span>${s} ★</span><span><i style="width:${c/mv.n*100}%"></i></span><span>${c}</span>`}).join('')}</div>
+      <p class="hint">Solo gli amministratori vedono i voti di tutti.</p></div>`;return mioBox+tutti}
+  return mioBox};
 const simili=G=>{const lv=g=>new Set((g.classi||[]).map(livello));const L=lv(G);
   const sc=pubVis().filter(x=>x!==G).map(x=>{let s=0;
     if([...lv(x)].some(v=>L.has(v)))s+=1;if((x.classi||[]).some(c=>(G.classi||[]).includes(c)))s+=1;if(x.coop&&x.coop===G.coop)s+=1;
@@ -1633,7 +1709,7 @@ const schedaDiff=(G,g,B)=>`<div class="detail">
 </div>`;
 const schedaN = (G,g=G)=>`<div class="detail">
   <div class="tags">${FILTRI.map(f=>{const v=vals(g,f);const c=f.k==='durata'?' t':f.k==='obiettivi'?' ob':'';
-    return v.length?v.map(x=>`<span class="tag${f.k==='classi'?' '+livello(x):c}">${ico(f.k,x)}${esc(x)}</span>`).join(''):f.k==='sport'?'':`<span class="tag miss">${ico(f.k)}${esc(f.t)} da completare</span>`}).join('')}</div>
+    return v.length?v.map(x=>`<span class="tag${f.k==='classi'?' '+livello(x):c}">${ico(f.k,x)}${esc(x)}</span>`).join(''):f.k==='sport'?'':`<span class="tag miss">${ico(f.k)}${esc(f.t)} da completare</span>`}).join('')}<button type="button" class="tagq" data-guidaf="1" aria-label="Cosa vogliono dire queste etichette?">?</button></div>
   ${g.autore!=='Amministratore'?`<p class="autore">Proposto da: ${esc(g.autore)}</p>`:''}
   ${vista==='admin'&&G.bozza&&G.stato==='pubblicato'?`<p class="box mod">Questa è la modifica proposta da ${esc(daMod(G))}${G.bozza.n&&G.bozza.n!==G.n?` (nome attuale: "${esc(G.n)}")`:''}. Finché non la approvi, tutti vedono la versione attuale.</p>`:''}
   ${ruolo==='adm'&&G.nascosto&&G.stato==='pubblicato'?'<p class="box nasc">'+OCCHIO_NO+' <b>Gioco nascosto.</b> Gli insegnanti non lo vedono: non compare nell\'elenco, nella ricerca, nei preferiti e nemmeno con il link. Lo vedi solo tu.</p>':''}
@@ -1646,6 +1722,7 @@ const schedaN = (G,g=G)=>`<div class="detail">
   ${sezione(4,'Variante',g.v?`<p>${esc(g.v)}</p>`:`<p class="empty-t">Nessuna variante.</p>`)}
   ${g.img?`<div class="draw foto"><img src="${esc(imgOk(g.img))}" alt="Disegno del gioco ${esc(g.n)}"></div>`:g.svg?`<div class="draw">${svgOk(g.svg)}</div>`:(g.d&&DRAW[g.d]?`<div class="draw">${DRAW[g.d]}</div>`:'')}
   ${G.stato==='pubblicato'&&!(vista==='admin'&&G.bozza)?adBox(G):''}
+  ${legBox(G)}
   ${G.stato==='pubblicato'&&!(vista==='admin'&&G.bozza)?votoBox(G):''}
   ${G.stato==='pubblicato'&&!(vista==='admin'&&G.bozza)?notaBox(G):''}
   ${G.stato==='pubblicato'&&(vista==='tutti'||vista==='pref')?simili(G):''}
@@ -1794,7 +1871,7 @@ const pannello = ()=>{
     <h3 class="numh">${I('<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>')} Colleghi</h3><div class="ngrid">${card(UL.filter(u=>u.stato==='attivo').length,'attivi')}${card(UL.filter(u=>u.ultimo&&ora-u.ultimo<M30).length,'entrati negli ultimi 30 giorni')}${card(nuovi_n,'invitati, mai entrati')}</div>
     <h3 class="numh">${I('<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 4v5"/>')} Archivio</h3><div class="ngrid">${card(pub.filter(g=>!g.nascosto).length,'pubblicati')}${card(nasc.length,'nascosti')}${card(att.length,'in attesa')}${card(`${CT.filter(g=>g.ctrl).length}/${CT.length}`,'controllati')}</div>
     <div class="ncols"><div><h3 class="numh">${I('<path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/>')} I più salvati nei preferiti</h3>${barre(pref.map(([n,v])=>[apri(n),v,pl(v,'collega','colleghi'),`${n}: ${v} colleghi`]),'Ancora nessun preferito.')}</div>
-      <div><h3 class="numh">${I('<path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/>')} I più votati</h3>${barre(voti.map(([n,v])=>[apri(n),v.m,`${v.m.toFixed(1).replace('.',',')} su 5 · ${pl(v.n,'voto','voti')}`,`${n}: media ${v.m.toFixed(1)}`]),'Ancora nessun voto.')}</div></div>
+      <div><h3 class="numh">${I('<path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/>')} I più votati</h3>${barre(voti.map(([n,v])=>[apri(n),v.m,`${v.m.toFixed(1).replace('.',',')} su ${VMAX} · ${pl(v.n,'voto','voti')}`,`${n}: media ${v.m.toFixed(1)}`]),'Ancora nessun voto.')}</div></div>
     <details><summary>Mai aperti da nessuno (${mai.length})</summary>${mai.length?`<ul class="ctrll">${mai.map(g=>`<li>${apri(g.n)}</li>`).join('')}</ul>`:'<p class="hint">Tutti i giochi sono stati aperti almeno una volta.</p>'}</details></li>`}
   pulisciAvviso();const avUlt=!AVVISO&&leggi('bacheca-avviso-scaduto',null),oggiISO=new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10);
   P.avviso = `<li class="panel"><h2>Avviso ai colleghi</h2><p class="pl">Il messaggio compare in cima alla pagina a tutti gli utenti. Se non c'è nessun avviso, non compare niente.</p>
@@ -2377,6 +2454,7 @@ $('cmpsheet').addEventListener('click',e=>{if(e.target===$('cmpsheet')){chiudiCm
   if(b.dataset.cmpun){chiudiCmp();const [X,Y]=A.stato==='attesa'||B.stato!=='attesa'?[A,B]:[B,A];if(ctx==='q'){const g=trova(qN);if(g){qApplica(g);salvaGiochi()}}apriUnisci(X,Y,ctx==='q'?'q':'p');return}});
 
 const rinomina=(da,a)=>{if(!da||da===a)return;
+  GIOCHI.forEach(x=>{if((x.legati||[]).includes(da))x.legati=x.legati.map(n=>n===da?a:n)});
   if(PREF.has(da)){PREF.delete(da);PREF.add(a);salvaPref()}
   try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(!k||!k.startsWith('bacheca-preferiti|'))continue;const l=JSON.parse(localStorage.getItem(k))||[];if(l.includes(da))localStorage.setItem(k,JSON.stringify(l.map(x=>x===da?a:x)))}}catch(e){}
   try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);const nt=k&&k.startsWith('bacheca-note|'),ft=k&&k.startsWith('bacheca-fatti|');if(!nt&&!ft)continue;const o=JSON.parse(localStorage.getItem(k))||{};if(!(da in o))continue;
@@ -2568,7 +2646,7 @@ const clic = e=>{
     if(!pwOk(p0,utente.pw))return toast('La password attuale non è corretta.');if(p1.length<8)return toast('La nuova password deve avere almeno 8 caratteri.');
     if(forza(p1,[utente.nome,utente.codice]).s<2)return toast('La nuova password è troppo debole.');if(p1!==p2)return toast('Le due password non coincidono.');
     utente.pw=pwImpronta(p1);salvaUtenti();render();toast('Password cambiata.');return}
-  if(t.dataset.voto){const g=trova(t.dataset.g);g.voti=g.voti||{};g.voti[utente.codice]=+t.dataset.voto;salvaGiochi();render();toast(`Voto salvato: ${t.dataset.voto} su 5.`);return}
+  if(t.dataset.voto){const g=trova(t.dataset.g);g.voti=g.voti||{};g.voti[utente.codice]=+t.dataset.voto;salvaGiochi();render();toast(`Voto salvato: ${t.dataset.voto} su ${VMAX}.`);return}
   if(t.dataset.novoto){const g=trova(t.dataset.novoto);if(g.voti)delete g.voti[utente.codice];salvaGiochi();render();toast('Voto tolto.');return}
   if(t.dataset.avpub){const v=($('avin').value||'').trim();if(!v){toast('Scrivi prima il testo dell\'avviso.');$('avin').focus();return}
     const fv=$('avfino').value;let fino=null;if(fv){const [y,m,d]=fv.split('-').map(Number);fino=new Date(y,m-1,d,23,59,59).getTime();if(fino<Date.now()){toast('La data è già passata: scegline una da oggi in poi.');return}}
@@ -2600,7 +2678,7 @@ const clic = e=>{
     u.gen=(u.gen||0)+1;delete u.uid;if(u.stato!=='disattivato')u.stato='nuovo';salvaUtenti();render();toast(`Password di ${u.nome} reimpostata: entra con lo stesso codice e ne crea una nuova. La vecchia non funziona più.`);return}
   if(t.dataset.rpw){const u=U(t.dataset.rpw);if(u.principale)return;if(!conferma(t,'Conferma'))return;u.pw=null;if(u.richiestaPw)u.richiestaPw.gestita=true;if(u.stato!=='disattivato')u.stato='nuovo';salvaUtenti();render();toast(`Password di ${u.nome} reimpostata: al prossimo accesso ne creerà una nuova.`);return}
   if(t.dataset.elu){if(!t.classList.contains('sure')){t.classList.add('sure');t.dataset.st=Date.now();t.textContent='Conferma';return}
-    const u=U(t.dataset.elu);if(u.principale)return;cancellaDatiUtente(u);UTENTI=UTENTI.filter(x=>x!==u);salvaUtenti();render();toast(`${u.nome} eliminato, insieme ai suoi dati personali.`);return}
+    const u=U(t.dataset.elu);if(u.principale)return;cancellaDatiUtente(u);UTENTI=UTENTI.filter(x=>x!==u);if(!ONLINE)scrivi('bacheca-eliminati',[...new Set([...leggiA('bacheca-eliminati'),u.codice])]);salvaUtenti();render();toast(`${u.nome} eliminato, insieme ai suoi dati personali.`);return}
   if(t.dataset.fav){const n=t.dataset.fav;PREF.has(n)?PREF.delete(n):PREF.add(n);salvaPref();toast(PREF.has(n)?'Aggiunto ai preferiti.':'Tolto dai preferiti.');render();return}
   if(t.dataset.ok){const g=trova(t.dataset.ok);g.stato='pubblicato';g.pub=Date.now();delete g.motivo;delete g.prec;notifica(g.autore,`«${g.n}» è stato approvato ed è ora pubblicato.`,g.n);salvaGiochi();aperto=null;if(fullN)chiudiFull();toast(`"${g.n}" è ora pubblicato.`);render();return}
   if(t.dataset.no){rifiuta=t.dataset.no;render();(document.querySelector('#full.on #mot')||$('mot'))?.focus();return}
@@ -2674,7 +2752,7 @@ const apriQ=n=>{const g=trova(n);if(!g){chiudiQ();return}qN=n;qSel={};$('qerr').
   const sim=simile(g.n,g.n);
   const sezF=f=>`<div class="qsec"><span class="fl">${ico(f.k)}${esc(f.t)}${REQ.includes(f.k)?' <span class="req">*</span>':` <small>(facoltativo${f.k==='sport'?': lascia vuoto se il gioco è generico':''})</small>`}</span><div class="chips">${f.o.map(o=>`<button type="button" class="chip" data-qk="${f.k}" data-v="${esc(o)}" aria-pressed="false">${icoV(f.k,o)}${esc(o)}</button>`).join('')}</div></div>`;
   const req=manc.filter(f=>REQ.includes(f.k)),opt=manc.filter(f=>!REQ.includes(f.k));
-  $('qbody').innerHTML=`${simBox(g)}${sim?`<div class="simbox"><p class="sim">Attenzione: è simile a «${esc(sim.n)}», già presente.</p><button type="button" class="btn sm" data-unisci="${esc(sim.n)}">Unisci i due giochi</button></div>`:''}
+  $('qbody').innerHTML=`${simBox(g)}${legBox(g)}${sim?`<div class="simbox"><p class="sim">Attenzione: è simile a «${esc(sim.n)}», già presente.</p><button type="button" class="btn sm" data-unisci="${esc(sim.n)}">Unisci i due giochi</button></div>`:''}
     <details class="qprev"><summary>Leggi il gioco</summary>${g.svg?svgOk(g.svg):''}${g.o?`<p><b>Organizzazione.</b> ${esc(g.o)}</p>`:''}${g.g?`<p><b>Come si gioca.</b> ${esc(g.g)}</p>`:''}${(g.r||[]).length?`<p><b>Regole.</b> ${g.r.map(esc).join(' · ')}</p>`:''}${g.v?`<p><b>Variante.</b> ${esc(g.v)}</p>`:''}${(g.adatt||[]).length?`<p><b>Adattamenti:</b> ${esc(g.adatt.map(a=>a.sport).join(', '))}</p>`:''}</details>
     ${!req.length&&!testi.length?'<p class="qok-line">✓ I dati obbligatori ci sono tutti: puoi approvarlo subito.</p>':''}
     ${testi.map(([k,l])=>`<div class="qsec"><label class="fl" for="qt-${k}">${l} <span class="req">*</span></label><textarea id="qt-${k}" rows="3"></textarea></div>`).join('')}
@@ -2821,7 +2899,40 @@ $('vistasw').addEventListener('click',()=>{if(utente?.ruolo!=='adm')return;ruolo
 const chiudiCond=()=>{$('csheet').classList.remove('on');document.body.style.overflow=fullN?'hidden':''};
 $('cx').addEventListener('click',chiudiCond);$('csheet').addEventListener('click',e=>{if(e.target===$('csheet'))chiudiCond()});
 $('ccopia').addEventListener('click',()=>{navigator.clipboard.writeText($('clink').value).then(()=>{$('cok').textContent='Link copiato: ora puoi incollarlo dove vuoi.'},()=>{$('clink').select();$('cok').textContent='Seleziona il link e copialo.'})});
-$('lezx').addEventListener('click',()=>{const n=lezN,dur=Date.now()-lezT0,giaSegnato=lezSegn&&lezSegn.n===n;lezSegn=null;chiudiLezione();if(n&&utente&&mieClassi().length&&!giaSegnato&&dur>=20000)chiediClasse(n)});
+$('lezx').addEventListener('click',()=>{const n=lezN,dur=Date.now()-lezT0,giaSegnato=lezSegn&&lezSegn.n===n;lezSegn=null;chiudiLezione();if(n&&utente&&dur>=20000)apriFine(n,giaSegnato)});
+// finestra di fine lezione: voto da 1 a 10 e, se non l'hai già segnato, la classe
+let fineN=null,fineV=0,fineC='';
+const apriFine=(n,giaSegnato)=>{const g=trova(n);if(!g)return;fineN=n;fineV=(g.voti||{})[utente.codice]||0;fineC='';
+  $('finesub').textContent=`Hai appena finito «${n}».`;disegnaFine();
+  const L=giaSegnato?[]:mieClassi();$('finecl').innerHTML=L.length?`<span class="fl">Svolto in</span><div class="chips" id="finechips">${L.map(c=>`<button type="button" class="chip" data-fcl="${esc(c)}" aria-pressed="false">${esc(c)}</button>`).join('')}</div><p class="hint" style="margin:6px 0 0">Tocca la classe con cui l'hai fatto: lo ritrovi in «Le mie classi».</p>`:'';
+  $('finesheet').classList.add('on');document.body.style.overflow='hidden';setTimeout(()=>$('finestelle').querySelector('button')?.focus({preventScroll:true}),60)};
+const disegnaFine=()=>{$('finestelle').innerHTML=stelle10(fineV,s=>`data-fv="${s}"`);$('finevt').innerHTML=fineV?`<b>${fineV} ${fineV===1?'stella':'stelle'} su ${VMAX}</b>`:`1 stella = poco adatto, ${VMAX} stelle = ottimo.`};
+const chiudiFine=()=>{$('finesheet').classList.remove('on');fineN=null;document.body.style.overflow=fullN||document.querySelector('.sheet.on')?'hidden':''};
+$('finesheet').addEventListener('click',e=>{const b=e.target.closest('button');if(e.target===$('finesheet')||b?.id==='finex'||b?.id==='fineno'){chiudiFine();return}if(!b||!fineN)return;
+  if(b.dataset.fv){fineV=+b.dataset.fv;disegnaFine();return}
+  if(b.dataset.fcl){const c=b.dataset.fcl;fineC=fineC===c?'':c;document.querySelectorAll('#finechips .chip').forEach(x=>x.setAttribute('aria-pressed',x.dataset.fcl===fineC));return}
+  if(b.id==='fineok'){const n=fineN,g=trova(n),msg=[];if(g&&fineV&&(g.voti||{})[utente.codice]!==fineV){g.voti=g.voti||{};g.voti[utente.codice]=fineV;salvaGiochi();msg.push(`voto ${fineV} su ${VMAX}`)}
+    if(fineC){const k=segnaFatto(n,fineC);msg.push(`svolto con la ${fineC} (${k}ª volta quest'anno)`)}chiudiFine();render();toast(msg.length?`Salvato: ${msg.join(', ')}.`:'Va bene, nessun voto.')}});
+$('fgsheet').addEventListener('click',e=>{const b=e.target.closest('button');if(e.target===$('fgsheet')||b?.id==='fgx'||b?.id==='fgok')chiudiGuidaFiltri()});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-guidaf]');if(!b)return;e.preventDefault();e.stopPropagation();apriGuidaFiltri()},true);
+// collega a un gioco molto simile (amministratore)
+let legDa=null;
+// nella scheda rapida di approvazione aggiorna solo il riquadro dei simili, senza perdere le scelte già fatte
+const aggLegQ=()=>{if(!qN||!$('qsheet').classList.contains('on'))return;const g=trova(qN);if(!g)return;const s=document.querySelector('#qbody .simbox2'),l=document.querySelector('#qbody .legbox');
+  const ns=simBox(g),nl=legBox(g);if(s){if(ns)s.outerHTML=ns;else s.remove()}else if(ns&&l)l.insertAdjacentHTML('beforebegin',ns);if(l)l.outerHTML=nl};
+const legCerca=()=>{const q=norm($('legq').value.trim()),g=trova(legDa);if(!g)return;const gia=new Set(g.legati||[]);
+  const sim=similiA(g,6).map(x=>x.g);const tutti=GIOCHI.filter(x=>x!==g&&x.stato!=='personale'&&!x.cestino&&!gia.has(x.n));
+  const L=q?tutti.filter(x=>norm(x.n).includes(q)).slice(0,30):[...new Set([...sim.filter(x=>!gia.has(x.n)),...tutti.slice(0,0)])];
+  $('legres').innerHTML=(q?'':(L.length?'<li class="legh">I più simili</li>':'<li class="legh">Scrivi il nome del gioco da collegare.</li>'))+L.map(x=>`<li><button type="button" data-legok="${esc(x.n)}"><b>${esc(x.n)}</b><small>${x.stato==='attesa'?'in attesa di approvazione':''}</small></button></li>`).join('')+(q&&!L.length?'<li class="legh">Nessun gioco con questo nome.</li>':'')};
+const apriLeg=n=>{legDa=n;$('legsub').textContent=`Il gioco «${n}» e quello che scegli compariranno uno in fondo all'altro, come «Giochi simili».`;$('legq').value='';legCerca();$('legsheet').classList.add('on');document.body.style.overflow='hidden';setTimeout(()=>$('legq').focus(),60)};
+const chiudiLeg=()=>{$('legsheet').classList.remove('on');legDa=null;document.body.style.overflow=fullN||document.querySelector('.sheet.on')?'hidden':''};
+$('legq').addEventListener('input',legCerca);
+$('legsheet').addEventListener('click',e=>{const b=e.target.closest('button');if(e.target===$('legsheet')||b?.id==='legx'){chiudiLeg();return}
+  if(b?.dataset.legok&&legDa){const a=legDa,c=b.dataset.legok;chiudiLeg();if(collega(a,c)){render();aggLegQ();toast(`Collegati: «${a}» e «${c}».`,'Annulla',()=>{scollega(a,c);render();toast('Collegamento tolto.')})}}});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-leg],[data-unleg],[data-legcerca]');if(!b||ruolo!=='adm')return;e.stopPropagation();
+  if(b.dataset.legcerca){apriLeg(b.dataset.legcerca);return}
+  if(b.dataset.leg){const a=b.dataset.leg,c=b.dataset.legb;if(collega(a,c)){render();aggLegQ();toast(`Collegati: «${a}» e «${c}». Ora compaiono uno in fondo all'altro.`,'Annulla',()=>{scollega(a,c);render();aggLegQ();toast('Collegamento tolto.')})}return}
+  if(b.dataset.unleg){const a=b.dataset.unleg,c=b.dataset.legb;scollega(a,c);render();aggLegQ();toast(`Scollegati: «${a}» e «${c}».`,'Annulla',()=>{collega(a,c);render();aggLegQ()})}},true);
 $('lezbody').addEventListener('change',e=>{if(e.target.id!=='lzcl'||!lezN)return;const c=e.target.value,n=lezN;if(!c)return;const k=segnaFatto(n,c);lezSegn={n,c};
   const sv=document.querySelector('#lezbody .lzsv');if(sv)sv.outerHTML=lzSvolto(n);toast(`Segnato: «${n}» con la ${c} (${k}ª volta quest'anno).`,'Annulla',()=>{togliFatto(n,c);if(lezSegn&&lezSegn.n===n&&lezSegn.c===c)lezSegn=null;const s2=document.querySelector('#lezbody .lzsv');if(s2&&lezN===n)s2.outerHTML=lzSvolto(n);toast('Segno tolto.')})});
 $('lezbody').addEventListener('click',e=>{if(!e.target.closest('[data-lzcl="vai"]'))return;e.stopPropagation();lezSegn=null;chiudiLezione();const b=[...document.querySelectorAll('.tab[data-v="classi"], #bnav [data-bn="classi"]')].find(x=>x.offsetParent);if(b)b.click()});
@@ -3091,7 +3202,7 @@ const daFare=()=>{const L=[];const nG=daApprovare().length,nM=inAttesa().filter(
   return L};
 const vaiTab=tab=>{vista='admin';adminTab=tab;aperto=null;if(fullN)chiudiFull();render();vaiPannello()};
 const elfoMenu=()=>{const adm=ruolo==='adm';const n=adm?daFare().reduce((a,x)=>a+x.n,0):0;menuOn=true;
-  $('ftxt').innerHTML=`<span class="fm-t">Cosa posso fare per te?</span><span class="fmenu"><button type="button" data-ai="trova">🔎 Trovami un gioco</button><button type="button" data-ai="guida">❓ Come si fa…?</button>${adm?`<button type="button" data-ai="todo">📋 Cose da fare${n?`<span class="fmn">${n}</span>`:''}</button>`:''}${BATTUTE_ATTIVE?'<button type="button" data-ai="battuta">😄 Una battuta o un indovinello</button>':''}<button type="button" data-ai="consiglio">💡 Un consiglio sull\'app</button></span>`;
+  $('ftxt').innerHTML=`<span class="fm-t">Cosa posso fare per te?</span><span class="fmenu"><button type="button" data-ai="trova">🔎 Trovami un gioco</button><button type="button" data-ai="guida">❓ Come si fa…?</button><button type="button" data-ai="filtri">🏷️ Cosa vogliono dire i filtri</button>${adm?`<button type="button" data-ai="todo">📋 Cose da fare${n?`<span class="fmn">${n}</span>`:''}</button>`:''}${BATTUTE_ATTIVE?'<button type="button" data-ai="battuta">😄 Una battuta o un indovinello</button>':''}<button type="button" data-ai="consiglio">💡 Un consiglio sull\'app</button></span>`;
   $('fumetto').hidden=false;clearTimeout(elfoT);elfoT=setTimeout(()=>{$('fumetto').hidden=true;menuOn=false},25000)};
 $('elfobtn').addEventListener('click',()=>{if(menuOn&&!$('fumetto').hidden){$('fumetto').hidden=true;menuOn=false;return}elfoMenu()});
 // battute e indovinelli dell'aiutante: tolti per ora su richiesta; per rimetterli basta scrivere true
@@ -3109,7 +3220,8 @@ $('fumetto').addEventListener('click',e=>{const b=e.target.closest('[data-ai]');
   if(a==='altra'||a==='battuta'){elfoBattuta();$('ftxt').querySelector('[data-ai="svela"],[data-ai="altra"]')?.focus();return}
   if(a==='menu'){elfoMenu();return}
   $('fumetto').hidden=true;menuOn=false;
-  if(a==='consiglio'){elfoParla(false);return}if(a==='trova')apriTrova();else if(a==='guida')apriGuida();else if(a==='todo')apriTodo()});
+  if(a==='consiglio'){elfoParla(false);return}if(a==='trova')apriTrova();else if(a==='guida')apriGuida();
+if(a==='filtri'){apriGuidaFiltri()}else if(a==='todo')apriTodo()});
 const apriAi=(titolo,html)=>{W=null;$('ait').textContent=titolo;$('aibody').innerHTML=html;$('aisheet').classList.add('on');document.body.style.overflow='hidden';$('aisheet').querySelector('.form').scrollTop=0;$('aisheet').scrollTop=0};
 const chiudiAi=()=>{$('aisheet').classList.remove('on');document.body.style.overflow=(fullN||!$('lez').hidden)?'hidden':'';W=null};
 $('aix').addEventListener('click',chiudiAi);
@@ -3586,6 +3698,7 @@ $('lf').addEventListener('submit',e=>{e.preventDefault();
   if(lstep==='code'){const c=normCod($('lc').value);
     if(!c)return lerr('Scrivi il tuo codice di accesso.');
     const u=trovaCodice(c);pwErr=0;
+    if(!u&&leggiA('bacheca-eliminati').includes(c))return lerr('Il tuo account è stato eliminato dall\'amministratore. Se pensi che sia un errore, rivolgiti a lui.');
     if(!u)return lerr('Codice non riconosciuto. Controlla di averlo scritto bene.');
     if(u.stato==='disattivato')return lerr('Questo codice è stato disattivato. Rivolgiti all\'amministratore.');
     lutente=u;
@@ -3671,7 +3784,7 @@ const barraRete=()=>{let b=$('offbar');if(!b){b=document.createElement('div');b.
   const off=navigator.onLine===false;b.hidden=!off||!utente;b.textContent='Sei offline: puoi continuare a usare Ludarium. Salvo le modifiche appena torna la connessione.'};
 addEventListener('online',barraRete);addEventListener('offline',barraRete);
 
-const msgStato=d=>d&&d.stato==='disattivato'?'Questo codice è stato disattivato. Rivolgiti all\'amministratore.':d&&(d.stato==='nuovo'||d.uid)?'La tua password è stata reimpostata: scrivi il tuo codice e creane una nuova.':'Questo codice non è attivo. Rivolgiti all\'amministratore.';
+const msgStato=d=>!d?'Il tuo account è stato eliminato dall\'amministratore. Se pensi che sia un errore, rivolgiti a lui.':d.stato==='disattivato'?'Questo codice è stato disattivato. Rivolgiti all\'amministratore.':d&&(d.stato==='nuovo'||d.uid)?'La tua password è stata reimpostata: scrivi il tuo codice e creane una nuova.':'Questo codice non è attivo. Rivolgiti all\'amministratore.';
 /* ---------- avvio ---------- */
 // apertura veloce: su telefono e iPad, se eri già dentro, Ludarium si apre subito con i dati sul dispositivo
 // e intanto si collega; se il collegamento dice che non puoi più entrare, torna alla pagina di accesso.
@@ -3770,7 +3883,7 @@ const ricomponiOra=()=>{if(!tuttiArrivati())return;if(Object.keys(ONL.timer).len
   else{const io=R.io;U=io?[{...io,codice:C}]:leggiA('bacheca-utenti-v2').filter(u=>u.codice===C)}
   if(U.length){salvaL('bacheca-utenti-v2',(U));B.utenti=new Map(U.map(u=>[u.codice,J(soloCampi(u,UTENTE_CAMPI))]))}
   const meR=ONL.adm?(R.utenti||new Map()).get(C):R.io;
-  if(!meR&&utente){ONL.inPull=false;esci('Il tuo account non esiste più. Rivolgiti all\'amministratore.');return}
+  if(!meR&&utente){ONL.inPull=false;esci('Il tuo account è stato eliminato dall\'amministratore. Se pensi che sia un errore, rivolgiti a lui.');return}
   if(meR&&utente){if(meR.stato!=='attivo'||(meR.uid&&ONL.auth.currentUser&&meR.uid!==ONL.auth.currentUser.uid)){ONL.inPull=false;esci(msgStato(meR));return}
     if((meR.ruolo==='adm')!==ONL.adm){ONL.inPull=false;svuotaCoda();toast('Il tuo ruolo è cambiato: ricarico Ludarium.');setTimeout(()=>location.reload(),900);return}}
   }finally{ONL.inPull=false}
@@ -3839,7 +3952,7 @@ const invia=k=>{if(!ONL.pronto)return;if(!ONL.baseOk){ONL.push(k);return}const F
         else if(jd!==prima){const p=JSON.parse(prima),ch={};UTENTE_CAMPI.forEach(f=>{if(f!=='uid'&&f!=='principale'&&d[f]!==undefined&&J(d[f])!==J(p[f]))ch[f]=d[f]});
           if(p.uid&&!d.uid&&d.stato==='nuovo')ch.uid=F.deleteField();if(Object.keys(ch).length)ops.push(()=>F.updateDoc(rif('utenti',C2),ch));if(p.stato!==d.stato||p.nome!==d.nome||(p.gen||0)!==(d.gen||0))set(rif('accessi',C2),{stato:d.stato,nome:String(d.nome||''),gen:d.gen||0})}});
       salvaL(k,L);
-      BU.forEach((j,C2)=>{if(L.some(u=>u.codice===C2))return;const p=JSON.parse(j);if(p.principale)return;del(rif('utenti',C2));del(rif('accessi',C2));if(p.pid&&!L.some(u=>u.pid===p.pid))del(rif('personali',p.pid))})}
+      BU.forEach((j,C2)=>{if(L.some(u=>u.codice===C2))return;const p=JSON.parse(j);if(p.principale)return;del(rif('utenti',C2));set(rif('accessi',C2),{stato:'eliminato',nome:String(p.nome||''),gen:p.gen||0});if(p.pid&&!L.some(u=>u.pid===p.pid))del(rif('personali',p.pid))})}
     else{const me=L.find(u=>u.codice===C);if(me){const d=soloCampi(me,UTENTE_PROPRI),prima=JSON.parse(BU.get(C)||'{}');const ch={};UTENTE_PROPRI.forEach(f=>{if(J(d[f])!==J(prima[f])&&d[f]!==undefined)ch[f]=d[f]});if(Object.keys(ch).length)ops.push(()=>F.updateDoc(rif('utenti',C),ch))}}}
   else if(k==='bacheca-suggerimenti'){const L=leggiA(k).filter(obj),BS=B.sugg||new Map();L.forEach(s=>{if(!s.id)s.id=nid();const j=J(s);if(j===BS.get(s.id))return;if(!BS.has(s.id))set(rif('suggerimenti',s.id),pulito({...s,c:s.c||C}));else if(ADM)set(rif('suggerimenti',s.id),pulito(s))});
     if(ADM)BS.forEach((j,id)=>{if(!L.some(s=>s.id===id))del(rif('suggerimenti',id))})}
@@ -3854,6 +3967,7 @@ const loginOnline=async()=>{const F=ONL.fb;
   if(lstep==='code'){const c=normCod($('lc').value);if(!c)return lerr('Scrivi il tuo codice di accesso.');
     let a=null;try{const s=await F.getDoc(rif('accessi',c));a=s.exists()?s.data():null}catch(e){return lerr(msgErr(e))}
     if(!a)return lerr('Codice non riconosciuto. Controlla di averlo scritto bene.');
+    if(a.stato==='eliminato')return lerr('Il tuo account è stato eliminato dall\'amministratore. Se pensi che sia un errore, rivolgiti a lui.');
     if(a.stato==='disattivato')return lerr('Questo codice è stato disattivato. Rivolgiti all\'amministratore.');
     lutente={codice:c,nome:a.nome||'',stato:a.stato,gen:Number.isInteger(a.gen)?a.gen:0,pw:a.stato==='attivo'?'online':null};
     if(a.stato==='attivo'&&$('lp').value){lstep='pw';return loginOnline()}
