@@ -1044,6 +1044,14 @@ details>summary{min-height:44px;box-sizing:border-box}.riep .lnk{min-width:44px;
 .fgsel{margin:10px 0 0!important;font-size:13px!important;color:var(--soft)}
 .fgstar{color:var(--or);font-size:20px;line-height:1}
 .fineform .chips .chip[aria-pressed=true]{background:var(--blue);color:var(--on);border-color:var(--blue)}
+.carat{display:grid;gap:6px;margin:14px 0 8px}
+.crow{display:grid;grid-template-columns:minmax(110px,150px) minmax(0,1fr);gap:4px 10px;align-items:start}
+.clab{display:inline-flex;align-items:center;gap:6px;justify-content:flex-start;text-align:left;border:0;background:none;padding:4px 0;min-height:32px;color:var(--soft);font:inherit;font-size:14px;font-weight:600;cursor:pointer;text-decoration:underline dotted;text-underline-offset:3px}
+.clab .ico{width:16px;height:16px;flex:none;color:var(--blue)}
+.clab:hover{color:var(--blue)}
+.cval{display:flex;flex-wrap:wrap;gap:6px;padding-top:4px}
+@media(max-width:400px){.crow{grid-template-columns:104px minmax(0,1fr);gap:4px 8px}.clab{font-size:13px;gap:4px}.clab .ico{width:14px;height:14px}}
+.fgcard.fgon{outline:3px solid var(--or);outline-offset:2px}
 @supports (color:light-dark(#000,#fff)){:root{--bg:#ffffff;--bg:light-dark(#ffffff,#10141d);--ink:#1b2233;--ink:light-dark(#1b2233,#eef1f6);--soft:#646b78;--soft:light-dark(#646b78,#a3abb9);--line:#e3e5e9;--line:light-dark(#e3e5e9,#2a3140);--card:#ffffff;--card:light-dark(#ffffff,#161b26);--tint:#f2f3f5;--tint:light-dark(#f2f3f5,#1c2230);--grey:#dfe2e7;--grey:light-dark(#dfe2e7,#3a4252);--blue:#1f4fd1;--blue:light-dark(#1f4fd1,#8fb0ff);--blueb:#edf2ff;--blueb:light-dark(#edf2ff,#1c2a4f);--green:#12906a;--green:light-dark(#12906a,#4cc59b);--or:#e85d12;--or:light-dark(#e85d12,#ff8a45);--orb:#fff1e8;--orb:light-dark(#fff1e8,#3a2414);--on:#fff;--on:light-dark(#fff,#0f1420)}}@supports (color:light-dark(#000,#fff)){.c-or{--cb:#fff1e8;--cb:light-dark(#fff1e8,#3a2214);--cc:#d4520c;--cc:light-dark(#d4520c,#ff9d63)}}@supports (color:light-dark(#000,#fff)){.c-rd{--cb:#fdecec;--cb:light-dark(#fdecec,#3a1a1a);--cc:#c62f2f;--cc:light-dark(#c62f2f,#ff8a8a)}}@supports (color:light-dark(#000,#fff)){.c-vi{--cb:#f1ecfd;--cb:light-dark(#f1ecfd,#261f3d);--cc:#6b4fc2;--cc:light-dark(#6b4fc2,#c3b2ff)}}@supports (color:light-dark(#000,#fff)){.c-gr{--cb:#e7f5ec;--cb:light-dark(#e7f5ec,#173222);--cc:#1d7a4c;--cc:light-dark(#1d7a4c,#8fd9b0)}}@supports (color:light-dark(#000,#fff)){.smc.zero{--cc:#8a93a3;--cc:light-dark(#8a93a3,#7d8596)}}@supports (color:light-dark(#000,#fff)){.g-giochi{--gc:#1f4fd1;--gc:light-dark(#1f4fd1,#9db5ff);--gb:#e8eefc;--gb:light-dark(#e8eefc,#1c2747)}}@supports (color:light-dark(#000,#fff)){.g-colleghi{--gc:#1d7a4c;--gc:light-dark(#1d7a4c,#8fd9b0);--gb:#e6f4ec;--gb:light-dark(#e6f4ec,#173222)}}@supports (color:light-dark(#000,#fff)){.g-impost{--gc:#6b4fc2;--gc:light-dark(#6b4fc2,#c3b2ff);--gb:#f0ebfc;--gb:light-dark(#f0ebfc,#261f3d)}}@supports (color:light-dark(#000,#fff)){:root.natale{--blue:#1b6b45;--blue:light-dark(#1b6b45,#6fd19b);--blueb:#e8f3ec;--blueb:light-dark(#e8f3ec,#16301f);--or:#b8323f;--or:light-dark(#b8323f,#ff8a95);--orb:#fbeef0;--orb:light-dark(#fbeef0,#3a1a1e);--green:#1b6b45;--green:light-dark(#1b6b45,#6fd19b);--bg:#fffdf8;--bg:light-dark(#fffdf8,#0f1712);--tint:#f7f2e9;--tint:light-dark(#f7f2e9,#17231b);--line:#e9e1d2;--line:light-dark(#e9e1d2,#2b3a30)}}@supports (color:light-dark(#000,#fff)){:root.natale.contrasto{--bg:#fff;--bg:light-dark(#fff,#000);--card:#fff;--card:light-dark(#fff,#000);--tint:#fff;--tint:light-dark(#fff,#000);--blue:#00502a;--blue:light-dark(#00502a,#7dffb0);--blueb:#fff;--blueb:light-dark(#fff,#000);--or:#9b0d1f;--or:light-dark(#9b0d1f,#ff8a95);--orb:#fff;--orb:light-dark(#fff,#000);--green:#00502a;--green:light-dark(#00502a,#7dffb0);--line:#000;--line:light-dark(#000,#fff)}}@supports (color:light-dark(#000,#fff)){:root.pasqua{--blue:#2b7a57;--blue:light-dark(#2b7a57,#8fdcb4);--blueb:#e6f5ec;--blueb:light-dark(#e6f5ec,#16302a);--or:#c2410c;--or:light-dark(#c2410c,#ffb070);--orb:#fff3c4;--orb:light-dark(#fff3c4,#3a2e12);--green:#3f8f57;--green:light-dark(#3f8f57,#8fd9a6);--bg:#fffcee;--bg:light-dark(#fffcee,#14130f);--tint:#fff8dc;--tint:light-dark(#fff8dc,#1e1c14)}}@supports (color:light-dark(#000,#fff)){.pasqua .g-giochi{--gc:#c2410c;--gc:light-dark(#c2410c,#ffb070);--gb:#fff3c4;--gb:light-dark(#fff3c4,#3a2e12)}}@supports (color:light-dark(#000,#fff)){.pasqua .g-impost{--gc:#b3245d;--gc:light-dark(#b3245d,#ffa3c6);--gb:#ffe4ee;--gb:light-dark(#ffe4ee,#3a1f2b)}}@supports (color:light-dark(#000,#fff)){.pasqua .smc.c-gr,.pasqua .g-colleghi{--cc:#2b7a57;--cc:light-dark(#2b7a57,#8fdcb4)}}@supports (color:light-dark(#000,#fff)){:root.pasqua.contrasto{--bg:#fff;--bg:light-dark(#fff,#000);--card:#fff;--card:light-dark(#fff,#000);--tint:#fff;--tint:light-dark(#fff,#000);--blue:#00613a;--blue:light-dark(#00613a,#7dffb0);--blueb:#fff;--blueb:light-dark(#fff,#000);--or:#a3124f;--or:light-dark(#a3124f,#ff9ad0);--orb:#fff;--orb:light-dark(#fff,#000);--green:#00613a;--green:light-dark(#00613a,#7dffb0);--line:#000;--line:light-dark(#000,#fff)}}@supports (color:light-dark(#000,#fff)){:root.contrasto{--bg:#fff;--bg:light-dark(#fff,#000);--card:#fff;--card:light-dark(#fff,#000);--tint:#fff;--tint:light-dark(#fff,#000);--ink:#000;--ink:light-dark(#000,#fff);--soft:#000;--soft:light-dark(#000,#fff);--line:#000;--line:light-dark(#000,#fff);--grey:#000;--grey:light-dark(#000,#fff);--blue:#0033a0;--blue:light-dark(#0033a0,#ffe600);--blueb:#fff;--blueb:light-dark(#fff,#000);--or:#a33100;--or:light-dark(#a33100,#ffe600);--orb:#fff;--orb:light-dark(#fff,#000);--green:#005a32;--green:light-dark(#005a32,#7dffb0);--on:#fff;--on:light-dark(#fff,#000)}}@supports (color:light-dark(#000,#fff)){:root:not(.natale):not(.pasqua):not(.contrasto){--bg:#f8faf9;--bg:light-dark(#f8faf9,#0f181b);--ink:#17262b;--ink:light-dark(#17262b,#e8f1f2);--soft:#5b6b70;--soft:light-dark(#5b6b70,#a6b6ba);--line:#e1e8e6;--line:light-dark(#e1e8e6,#24363b);--card:#fff;--card:light-dark(#fff,#152226);--tint:#f1f5f4;--tint:light-dark(#f1f5f4,#1a2a2e);--grey:#d8e2df;--grey:light-dark(#d8e2df,#33474c);--blue:#0f6e82;--blue:light-dark(#0f6e82,#6dd3e0);--blueb:#e5f3f5;--blueb:light-dark(#e5f3f5,#133238);--green:#1f8a5f;--green:light-dark(#1f8a5f,#5fd0a0);--or:#c0532f;--or:light-dark(#c0532f,#ff9f86);--orb:#fdeee8;--orb:light-dark(#fdeee8,#3a1f17);--on:#fff;--on:light-dark(#fff,#0f181b)}}@supports (color:light-dark(#000,#fff)){:root:not(.natale):not(.pasqua):not(.contrasto) .g-giochi{--gc:#0f6e82;--gc:light-dark(#0f6e82,#6dd3e0);--gb:#e5f3f5;--gb:light-dark(#e5f3f5,#133238)}}</style>
 </head>
 <body>
@@ -1577,8 +1585,8 @@ const FG_OPZ={'Singola':'ognuno gioca da solo','Coppie':'si gioca in due','Terze
   'Riscaldamento':'attivare il corpo all\'inizio della lezione','Coordinazione':'muovere insieme mani, piedi, occhi','Equilibrio':'stare stabili, fermi o in movimento','Velocità':'reagire e correre in fretta',
   'Orientamento spaziale':'capire dove sono io, gli altri e gli oggetti','Collaborazione':'lavorare insieme per uno scopo','Inclusione':'tutti partecipano, anche chi ha più difficoltà','Percezione corporea':'conoscere e sentire il proprio corpo',
   'A punti':'si sommano i punti','A round':'si gioca a manche'};
-const apriGuidaFiltri=()=>{const b=$('fgbody');b.innerHTML=`<p class="lead" style="margin:0 0 14px">Ogni gioco ha delle <b>etichette</b> (le vedi in alto quando lo apri). Le stesse voci servono come <b>filtri</b> per trovare i giochi giusti: tocca «Filtri» sopra l'elenco e scegli quello che ti serve.</p>
-  <div class="fggrid">${FILTRI.map(f=>`<section class="fgcard"><h3>${ico(f.k)}${esc(f.t)}</h3><p>${esc(FG_DESCR[f.k]||f.hint||'Una caratteristica del gioco scelta dall\'amministratore.')}</p>
+const apriGuidaFiltri=k=>{const b=$('fgbody');b.innerHTML=`<p class="lead" style="margin:0 0 14px">Ogni gioco ha delle <b>etichette</b> (le vedi in alto quando lo apri). Le stesse voci servono come <b>filtri</b> per trovare i giochi giusti: tocca «Filtri» sopra l'elenco e scegli quello che ti serve.</p>
+  <div class="fggrid">${FILTRI.map(f=>`<section class="fgcard" id="fg-${esc(f.k)}"><h3>${ico(f.k)}${esc(f.t)}</h3><p>${esc(FG_DESCR[f.k]||f.hint||'Una caratteristica del gioco scelta dall\'amministratore.')}</p>
     <ul>${f.o.map(o=>`<li><span class="tag${f.k==='classi'?' '+livello(o):f.k==='durata'?' t':f.k==='obiettivi'?' ob':''}">${ico(f.k,o)}${esc(o)}</span>${FG_OPZ[o]?`<small>${esc(FG_OPZ[o])}</small>`:''}</li>`).join('')}</ul>
     <p class="fgsel">${f.multi?'Nei filtri puoi sceglierne più di una.':'Nei filtri ne scegli una.'}</p></section>`).join('')}
     <section class="fgcard"><h3>Le altre etichette</h3><ul class="fgaltre">
@@ -1588,7 +1596,7 @@ const apriGuidaFiltri=()=>{const b=$('fgbody');b.innerHTML=`<p class="lead" styl
       <li><span class="stato personale">Solo tuo</span><small>è nella tua bacheca: lo vedi solo tu finché non lo proponi</small></li>
       <li><span class="tag miss">da completare</span><small>manca un'informazione: l'amministratore la aggiungerà</small></li>
       <li><span class="fgstar">★</span><small>la stella accanto al gioco lo mette nei tuoi preferiti</small></li></ul></section></div>`;
-  $('fgsheet').classList.add('on');document.body.style.overflow='hidden';setTimeout(()=>$('fgx').focus({preventScroll:true}),60)};
+  $('fgsheet').classList.add('on');document.body.style.overflow='hidden';setTimeout(()=>{$('fgx').focus({preventScroll:true});const c=k&&document.getElementById('fg-'+k);if(c){c.scrollIntoView({block:'start'});c.classList.add('fgon');setTimeout(()=>c.classList.remove('fgon'),1600)}},60)};
 const chiudiGuidaFiltri=()=>{$('fgsheet').classList.remove('on');document.body.style.overflow=fullN||document.querySelector('.sheet.on')?'hidden':''};
 const costruisciFiltri=()=>{$('filters').innerHTML = `<p class="fgtop"><button type="button" class="lnk" data-guidaf="1">Cosa vogliono dire questi filtri?</button></p>`+FILTRI.map(f=>`<div class="grp"><h3>${ico(f.k)}${esc(f.t)}</h3><div class="chips">${
   f.o.map(o=>`<button class="chip" data-k="${f.k}" data-v="${esc(o)}" aria-pressed="false">${icoV(f.k,o)}${esc(o)}</button>`).join('')}</div>${f.hint?`<p class="hint">${f.hint}</p>`:''}</div>`).join('')+'<div class="freset"><button class="btn" id="reset">Azzera filtri</button></div>'};
@@ -1708,8 +1716,8 @@ const schedaDiff=(G,g,B)=>`<div class="detail">
   ${azioni(G)}
 </div>`;
 const schedaN = (G,g=G)=>`<div class="detail">
-  <div class="tags">${FILTRI.map(f=>{const v=vals(g,f);const c=f.k==='durata'?' t':f.k==='obiettivi'?' ob':'';
-    return v.length?v.map(x=>`<span class="tag${f.k==='classi'?' '+livello(x):c}">${ico(f.k,x)}${esc(x)}</span>`).join(''):f.k==='sport'?'':`<span class="tag miss">${ico(f.k)}${esc(f.t)} da completare</span>`}).join('')}<button type="button" class="tagq" data-guidaf="1" aria-label="Cosa vogliono dire queste etichette?">?</button></div>
+  <div class="carat">${FILTRI.map(f=>{const v=vals(g,f);if(!v.length&&f.k==='sport')return '';const c=f.k==='durata'?' t':f.k==='obiettivi'?' ob':'';
+    return `<div class="crow"><button type="button" class="clab" data-guidaf="${esc(f.k)}" title="Cosa vuol dire «${esc(f.t)}»?">${ico(f.k)}${esc(f.t)}</button><span class="cval">${v.length?v.map(x=>`<span class="tag${f.k==='classi'?' '+livello(x):c}">${esc(x)}</span>`).join(''):`<span class="tag miss">da completare</span>`}</span></div>`}).join('')}</div>
   ${g.autore!=='Amministratore'?`<p class="autore">Proposto da: ${esc(g.autore)}</p>`:''}
   ${vista==='admin'&&G.bozza&&G.stato==='pubblicato'?`<p class="box mod">Questa è la modifica proposta da ${esc(daMod(G))}${G.bozza.n&&G.bozza.n!==G.n?` (nome attuale: "${esc(G.n)}")`:''}. Finché non la approvi, tutti vedono la versione attuale.</p>`:''}
   ${ruolo==='adm'&&G.nascosto&&G.stato==='pubblicato'?'<p class="box nasc">'+OCCHIO_NO+' <b>Gioco nascosto.</b> Gli insegnanti non lo vedono: non compare nell\'elenco, nella ricerca, nei preferiti e nemmeno con il link. Lo vedi solo tu.</p>':''}
@@ -2525,7 +2533,7 @@ $('pubb').addEventListener('click',()=>{pubblicaOra=true;const f=$('form');if(f.
 $('salva').addEventListener('click',()=>{pubblicaOra=false});
 $('rifb').addEventListener('click',()=>{const n=inModifica;chiudi();rifiuta=n;if(OPZ.full){apriFull(n)}else{aperto=n;render()}setTimeout(()=>(document.querySelector('#full.on #mot')||$('mot'))?.focus(),50)});
 
-document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(lezN){chiudiLezione();return}if($('sheet').classList.contains('on'))chiudi();else if($('osheet').classList.contains('on'))chiudiOpz();else if($('nsheet').classList.contains('on'))chiudiNotif();else if($('invsheet').classList.contains('on'))chiudiInv();else if($('csheet').classList.contains('on'))chiudiCond();else if($('sgsheet').classList.contains('on'))chiudiSg();else if(fullN)chiudiFull()});
+document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(lezN){terminaLezione();return}if($('sheet').classList.contains('on'))chiudi();else if($('osheet').classList.contains('on'))chiudiOpz();else if($('nsheet').classList.contains('on'))chiudiNotif();else if($('invsheet').classList.contains('on'))chiudiInv();else if($('csheet').classList.contains('on'))chiudiCond();else if($('sgsheet').classList.contains('on'))chiudiSg();else if(fullN)chiudiFull()});
 
 /* ---------- eventi ---------- */
 const trova=n=>GIOCHI.find(x=>x.n===n);
@@ -2899,7 +2907,8 @@ $('vistasw').addEventListener('click',()=>{if(utente?.ruolo!=='adm')return;ruolo
 const chiudiCond=()=>{$('csheet').classList.remove('on');document.body.style.overflow=fullN?'hidden':''};
 $('cx').addEventListener('click',chiudiCond);$('csheet').addEventListener('click',e=>{if(e.target===$('csheet'))chiudiCond()});
 $('ccopia').addEventListener('click',()=>{navigator.clipboard.writeText($('clink').value).then(()=>{$('cok').textContent='Link copiato: ora puoi incollarlo dove vuoi.'},()=>{$('clink').select();$('cok').textContent='Seleziona il link e copialo.'})});
-$('lezx').addEventListener('click',()=>{const n=lezN,dur=Date.now()-lezT0,giaSegnato=lezSegn&&lezSegn.n===n;lezSegn=null;chiudiLezione();if(n&&utente&&dur>=20000)apriFine(n,giaSegnato)});
+const terminaLezione=()=>{const n=lezN,dur=Date.now()-lezT0,giaSegnato=lezSegn&&lezSegn.n===n;lezSegn=null;chiudiLezione();if(n&&utente&&dur>=5000)apriFine(n,giaSegnato)};
+$('lezx').addEventListener('click',terminaLezione);
 // finestra di fine lezione: voto da 1 a 10 e, se non l'hai già segnato, la classe
 let fineN=null,fineV=0,fineC='';
 const apriFine=(n,giaSegnato)=>{const g=trova(n);if(!g)return;fineN=n;fineV=(g.voti||{})[utente.codice]||0;fineC='';
@@ -2914,7 +2923,7 @@ $('finesheet').addEventListener('click',e=>{const b=e.target.closest('button');i
   if(b.id==='fineok'){const n=fineN,g=trova(n),msg=[];if(g&&fineV&&(g.voti||{})[utente.codice]!==fineV){g.voti=g.voti||{};g.voti[utente.codice]=fineV;salvaGiochi();msg.push(`voto ${fineV} su ${VMAX}`)}
     if(fineC){const k=segnaFatto(n,fineC);msg.push(`svolto con la ${fineC} (${k}ª volta quest'anno)`)}chiudiFine();render();toast(msg.length?`Salvato: ${msg.join(', ')}.`:'Va bene, nessun voto.')}});
 $('fgsheet').addEventListener('click',e=>{const b=e.target.closest('button');if(e.target===$('fgsheet')||b?.id==='fgx'||b?.id==='fgok')chiudiGuidaFiltri()});
-document.addEventListener('click',e=>{const b=e.target.closest('[data-guidaf]');if(!b)return;e.preventDefault();e.stopPropagation();apriGuidaFiltri()},true);
+document.addEventListener('click',e=>{const b=e.target.closest('[data-guidaf]');if(!b)return;e.preventDefault();e.stopPropagation();apriGuidaFiltri(b.dataset.guidaf==='1'?null:b.dataset.guidaf)},true);
 // collega a un gioco molto simile (amministratore)
 let legDa=null;
 // nella scheda rapida di approvazione aggiorna solo il riquadro dei simili, senza perdere le scelte già fatte
@@ -3288,7 +3297,7 @@ $('aibody').addEventListener('click',e=>{const b=e.target.closest('button');if(!
 const visibileEl=s=>[].concat(s).map(x=>[...document.querySelectorAll(x)].find(el=>el.offsetParent!==null||el.getClientRects().length)).find(Boolean);
 const indica=s=>{const el=visibileEl(s);if(!el){toast('Non lo trovo in questa pagina: segui i passaggi scritti.');return}
   el.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});document.querySelectorAll('.indica').forEach(x=>x.classList.remove('indica'));el.classList.add('indica');setTimeout(()=>el.classList.remove('indica'),4600)};
-const vaiHome=()=>{if(fullN)chiudiFull();if(!$('lez').hidden)chiudiLezione();if(vista!=='tutti'){vista='tutti';aperto=null}render()};
+const vaiHome=()=>{if(fullN)chiudiFull();if(!$('lez').hidden)terminaLezione();if(vista!=='tutti'){vista='tutti';aperto=null}render()};
 const apriPrimo=()=>{vaiHome();const n=aperto||document.querySelector('#list .row')?.dataset.n;if(n&&aperto!==n)apriGioco(n)};
 const IN_G=s=>[`#full.on ${s}`,`.item.open ${s}`,`.detail ${s}`];
 const GUIDA=[
@@ -4036,7 +4045,7 @@ if(ONLINE){ONLH=ONL;$('app').hidden=true;$('login').hidden=true;$('notaprova').h
 /* ---------- aggiornamenti senza domande: la nuova versione si usa e basta ----------
    Ogni aggiornamento: cambiare APP_VER e scrivere in NOVITA una frase. Nessuna conferma, nessuna nuova accettazione
    (l'informativa si fa riaccettare SOLO se cambia davvero il modo di usare i dati: in quel caso si cambia PRIV_TS). */
-const APP_VER='2026.12.07.2111',NOVITA='';
+const APP_VER='2026.12.07.2122',NOVITA='';
 setTimeout(()=>{try{const v=leggi('bacheca-versione',null);if(utente&&v&&v!==APP_VER&&NOVITA)toast('Ludarium si è aggiornato. '+NOVITA);scrivi('bacheca-versione',APP_VER)}catch(e){}},1500);
 }
 </script>
