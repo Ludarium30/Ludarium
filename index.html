@@ -1772,7 +1772,7 @@ const schedaDiff=(G,g,B)=>`<div class="detail">
   ${azioni(G)}
 </div>`;
 const schedaN = (G,g=G)=>`<div class="detail">
-  <div class="carat">${FILTRI.map(f=>{const v=vals(g,f);if(!v.length&&f.k==='sport')return '';const c=f.k==='durata'?' t':f.k==='obiettivi'?' ob':'';
+  <div class="carat">${FILTRI.map(f=>{const v=vals(g,f);if(!v.length&&f.k==='sport')return '';const c='';
     return `<div class="crow"><button type="button" class="clab" data-guidaf="${esc(f.k)}" title="Cosa vuol dire «${esc(f.t)}»?">${ico(f.k)}${esc(f.t)}</button><span class="cval">${v.length?v.map(x=>`<span class="tag${f.k==='classi'?' '+livello(x):c}">${esc(x)}</span>`).join(''):`<span class="tag miss">da completare</span>`}</span></div>`}).join('')}</div>
   ${g.autore!=='Amministratore'?`<p class="autore">Proposto da: ${esc(g.autore)}</p>`:''}
   ${vista==='admin'&&G.bozza&&G.stato==='pubblicato'?`<p class="box mod">Questa è la modifica proposta da ${esc(daMod(G))}${G.bozza.n&&G.bozza.n!==G.n?` (nome attuale: "${esc(G.n)}")`:''}. Finché non la approvi, tutti vedono la versione attuale.</p>`:''}
@@ -4189,7 +4189,7 @@ if(ONLINE){ONLH=ONL;$('app').hidden=true;$('login').hidden=true;$('notaprova').h
 /* ---------- aggiornamenti senza domande: la nuova versione si usa e basta ----------
    Ogni aggiornamento: cambiare APP_VER e scrivere in NOVITA una frase. Nessuna conferma, nessuna nuova accettazione
    (l'informativa si fa riaccettare SOLO se cambia davvero il modo di usare i dati: in quel caso si cambia PRIV_TS). */
-const APP_VER='2026.12.07.2202',NOVITA='';
+const APP_VER='2026.12.07.2214',NOVITA='';
 setTimeout(()=>{try{const v=leggi('bacheca-versione',null);if(utente&&v&&v!==APP_VER&&NOVITA)toast('Ludarium si è aggiornato. '+NOVITA);scrivi('bacheca-versione',APP_VER)}catch(e){}},1500);
 }
 </script>
