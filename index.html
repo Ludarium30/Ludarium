@@ -73,6 +73,7 @@ h1{font:700 clamp(30px,5vw,44px)/1.05 Outfit,system-ui,sans-serif;letter-spacing
 .seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--card)}
 .seg button{min-height:40px;padding:0 14px;border:0;background:none;color:var(--ink);font-size:14px}
 .seg button[aria-pressed=true]{background:var(--blue);color:var(--on);font-weight:600}
+.tm-full{display:inline-flex;align-items:center;justify-content:center}
 .btn{min-height:44px;padding:0 18px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-weight:600;font-size:15px}
 .btn.main{background:var(--blue);border-color:var(--blue);color:var(--on)}
 .btn.acc{background:var(--or);border-color:var(--or);color:var(--on)}
@@ -506,7 +507,11 @@ details>summary{padding-block:11px}
 .stat{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:14px;border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);text-align:left;min-height:92px}
 .stat:hover{border-color:var(--blue)}
 .stat:focus-visible{outline:3px solid var(--or);outline-offset:2px}
-.stat .num{font:700 clamp(26px,6vw,34px)/1 Outfit,system-ui,sans-serif;color:var(--blue);font-variant-numeric:tabular-nums}
+.stat .num{position:relative;display:grid;place-items:center;width:72px;height:72px;margin:0 0 6px;font:700 clamp(21px,5.2vw,27px)/1 Outfit,system-ui,sans-serif;color:var(--blue);font-variant-numeric:tabular-nums}
+.stat .ring{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke-width:7;stroke-linecap:round}
+.stat .ring .rt{stroke:currentColor;opacity:.16}.stat .ring .ra{stroke:currentColor}
+.stat .rn{position:relative}
+@media(max-width:360px){.stat .num{width:60px;height:60px;font-size:20px}}
 .stat.hot{background:var(--orb);border-color:transparent}.stat.hot .num{color:var(--or)}
 .stat .lab{font-size:14px;font-weight:600}
 .stat .sub{font-size:12px;color:var(--soft)}
@@ -589,9 +594,13 @@ details>summary{padding-block:11px}
 .lv.fat{background:#e7f4ea;background:light-dark(#e7f4ea,#173222);color:#1d6b35;color:light-dark(#1d6b35,#9ad7ad)}
 .lznota{border:2px dashed #7a8599;border-radius:14px;padding:10px 16px;margin:0 0 8px;font-size:.85em}
 .gdg{list-style:none;margin:4px 0 18px}
-.gdgin{border:2px solid var(--blue);border-radius:18px;padding:14px 16px;background:linear-gradient(135deg,var(--blueb),var(--card) 70%)}
+.gdgin{border:2px solid var(--blue);border-radius:20px;padding:14px;background:linear-gradient(135deg,var(--blueb),var(--card) 70%);display:grid;gap:12px;box-shadow:0 6px 18px rgba(15,40,60,.08)}
+.gdgd{display:block;margin:0;padding:0;border:0;width:100%;max-width:none;aspect-ratio:16/8;cursor:pointer}
+.gdgd svg{pointer-events:none}
+.gdgt{min-width:0;padding:0 2px}
+@media(min-width:620px){.gdgin.con{grid-template-columns:minmax(0,42%) minmax(0,1fr);align-items:center;gap:18px}.gdgd{aspect-ratio:16/10}}
 .gdgl{display:inline-block;font-size:13px;font-weight:700;color:var(--blue);text-transform:uppercase;letter-spacing:.05em;margin:0 0 4px}
-.gdgin b{display:block;font-size:1.2em;margin:0 0 4px}.gdgin p{margin:0 0 6px;color:var(--soft);font-size:15px}
+.gdgin b{display:block;font:700 1.45em/1.15 Outfit,system-ui,sans-serif;margin:2px 0 6px}.gdgin p{margin:0 0 6px;color:var(--soft);font-size:15px}
 .gdgm{font-size:13px;color:var(--soft)}.gdga{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 .fx{position:absolute;top:4px;right:4px;width:28px;height:28px;border:0;border-radius:50%;background:none;color:var(--soft);font-size:18px;line-height:1;cursor:pointer}
 @media(pointer:coarse){.fx{width:38px;height:38px;top:0;right:0;font-size:20px}.avx{width:36px!important;height:36px!important}input[type=checkbox]{width:24px;height:24px}}
@@ -785,6 +794,41 @@ details>summary{padding-block:11px}
 .tm-acts{display:flex;gap:10px}
 .tm-acts .tm-big{flex:1;min-height:56px;font-size:calc(19px*var(--lz));font-weight:700}
 .tm-help{margin:10px 0 0;color:#5a6478;font-size:calc(14px*var(--lz))}
+.tm-vis{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin:12px 0 0}
+.tm-vis>span{color:#5a6478;font-size:calc(14px*var(--lz))}
+.tm-vis .tm-full{margin-left:auto;min-height:44px;font-size:calc(15px*var(--lz));gap:6px;white-space:nowrap}
+.qd{display:block;width:min(calc(250px*var(--lz)),72vw);max-width:100%;height:auto;margin:16px auto 0}
+.qd .qf{fill:#fff;stroke:#1b2233;stroke-width:3}
+.qd .qk line{stroke:#1b2233;stroke-linecap:round}
+.qd.qt .qs{fill:#e53935}.qd.qc .qs{fill:#9fd6de}
+.qd .qh{stroke:#1b2233;stroke-width:4;stroke-linecap:round}
+.qd .qp{fill:#1b2233}
+.tempo.ana .tm-val{font-size:calc(34px*var(--lz));margin:8px 0 10px}
+.tempo.ana.finito .tm-val{font-size:calc(30px*var(--lz))}
+.tmfull{position:fixed;inset:0;z-index:40;background:#0b1a22;color:#fff;display:flex;flex-direction:column;gap:12px;padding:max(14px,env(safe-area-inset-top)) max(16px,3vw) max(16px,env(safe-area-inset-bottom));overflow:auto;font-size:18px;line-height:1.3}
+.tmfull[hidden]{display:none}
+.tf-top{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.tf-n{flex:1 1 200px;min-width:0;font-weight:700;font-size:18px;opacity:.85;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tmfull .btn{background:#13303c;color:#fff;border:2px solid #3e6a78;min-height:52px;font-size:18px}
+.tmfull .btn.main{background:#f2b84b;border-color:#f2b84b;color:#1b2233}
+.tmfull .btn:disabled{opacity:.45}
+.tmfull .seg{background:#13303c;border-color:#3e6a78}.tmfull .seg button{color:#cfe3e8;min-height:48px;font-size:17px}
+.tmfull .seg button[aria-pressed=true]{background:#f2b84b;color:#1b2233}
+.tmfull .chip{background:#13303c;color:#fff;border:2px solid #3e6a78;font-size:16px;min-height:44px}
+.tmfull .chip[aria-pressed=true]{background:#f2b84b;border-color:#f2b84b;color:#1b2233}
+.tmfull .tm-quick span{color:#cfe3e8}
+.tf-mid{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px}
+.tf-val{font:800 min(25vw,42vh)/1 Outfit,system-ui,sans-serif;font-variant-numeric:tabular-nums;letter-spacing:.01em;text-align:center}
+.tf-val.lungo{font-size:min(19vw,36vh)}
+.tmfull.ana .tf-val{font-size:min(10vw,8vh)}
+.tmfull .qd{width:auto;height:min(64vh,86vw);max-height:100%;margin:0}
+.tmfull.finito .tf-val{font-size:min(13vw,20vh);color:#ff8a80}
+.tmfull.finito{animation:tflampo 1s steps(2,start) 6}
+@keyframes tflampo{50%{background:#7a1010}}
+.tf-set{display:grid;gap:10px;max-width:760px;width:100%;margin:0 auto}
+.tf-acts{max-width:760px;width:100%;margin:0 auto}
+@media (orientation:landscape) and (max-height:560px){.tmfull{gap:8px}.tmfull .qd{height:min(54vh,60vw)}.tf-set .tm-adj .btn{min-height:42px}}
+@media (prefers-reduced-motion:reduce){.tmfull.finito{animation:none;background:#5a1010}}
 .lzx-s{display:none}
 #lezx{white-space:nowrap}
 @media(max-width:480px){.lzx-l{display:none}.lzx-s{display:inline}}
@@ -1051,6 +1095,11 @@ details>summary{min-height:44px;box-sizing:border-box}.riep .lnk{min-width:44px;
 .clab:hover{color:var(--blue)}
 .cval{display:flex;flex-wrap:wrap;gap:6px;padding-top:4px}
 @media(max-width:400px){.crow{grid-template-columns:104px minmax(0,1fr);gap:4px 8px}.clab{font-size:13px;gap:4px}.clab .ico{width:14px;height:14px}}
+.stretto .crow{grid-template-columns:minmax(0,1fr);gap:0 0;margin-bottom:6px}.stretto .cval{padding-top:0}
+.stretto .row .thumb{display:none}.stretto .row{padding:13px 12px;gap:8px}
+.stretto .stats{gap:6px}.stretto .stat{padding:10px 8px}.stretto .stat .num{width:58px;height:58px;font-size:19px}
+.stretto .tm-adj{grid-template-columns:repeat(2,1fr)}
+.stretto .gdga .btn{flex:1 1 100%}
 .fgcard.fgon{outline:3px solid var(--or);outline-offset:2px}
 .cons{margin:16px 0 8px;padding:14px 16px;border-radius:14px;background:#fff8e6;background:light-dark(#fff8e6,#2b2412);border:1px solid #f3d98f;border:1px solid light-dark(#f3d98f,#5a4a1c)}
 .cons .numh{margin:0 0 8px}.cons ul{list-style:none;margin:0;padding:0;display:grid;gap:12px}.cons p{margin:0 0 6px}
@@ -1222,6 +1271,7 @@ details>summary{min-height:44px;box-sizing:border-box}.riep .lnk{min-width:44px;
 <div class="lez" id="lez" role="dialog" aria-modal="true" aria-labelledby="lezn" hidden>
   <div class="lezbar"><button class="btn" id="lezx" aria-label="Esci dalla lezione">← <span class="lzx-l">Esci dalla lezione</span><span class="lzx-s">Esci</span></button><span class="sp"></span><button class="lzclock" id="lzclock" hidden aria-label="Vai al tempo"></button><button class="btn" id="lezm" aria-label="Testo più piccolo">A−</button><button class="btn" id="lezp" aria-label="Testo più grande">A+</button></div>
   <div class="lezbody" id="lezbody"></div>
+  <div class="tmfull" id="tmfull" role="dialog" aria-modal="true" aria-label="Tempo a schermo grande" hidden></div>
 </div>
 <div class="uscita" id="uscita" hidden role="alert"><p>Per sicurezza tra 1 minuto esci in automatico.</p><button class="btn main sm" id="uscok">Resto collegato</button></div>
 <div class="sheet" id="csheet" role="dialog" aria-modal="true" aria-labelledby="ctitle">
@@ -2077,13 +2127,13 @@ const _render = ()=>{
   document.querySelectorAll('#filters .chip').forEach(c=>c.setAttribute('aria-pressed', sel[c.dataset.k].has(c.dataset.v)));
   const nf = FILTRI.reduce((a,f)=>a+sel[f.k].size,0);
   $('tog').innerHTML='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>Filtri'+(nf?`<span class="tn">${nf}</span>`:'');$('tog').classList.toggle('attivi',!!nf);$('tog').setAttribute('aria-label',nf?`Filtri, ${nf} attivi`:'Filtri');
-  if(utente){const pub=pubVis(),nn=pub.filter(nuovoPer).length,np=pub.filter(g=>PREF.has(g.n)).length;
+  if(utente){const pub=pubVis(),nn=pub.filter(nuovoPer).length,np=pub.filter(g=>PREF.has(g.n)).length,U=usatiAnno(pub);
     const h=new Date().getHours(),sal=natale()?'Buone feste':h>=17?'Buonasera':'Buongiorno',nome=nomeSaluto()?' '+nomeSaluto():'';
     $('welcome').style.display=vista==='admin'||vista==='classi'?'none':'';
     $('welcome').innerHTML=`<div class="wl"><h2>${sal}${esc(nome)}</h2><p>${nn?`${nn===1?'C\'è 1 gioco nuovo':`Ci sono ${nn} giochi nuovi`} da scoprire.`:'Pronti a muovere corpo e mente?'}</p></div>
-      <div class="stats"><button class="stat" data-st="tutti"><span class="num">${pub.length}</span><span class="lab">Giochi</span><span class="sub">in archivio</span></button>
-      <button class="stat${nn?' hot':''}" data-st="nuovi"><span class="num">${nn}</span><span class="lab">Nuovi</span><span class="sub">da scoprire</span></button>
-      <button class="stat" data-st="pref"><span class="num">${np}</span><span class="lab">Preferiti</span><span class="sub">salvati da te</span></button></div>
+      <div class="stats"><button class="stat" data-st="tutti" aria-label="${pub.length} giochi in archivio${U.tot?`, ${U.tot} usati da te quest'anno`:''}">${anello(pub.length,pub.length?U.tot/pub.length:0)}<span class="lab">Giochi</span><span class="sub">${U.tot?`${U.tot} ${U.tot===1?'usato':'usati'} quest'anno`:'in archivio'}</span></button>
+      <button class="stat${nn?' hot':''}" data-st="nuovi" aria-label="${nn} giochi nuovi da scoprire">${anello(nn,nn?1:0)}<span class="lab">Nuovi</span><span class="sub">da scoprire</span></button>
+      <button class="stat" data-st="pref" aria-label="${np} preferiti${U.pref?`, ${U.pref} usati quest'anno`:''}">${anello(np,np?U.pref/np:0)}<span class="lab">Preferiti</span><span class="sub">${U.pref?`${U.pref} ${U.pref===1?'usato':'usati'} quest'anno`:'salvati da te'}</span></button></div>
       ${consiglioHome()}
       ${pubBase().length?`<button class="basebtn${vista==='base'?' on':''}" data-st="base"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 3 8l9 5 9-5z"/><path d="M3 13l9 5 9-5"/></svg><span><b>Attività di base</b> · ${pubBase().length} esercizi di supporto${ruolo==='adm'&&!baseOn()?' <small>(le vedi solo tu)</small>':''}</span><span aria-hidden="true">›</span></button>`:''}`}
   const chiusi=leggi('bacheca-avviso-chiusi',[]);const av=avvisoAttivo()&&!chiusi.includes((utente?.codice||'')+'|'+AVVISO.id);
@@ -2110,10 +2160,14 @@ const _render = ()=>{
   if(ruolo==='adm'&&vista==='tutti'&&!q&&!natale()){const nN=vivi().filter(g=>g.stato==='pubblicato'&&g.natalizio).length;if(nN)html+=`<li class="empty" style="padding:18px 12px">${nN===1?'1 gioco natalizio è nascosto':`${nN} giochi natalizi sono nascosti`} fino al 6 dicembre. Per ritrovarne uno, cercalo per nome.</li>`}
   $('list').innerHTML = html;
 };
+// anelli della pagina iniziale: la parte colorata è la quota (giochi usati quest'anno sul totale, preferiti usati sui preferiti)
+const usatiAnno=pub=>{const A=fattiTutti(),r=annoRange(annoSc());let tot=0,pref=0;pub.forEach(g=>{const F=A[g.n];if(F&&Object.values(F).some(L=>(L||[]).some(x=>inRange(x,r)))){tot++;if(PREF.has(g.n))pref++}});return {tot,pref}};
+const anello=(n,f)=>{f=Math.max(0,Math.min(1,f||0));const v=f>0?Math.max(f*100,4):0;return `<span class="num"><svg class="ring" viewBox="0 0 72 72" aria-hidden="true"><circle class="rt" cx="36" cy="36" r="31"/>${v?`<circle class="ra" cx="36" cy="36" r="31" pathLength="100" stroke-dasharray="${v.toFixed(1)} 100" transform="rotate(-90 36 36)"/>`:''}</svg><span class="rn">${n}</span></span>`};
 const giornoG=()=>{const L=pubVis().filter(g=>g.o||g.g).sort((a,b)=>a.n.localeCompare(b.n,'it'));if(!L.length)return null;const d=new Date();let h=(d.getFullYear()*372+d.getMonth()*31+d.getDate())>>>0;h=Math.imul(h^(h>>>15),2246822519)>>>0;h=Math.imul(h^(h>>>13),3266489917)>>>0;return L[((h^(h>>>16))>>>0)%L.length]};
 const assaggio=g=>{const s=frasi(g.g||g.o||'')[0]||'';return s.length>150?s.slice(0,147).replace(/\s+\S*$/,'')+'…':s};
 const giornoHtml=()=>{const g=giornoG();if(!g)return '';const cl=(g.classi||[]).join(', ');
-  return `<li class="gdg"><div class="gdgin"><span class="gdgl">Gioco del giorno</span><b>${esc(g.n)}</b>${assaggio(g)?`<p>${esc(assaggio(g))}</p>`:''}<span class="gdgm">${esc([g.durata,cl].filter(Boolean).join(' · '))}</span><div class="gdga"><button type="button" class="btn sm main" data-apri="${esc(g.n)}">Apri il gioco</button><button type="button" class="btn sm" data-lez="${esc(g.n)}">Modalità lezione</button></div></div></li>`};
+  const dis=g.svg?svgOk(g.svg):(g.d&&DRAW[g.d]?DRAW[g.d]:'');
+  return `<li class="gdg"><div class="gdgin${dis?' con':''}">${dis?`<button type="button" class="draw gdgd" data-apri="${esc(g.n)}" aria-label="Apri ${esc(g.n)}">${dis}</button>`:''}<div class="gdgt"><span class="gdgl">✨ Gioco del giorno</span><b>${esc(g.n)}</b>${assaggio(g)?`<p>${esc(assaggio(g))}</p>`:''}<span class="gdgm">${esc([g.durata,cl].filter(Boolean).join(' · '))}</span><div class="gdga"><button type="button" class="btn main" data-apri="${esc(g.n)}">Apri il gioco</button><button type="button" class="btn" data-lez="${esc(g.n)}">Modalità lezione</button></div></div></div></li>`};
 const render = ()=>{if(vista==='pref'&&!PREF.size)vista='tutti';_render(); if(fullN) disegnaFull();
   if(utente){document.body.classList.add('connesso');$('bnav').hidden=false;$('bnprop').textContent=ruolo==='adm'?'Pannello':'Bacheca';$('bnpropi').innerHTML=ruolo==='adm'?'<path d="M3.5 18a9 9 0 1 1 17 0"/><path d="m12 15 4.2-5.2"/><circle cx="12" cy="15" r="1.8"/><path d="M6.5 13h.01M8 9.5h.01M12 8h.01"/>':'<path d="M13 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7"/><path d="M18.4 2.6a2 2 0 0 1 2.9 2.9L12.5 14.3 9 15l.7-3.5z"/>';
     const cur=vista==='tutti'?'home':vista==='pref'?'pref':vista==='classi'?'classi':(vista==='mie'||vista==='admin')?'prop':'';
@@ -2164,18 +2218,41 @@ const suona=()=>{try{actx=actx||new (window.AudioContext||window.webkitAudioCont
   try{navigator.vibrate?.([400,150,400,150,600,1000,400,150,400,150,600,1000,400,150,400,150,600,1000,400,150,400,150,600])}catch(e){}};
 let SUONI=[];const zittisci=()=>{SUONI.forEach(o=>{try{o.stop()}catch(e){}});SUONI=[];try{navigator.vibrate?.(0)}catch(e){}};
 const sbloccaAudio=()=>{try{if(navigator.audioSession)navigator.audioSession.type='playback';actx=actx||new (window.AudioContext||window.webkitAudioContext)();actx.resume?.();const b=actx.createBuffer(1,1,22050),s=actx.createBufferSource();s.buffer=b;s.connect(actx.destination);s.start(0)}catch(e){}};
+// orologio: digitale (numeri) o analogico (quadrante); la scelta resta salvata su questo dispositivo
+const ANALOG=()=>OPZ.orol==='ana';
+const arcD=(f,r=84)=>{if(!(f>0))return '';if(f>=.9995)return `M100 ${100-r}A${r} ${r} 0 1 1 99.99 ${100-r}Z`;const a=f*2*Math.PI,x=100+r*Math.sin(a),y=100-r*Math.cos(a);return `M100 100L100 ${100-r}A${r} ${r} 0 ${f>.5?1:0} 1 ${x.toFixed(2)} ${y.toFixed(2)}Z`};
+const TACCHE=(()=>{let s='';for(let i=0;i<60;i++){const a=i*Math.PI/30,l=i%5?7:14,r1=95,r2=r1-l;s+=`<line x1="${(100+r1*Math.sin(a)).toFixed(1)}" y1="${(100-r1*Math.cos(a)).toFixed(1)}" x2="${(100+r2*Math.sin(a)).toFixed(1)}" y2="${(100-r2*Math.cos(a)).toFixed(1)}" stroke-width="${i%5?1.6:3.4}"/>`}return s})();
+const quadrante=T=>{const tm=T.modo==='timer';
+  return `<svg class="qd ${tm?'qt':'qc'}" viewBox="0 0 200 200" aria-hidden="true"><circle class="qf" cx="100" cy="100" r="97"/><path class="qs" d="${arcSet(T)}"/><g class="qk">${TACCHE}</g>${tm?'':`<line class="qh" x1="100" y1="112" x2="100" y2="16" transform="rotate(${angCrono(T)} 100 100)"/>`}<circle class="qp" cx="100" cy="100" r="7"/></svg>`};
+const angCrono=T=>((tempoCrono(T)/1000)%60*6).toFixed(1);
+// timer: la parte rossa è il tempo che resta (piena all'inizio, sparisce alla fine); cronometro: i secondi del minuto in corso
+const arcSet=T=>T.modo==='timer'?arcD(T.stato==='finito'||!T.durata?0:restoTimer(T)/T.durata):arcD((tempoCrono(T)/1000)%60/60);
+const aggQuadranti=T=>{document.querySelectorAll('#lez .qd,#tmfull .qd').forEach(s=>{s.querySelector('.qs')?.setAttribute('d',arcSet(T));s.querySelector('.qh')?.setAttribute('transform',`rotate(${angCrono(T)} 100 100)`)})};
+const valTempo=T=>T.modo==='timer'?fmt(T.stato==='finito'?0:restoTimer(T)):fmt(tempoCrono(T),true);
+const avviaHtml=T=>{const tm=T.modo==='timer',fermo=T.stato==='fermo';return T.stato==='va'?'<button class="btn tm-big" data-tm="pausa">Pausa</button>':`<button class="btn main tm-big" data-tm="avvia"${tm&&T.stato==='finito'?' hidden':''}${tm&&fermo&&!T.durata?' disabled':''}>${T.stato==='pausa'?'Riprendi':'Avvia'}</button>`};
+const presetHtml=T=>`<div class="tm-quick"><span>Predefiniti:</span>${[[30,'30 secondi'],[60,'1 minuto'],[300,'5 minuti'],[600,'10 minuti']].map(([s,l])=>`<button class="chip" data-tm="q|${s}" aria-pressed="${T.durata===s*1000}">${l}</button>`).join('')}</div>`;
+const orolSeg=()=>`<div class="seg tm-seg" role="group" aria-label="Tipo di orologio"><button data-tm="o-dig" aria-pressed="${!ANALOG()}">Digitale</button><button data-tm="o-ana" aria-pressed="${ANALOG()}">Analogico</button></div>`;
 const disegnaTempo=()=>{const g=trova(lezN);const el=$('lztempo');if(!g||!el)return;const T=statoTempo(g);const tm=T.modo==='timer';
-  const fermo=T.stato==='fermo';
-  const val=tm?fmt(T.stato==='finito'?0:restoTimer(T)):fmt(tempoCrono(T),true);
-  const avvia=T.stato==='va'?'<button class="btn tm-big" data-tm="pausa">Pausa</button>':`<button class="btn main tm-big" data-tm="avvia"${tm&&T.stato==='finito'?' hidden':''}${tm&&fermo&&!T.durata?' disabled':''}>${T.stato==='pausa'?'Riprendi':'Avvia'}</button>`;
-  el.className='tempo'+(T.stato==='finito'?' finito':'')+(T.stato==='va'?' va':'');
+  const fermo=T.stato==='fermo',fin=T.stato==='finito',an=ANALOG();
+  el.className='tempo'+(fin?' finito':'')+(T.stato==='va'?' va':'')+(an?' ana':'');
   el.innerHTML=`<div class="tm-top"><h2><i>⏱</i>Tempo</h2><div class="seg tm-seg" role="group" aria-label="Tipo di tempo"><button data-tm="m-timer" aria-pressed="${tm}">Timer</button><button data-tm="m-crono" aria-pressed="${!tm}">Cronometro</button></div></div>
-    <div class="tm-val" id="tmval" aria-live="off">${T.stato==='finito'?'Tempo scaduto!':val}</div>
+    <div class="tm-vis"><span>Orologio:</span>${orolSeg()}<button class="btn tm-full" data-tm="f-apri" aria-label="Mostra il tempo a schermo grande"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>Schermo grande</button></div>
+    ${an?quadrante(T):''}<div class="tm-val" id="tmval" aria-live="off">${fin?'Tempo scaduto!':valTempo(T)}</div>
     ${tm&&fermo?`<div class="tm-set"><div class="tm-adj"><button class="btn" data-tm="a|-60000" aria-label="Un minuto in meno">−1 min</button><button class="btn" data-tm="a|-10000" aria-label="Dieci secondi in meno">−10 s</button><button class="btn" data-tm="a|10000" aria-label="Dieci secondi in più">+10 s</button><button class="btn" data-tm="a|60000" aria-label="Un minuto in più">+1 min</button></div>
-      <div class="tm-quick"><span>Predefiniti:</span>${[[30,'30 secondi'],[60,'1 minuto'],[300,'5 minuti'],[600,'10 minuti']].map(([s,l])=>`<button class="chip" data-tm="q|${s}" aria-pressed="${T.durata===s*1000}">${l}</button>`).join('')}</div></div>`:''}
-    <div class="tm-acts">${avvia}${!fermo?`<button class="btn tm-big" data-tm="azzera">Azzera</button>`:''}</div>
+      ${presetHtml(T)}</div>`:''}
+    <div class="tm-acts">${avviaHtml(T)}${!fermo?`<button class="btn tm-big" data-tm="azzera">Azzera</button>`:''}</div>
     ${tm&&fermo?`<p class="tm-help">${T.durata?'Premi Avvia. Alla fine suona e compare «Tempo scaduto!».':'Scegli il tempo con i pulsanti qui sopra, poi premi Avvia.'}</p>`:''}`;
-  aggOrologio()};
+  aggOrologio();disegnaTmFull()};
+// tempo a schermo grande: numeri o quadrante enormi, da leggere da lontano in palestra (o alla LIM)
+const disegnaTmFull=()=>{const el=$('tmfull');if(!el||el.hidden)return;const g=lezN&&trova(lezN);if(!g){el.hidden=true;return}
+  const T=statoTempo(g),tm=T.modo==='timer',fermo=T.stato==='fermo',fin=T.stato==='finito',an=ANALOG();
+  el.className='tmfull'+(fin?' finito':'')+(T.stato==='va'?' va':'')+(an?' ana':'');
+  el.innerHTML=`<div class="tf-top"><span class="tf-n">${tm?'Timer':'Cronometro'} · ${esc(g.n)}</span>${orolSeg()}<button class="btn tf-x" data-tm="f-chiudi">✕ Chiudi</button></div>
+    <div class="tf-mid">${an?quadrante(T):''}<div class="tf-val${!tm&&!an?' lungo':''}" id="tfval">${fin?'Tempo scaduto!':valTempo(T)}</div></div>
+    ${tm&&fermo?`<div class="tf-set"><div class="tm-adj"><button class="btn" data-tm="a|-60000" aria-label="Un minuto in meno">−1 min</button><button class="btn" data-tm="a|-10000" aria-label="Dieci secondi in meno">−10 s</button><button class="btn" data-tm="a|10000" aria-label="Dieci secondi in più">+10 s</button><button class="btn" data-tm="a|60000" aria-label="Un minuto in più">+1 min</button></div>${presetHtml(T)}</div>`:''}
+    <div class="tm-acts tf-acts">${avviaHtml(T)}${!fermo?`<button class="btn tm-big" data-tm="azzera">Azzera</button>`:''}</div>`};
+const apriTmFull=()=>{const el=$('tmfull');el.hidden=false;disegnaTmFull();el.querySelector('.tf-x')?.focus()};
+const chiudiTmFull=()=>{const el=$('tmfull');if(el.hidden)return;el.hidden=true;el.innerHTML='';document.querySelector('#lztempo .tm-full')?.focus()};
 const aggOrologio=()=>{const c=$('lzclock');const g=lezN&&trova(lezN);const T=g&&TEMPI[g.n];if(!c)return;
   if(!T||T.stato==='fermo'){c.hidden=true;return}c.hidden=false;
   c.className='lzclock'+(T.stato==='finito'?' finito':'')+(T.stato==='pausa'?' pausa':'');
@@ -2184,16 +2261,21 @@ setInterval(()=>{let ridisegna=false;
   for(const [n,T] of Object.entries(TEMPI)){if(T.stato==='va'&&T.modo==='timer'&&Date.now()>=T.fine){T.stato='finito';T.resto=0;suona();if(n===lezN)ridisegna=true;else toast(`Tempo scaduto: «${n}».`)}}
   if(!lezN)return;const g=trova(lezN);const T=g&&TEMPI[g.n];if(!T)return;
   if(ridisegna){disegnaTempo();return}
-  if(T.stato==='va'){const v=$('tmval');if(v)v.textContent=T.modo==='timer'?fmt(restoTimer(T)):fmt(tempoCrono(T),true);aggOrologio()}},100);
+  if(T.stato==='va'){const s=valTempo(T);const v=$('tmval');if(v)v.textContent=s;const f=$('tfval');if(f)f.textContent=s;aggQuadranti(T);aggOrologio()}},100);
 $('lzclock').addEventListener('click',()=>$('lztempo')?.scrollIntoView({block:'start',behavior:'smooth'}));
-$('lezbody').addEventListener('click',e=>{const b=e.target.closest('[data-tm]');if(!b||!lezN)return;e.stopPropagation();zittisci();const g=trova(lezN);const T=statoTempo(g);const a=b.dataset.tm;
-  if(a==='m-timer'||a==='m-crono'){const m=a==='m-timer'?'timer':'crono';if(T.modo!==m){if(T.stato==='va'){toast('Il tempo sta scorrendo: premi prima «Pausa» o «Azzera».');return}T.modo=m;T.stato='fermo';T.resto=T.durata;T.accum=0}}
+const azioneTempo=a=>{if(!lezN)return;if(a==='f-apri'){apriTmFull();return}if(a==='f-chiudi'){chiudiTmFull();return}
+  zittisci();const g=trova(lezN);const T=statoTempo(g);
+  if(a==='o-dig'||a==='o-ana'){OPZ.orol=a==='o-ana'?'ana':'dig';scrivi('bacheca-opzioni',OPZ)}
+  else if(a==='m-timer'||a==='m-crono'){const m=a==='m-timer'?'timer':'crono';if(T.modo!==m){if(T.stato==='va'){toast('Il tempo sta scorrendo: premi prima «Pausa» o «Azzera».');return}T.modo=m;T.stato='fermo';T.resto=T.durata;T.accum=0}}
   else if(a.startsWith('a|')){T.durata=Math.min(3*3600000,Math.max(0,T.durata+ +a.slice(2)));T.resto=T.durata}
   else if(a.startsWith('q|')){T.durata=+a.slice(2)*1000;T.resto=T.durata}
   else if(a==='avvia'){if(T.modo==='timer'&&T.stato==='fermo'&&!T.durata)return;sbloccaAudio();if(T.modo==='timer'){if(T.stato==='fermo')T.resto=T.durata;T.fine=Date.now()+T.resto}else T.avvio=Date.now();T.stato='va'}
   else if(a==='pausa'){if(T.modo==='timer')T.resto=restoTimer(T);else T.accum=tempoCrono(T);T.stato='pausa'}
   else if(a==='azzera'){T.stato='fermo';T.resto=T.durata;T.accum=0}
-  disegnaTempo()});
+  disegnaTempo()};
+$('lezbody').addEventListener('click',e=>{const b=e.target.closest('[data-tm]');if(!b||!lezN)return;e.stopPropagation();azioneTempo(b.dataset.tm)});
+$('tmfull').addEventListener('click',e=>{const b=e.target.closest('[data-tm]');if(!b)return;e.stopPropagation();azioneTempo(b.dataset.tm)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('tmfull').hidden){chiudiTmFull();e.stopImmediatePropagation()}},true);
 // n = femminile (Squadra Rossa), m = maschile (Gruppo Rosso)
 const SQ=[{n:'Blu',m:'Blu',c:'#1f4fd1'},{n:'Rossa',m:'Rosso',c:'#d32f2f'},{n:'Verde',m:'Verde',c:'#2e7d32'},{n:'Gialla',m:'Giallo',c:'#f2c200',t:'#1b2233'},{n:'Arancione',m:'Arancione',c:'#ef6c00'},{n:'Viola',m:'Viola',c:'#7b1fa2'}];
 // punteggio: resta salvato finché non sono passati 15 minuti dall'uscita dalla lezione
@@ -2334,7 +2416,7 @@ const lzSvolto=n=>{if(!utente)return '';const L=mieClassi();const fatto=lezSegn&
   return `<section class="lzsv"><h3>${fatto?'Gioco segnato':'Hai finito il gioco?'}</h3><label class="lzsvb${fatto?' ok':''}"><span>${fatto?`✓ Svolto in ${esc(fatto)}`:'Svolto in…'}</span><select id="lzcl" aria-label="Svolto in quale classe"><option value="">${fatto?'Aggiungi un\'altra classe…':'Scegli la classe'}</option>${L.map(c=>`<option value="${esc(c)}">${esc(c)}</option>`).join('')}</select></label></section>`};
 const chiediClasse=n=>{clChiedi=n;$('clqt').textContent=`Con quale classe hai fatto «${n}»?`;$('clqc').innerHTML=mieClassi().map(c=>`<button type="button" class="chip" data-clq="${esc(c)}">${esc(c)}</button>`).join('');$('clqsheet').classList.add('on');document.body.style.overflow='hidden';setTimeout(()=>$('clqc').querySelector('button')?.focus({preventScroll:true}),60)};
 const chiudiClq=()=>{$('clqsheet').classList.remove('on');clChiedi=null;document.body.style.overflow=fullN||document.querySelector('.sheet.on')?'hidden':''};
-const chiudiLezione=()=>{zittisci();segnaUscitaPunti(lezN);lezN=null;$('lez').hidden=true;document.body.style.overflow=fullN?'hidden':'';try{wl?.release()}catch(e){}wl=null};
+const chiudiLezione=()=>{zittisci();chiudiTmFull();segnaUscitaPunti(lezN);lezN=null;$('lez').hidden=true;document.body.style.overflow=fullN?'hidden':'';try{wl?.release()}catch(e){}wl=null};
 const apriLink=()=>{let h='';try{h=decodeURIComponent((location.hash||'').slice(1))}catch(e){return}if(!h.startsWith('gioco-')||!utente)return;
   const LV=pubTutti().filter(x=>!x.base||vedeBase());const g=LV.find(x=>slugG(x.n)===h)||LV.find(x=>(x.alias||[]).includes(h));
   if(!g){setTimeout(()=>toast('Il gioco di questo link non è disponibile: forse è stato eliminato o non è ancora pubblicato.'),400);return}
@@ -3356,7 +3438,8 @@ const GUIDA=[
   {q:'Come trovo i giochi adatti alla mia classe?',a:'Tocca <b>Filtri</b> e scegli la classe, la durata o i materiali che hai. Oppure tocca me e scegli <b>Trovami un gioco</b>: ti faccio io qualche domanda.',go:vaiHome,sel:'#tog'},
   {q:'Cosa vogliono dire Classe, Sport, Cooperazione e le altre voci?',a:'Quando apri un gioco, in alto trovi le sue caratteristiche: a sinistra la voce (Classe, Sport, Cooperazione, Materiali…), a destra quello che vale per quel gioco. <b>Tocca il nome di una voce</b> e ti spiego cosa vuol dire. La stessa spiegazione la trovi in cima ai <b>Filtri</b> («Cosa vogliono dire questi filtri?») o chiedendola a me.',go:apriPrimo,sel:IN_G('.clab')},
   {q:'Come salvo un gioco nei preferiti?',a:'Tocca la <b>stellina</b> accanto al nome del gioco. Lo ritrovi nella sezione <b>Preferiti</b>. Per toglierlo, tocca di nuovo la stellina.',go:vaiHome,sel:'#list .rstar'},
-  {q:'Come uso la modalità lezione, il timer e il punteggio?',a:'Apri un gioco e tocca <b>Modalità lezione</b>: il testo diventa grande. Per il timer scegli il tempo (30 secondi, 1, 5 o 10 minuti) e premi <b>Avvia</b>; puoi usare anche il cronometro. Più in basso trovi il punteggio per le squadre e, in fondo, <b>Svolto in</b> per segnare la classe. Quando esci compare <b>Com\'è andata?</b>: dai il tuo voto da 1 a 5 stelle e, se vuoi, scegli la classe.',go:apriPrimo,sel:IN_G('[data-lez]')},
+  {q:'Come uso la modalità lezione, il timer e il punteggio?',a:'Apri un gioco e tocca <b>Modalità lezione</b>: il testo diventa grande. Per il timer scegli il tempo (30 secondi, 1, 5 o 10 minuti) e premi <b>Avvia</b>; puoi usare anche il cronometro. In <b>Orologio</b> scegli <b>Digitale</b> (i numeri) o <b>Analogico</b> (un quadrante: nel timer la parte rossa è il tempo che resta). <b>Schermo grande</b> mostra il tempo enorme, da leggere da lontano in palestra o alla LIM; lo chiudi con <b>✕ Chiudi</b>. Più in basso trovi il punteggio per le squadre e, in fondo, <b>Svolto in</b> per segnare la classe. Quando esci compare <b>Com\'è andata?</b>: dai il tuo voto da 1 a 5 stelle e, se vuoi, scegli la classe.',go:apriPrimo,sel:IN_G('[data-lez]')},
+  {q:'Cosa indicano i cerchi nella pagina iniziale?',a:'Il numero al centro è quanti giochi ci sono. La parte colorata del cerchio di <b>Giochi</b> mostra quanti ne hai già usato quest\'anno con le tue classi (quelli segnati in <b>Svolto in</b>); quella di <b>Preferiti</b>, quanti dei tuoi preferiti hai usato. Il cerchio di <b>Nuovi</b> si colora quando ci sono giochi nuovi. Tocca un cerchio per vedere quei giochi.',go:vaiHome,sel:'.stats'},
   {q:'Cosa sono i consigli per le mie classi?',a:'Ludarium guarda i giochi che hai segnato in <b>Svolto in</b> e ti suggerisce come variare: obiettivi che con una classe non lavori da tempo, giochi che non fai da più di un mese, giochi simili a uno che ripeti spesso. In <b>Home</b> trovi un consiglio al giorno (lo chiudi con la <b>×</b>); in <b>Le mie classi</b>, toccando una classe, vedi tutti i suoi consigli. Tocca il nome di un gioco per aprirlo. Più segni i giochi svolti, più i consigli sono precisi.',go:()=>{vista='classi';aperto=null;render()},sel:['.cons','.tab[data-v="classi"]','#bnav [data-bn="classi"]']},
   {q:'Come voto un gioco?',a:'Alla fine della <b>Modalità lezione</b> compare <b>Com\'è andata?</b>: tocca da 1 a 5 stelle e premi <b>Salva</b>. Puoi votare o cambiare voto anche in fondo alla scheda del gioco, alla voce <b>Il tuo voto</b>, dove vedi le stelle che hai dato. Il voto lo vedete solo tu e l\'amministratore.',go:apriPrimo,sel:IN_G('.voto')},
   {q:'Ho dimenticato la password: cosa faccio?',a:'Chiedi all\'amministratore di <b>reimpostarla</b>. Poi entri con <b>lo stesso codice</b> e ne crei una nuova: preferiti, note, voti e Le mie classi restano.'},
@@ -3364,7 +3447,7 @@ const GUIDA=[
   {q:'Come creo o propongo un gioco nuovo?',ins:true,a:'Tocca <b>Nuovo gioco</b>: ti guido in 7 passi. Alla fine scegli <b>Salva nella mia bacheca</b> (lo vedi solo tu e lo usi subito, anche in Modalità lezione) oppure <b>Salva e proponi all\'amministratore</b>. Puoi proporlo anche più tardi dalla tua Bacheca. Quando l\'amministratore risponde si accende la campanella.',go:vaiHome,sel:'#nuovo'},
   {q:'Come propongo una modifica o un adattamento a uno sport?',ins:true,a:'Apri il gioco e tocca <b>Proponi un cambiamento</b>. Puoi scegliere: correggere il gioco, adattarlo a uno sport oppure lasciare un suggerimento.',go:apriPrimo,sel:IN_G('[data-camb]')},
   {q:'Dove vedo i miei giochi e le risposte alle proposte?',ins:true,a:'Nella sezione <b>La mia bacheca</b> (in basso: <b>Bacheca</b>). Lì trovi i giochi solo tuoi, quelli proposti e quelli non approvati con il motivo. Quando l\'amministratore ti risponde si accende la <b>campanella</b> in alto.',go:vaiHome,sel:['#bnav [data-bn="prop"]','.tab[data-v="mie"]']},
-  {q:'Come ingrandisco il testo o cambio i colori?',a:'Tocca il pulsante delle <b>Impostazioni</b> in alto: puoi ingrandire il testo, aumentare il contrasto, scegliere come aprire i giochi e nascondere me.',go:vaiHome,sel:'#opz'},
+  {q:'Come ingrandisco il testo o cambio i colori?',a:'Tocca il pulsante delle <b>Impostazioni</b> in alto: alla voce <b>Dimensione del testo</b> scegli Normale, Grande o Molto grande (vale per tutta l\'app, solo su questo dispositivo). Puoi anche aumentare il contrasto, scegliere come aprire i giochi e nascondere me.',go:vaiHome,sel:'#opz'},
   {q:'Dove trovo l\'informativa sulla privacy?',a:'Tocca <b>Impostazioni</b> in alto e, in fondo, <b>Informativa sulla privacy</b>. La trovi anche nella pagina di accesso.',go:vaiHome,sel:'#opz'},
   {q:'Come esco dall\'app?',a:'Tocca <b>Esci</b> in alto. Su telefono e iPad resti collegato finché non premi Esci; sul computer, per sicurezza, l\'app ti fa uscire dopo 30 minuti senza attività.',go:vaiHome,sel:'#esci'},
   {q:'Come segno i giochi fatti con le mie classi?',a:'Apri <b>Le mie classi</b>: scegli la classe, scrivi il gioco e premi <b>Segna</b> (puoi cambiare la data). Oppure, in <b>Modalità lezione</b>, usa <b>Svolto in</b> in fondo alla lezione, o scegli la classe nella finestra <b>Com\'è andata?</b> che compare quando esci. Ogni segno vale come un voto: nel riepilogo vedi quante volte hai fatto ogni gioco con ogni classe e puoi scaricarlo in Word. Le tue classi le scegli in fondo alla sezione.',go:()=>{vista='classi';aperto=null;render()},sel:['.tab[data-v="classi"]','#bnav [data-bn="classi"]']},
@@ -3416,7 +3499,10 @@ const applicaTema=()=>{const n=natale(),pq=!n&&pasqua();const k=n?'nat':pq?'pas'
   Object.keys(SVG_C).forEach(k=>{const e=document.querySelector('svg.'+k);if(e){e.innerHTML=n?SVG_N[k]:pq?SVG_P[k]:SVG_C[k];e.setAttribute('viewBox',(n||pq)&&(k==='mark'||k==='lmark')?'0 0 60 60':VB_C[k])}});
   document.querySelector('meta[name=theme-color]')?.setAttribute('content',n?'#b3192b':pq?'#2b7a57':'#0f6e82')};
 setInterval(()=>{const p=temaOra;applicaTema();if(p!==temaOra&&utente)render()},60000);
-const applicaOpz=()=>{document.body.style.zoom=OPZ.s;applicaTema();document.documentElement.classList.toggle('contrasto',!!OPZ.contr);
+// testo ingrandito su schermi stretti: le schede si dispongono in colonna, così niente parole spezzate una per riga
+const strettoOk=()=>{const z=+OPZ.s||1;document.documentElement.classList.toggle('stretto',z>1&&innerWidth/z<340)};
+addEventListener('resize',strettoOk);
+const applicaOpz=()=>{document.body.style.zoom=OPZ.s;strettoOk();applicaTema();document.documentElement.classList.toggle('contrasto',!!OPZ.contr);
   document.querySelectorAll('#o-contr button').forEach(b=>b.setAttribute('aria-pressed',(b.dataset.contr==='1')===!!OPZ.contr));
   document.querySelectorAll('#o-aiuto button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.aiuto===(OPZ.aiuto==='off'?'off':'on')));
   if(document.activeElement!==$('o-nome'))$('o-nome').value=nomeSaluto();
@@ -4103,7 +4189,7 @@ if(ONLINE){ONLH=ONL;$('app').hidden=true;$('login').hidden=true;$('notaprova').h
 /* ---------- aggiornamenti senza domande: la nuova versione si usa e basta ----------
    Ogni aggiornamento: cambiare APP_VER e scrivere in NOVITA una frase. Nessuna conferma, nessuna nuova accettazione
    (l'informativa si fa riaccettare SOLO se cambia davvero il modo di usare i dati: in quel caso si cambia PRIV_TS). */
-const APP_VER='2026.12.07.2144',NOVITA='';
+const APP_VER='2026.12.07.2202',NOVITA='';
 setTimeout(()=>{try{const v=leggi('bacheca-versione',null);if(utente&&v&&v!==APP_VER&&NOVITA)toast('Ludarium si è aggiornato. '+NOVITA);scrivi('bacheca-versione',APP_VER)}catch(e){}},1500);
 }
 </script>
