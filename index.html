@@ -440,8 +440,8 @@ details.fbox[open]>summary{margin-bottom:10px}
 details>summary{padding-block:11px}
 @media(hover:none){.ordina button,.seg button{min-height:42px}}
 .fx{min-width:44px;min-height:44px}
-.basebtn{display:flex;align-items:center;gap:12px;width:100%;margin-top:10px;padding:12px 14px;border:1px dashed var(--line);border-radius:14px;background:var(--card);color:var(--ink);font:inherit;font-size:15px;text-align:left;cursor:pointer;min-height:48px}
-.basebtn svg{width:22px;height:22px;flex:none;fill:none;stroke:var(--blue);stroke-width:2;stroke-linejoin:round}.basebtn>span:nth-child(2){flex:1}.basebtn small{color:var(--soft)}.basebtn>span:last-child{font-size:22px;color:var(--soft)}
+.basebtn,.crhome{display:flex;align-items:center;gap:12px;width:100%;margin-top:10px;padding:12px 14px;border:1px dashed var(--line);border-radius:14px;background:var(--card);color:var(--ink);font:inherit;font-size:15px;text-align:left;cursor:pointer;min-height:48px}
+.basebtn svg,.crhome svg{width:22px;height:22px;flex:none;fill:none;stroke:var(--blue);stroke-width:2;stroke-linejoin:round}.basebtn>span:nth-child(2),.crhome>span:nth-child(2){flex:1}.basebtn small{color:var(--soft)}.basebtn>span:last-child,.crhome>span:last-child{font-size:22px;color:var(--soft)}
 .basebtn.on{border-style:solid;border-color:var(--blue);background:var(--blueb)}
 .lv.basev{background:var(--tint);color:var(--soft);border:1px dashed var(--line)}
 .nmform{max-width:620px}.nmtop{display:flex;align-items:center;gap:16px;margin:4px 0 6px}.nmtop svg{width:64px;height:66px;flex:none}
@@ -924,6 +924,53 @@ del.dx{color:#b3192b;text-decoration:line-through;text-decoration-thickness:2px;
 .err{color:#b8480c;color:light-dark(#b8480c,#ffb27f);font-weight:600;font-size:14px;margin:0 0 12px;display:none}
 .toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:12px;font-size:15px;display:none;z-index:20;max-width:calc(100% - 32px);box-shadow:0 10px 30px rgba(0,0,0,.25)}
 .toast.on{display:flex;align-items:center;gap:14px}
+body.carte-on .toast{z-index:60;bottom:calc(20px + env(safe-area-inset-bottom))}
+.carte{position:fixed;inset:0;z-index:45;background:var(--bg);display:flex;flex-direction:column;padding:max(10px,env(safe-area-inset-top)) max(14px,3vw) max(12px,env(safe-area-inset-bottom));overflow:hidden;color:var(--ink)}
+.carte[hidden]{display:none}
+.crbar{display:flex;align-items:center;gap:10px;max-width:560px;width:100%;margin:0 auto}
+.crbar h2{margin:0;font:700 20px/1.2 Outfit,system-ui,sans-serif;flex:1;min-width:0}
+.crcont{color:var(--soft);font-size:14px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.crstage{position:relative;flex:0 1 auto;min-height:0;width:100%;max-width:440px;margin:auto auto 14px;display:grid;align-content:center}
+.carta{grid-area:1/1;position:relative;perspective:1400px;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab;min-height:0;animation:centra .18s ease-out}
+.carta.dietro{transform:scale(.94) translateY(14px);opacity:.75;pointer-events:none;animation:none;filter:saturate(.7)}
+.carta.esce{transition:transform .12s ease-in,opacity .12s;transform:scale(.85) rotate(-6deg);opacity:0}
+@keyframes centra{from{transform:scale(.92);opacity:.4}}
+.cin{position:relative;width:100%;height:100%;transition:transform .45s cubic-bezier(.3,.7,.3,1);transform-style:preserve-3d}
+.carta.girata .cin{transform:rotateY(180deg)}
+.cf,.cb{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:22px;background:var(--card);border:1px solid var(--line);box-shadow:0 10px 30px rgba(15,40,60,.16);overflow:hidden}
+.cf{display:flex;flex-direction:column;position:relative}
+.cdis{flex:none;aspect-ratio:16/10;max-height:max(100px,calc(100dvh - 450px));background:#1a44b8;display:grid;place-items:center}
+.cdis svg{width:100%;height:100%;display:block}
+.cdis0{font-size:64px}
+.ctx{flex:0 0 auto;padding:16px 18px 14px;display:grid;gap:8px}
+.cnome{display:block;font:700 clamp(22px,6vw,28px)/1.15 Outfit,system-ui,sans-serif}
+.cmeta{display:flex;flex-wrap:wrap;gap:6px 14px;color:var(--soft);font-size:15px}
+.cmeta i{font-style:normal;margin-right:5px}
+.cmat{margin:0;font-size:14px;color:var(--soft)}
+.cgira{font-size:13px;color:var(--blue);font-weight:600}
+.cb{transform:rotateY(180deg);padding:18px 18px 22px;overflow-y:auto;overscroll-behavior:contain;font-size:16px;line-height:1.5}
+.cb h3{margin:14px 0 2px;font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:var(--blue)}
+.cb p{margin:0}.cb ol{margin:4px 0 0;padding-left:22px}
+.cstamp{position:absolute;top:22px;padding:6px 14px;border:3px solid;border-radius:12px;font:800 22px/1.2 Outfit,system-ui,sans-serif;opacity:0;pointer-events:none;background:var(--card)}
+.cstamp.si{left:18px;color:#1f8a4c;transform:rotate(-12deg)}
+.cstamp.no{right:18px;color:#c0392b;transform:rotate(12deg)}
+.cracts{max-width:560px;width:100%;margin:0 auto auto;display:grid;gap:10px}
+.crbig{display:flex;justify-content:center;align-items:center;gap:clamp(14px,6vw,34px)}
+.crb{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;width:72px;height:72px;border-radius:50%;border:2px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:26px;line-height:1;cursor:pointer;box-shadow:0 4px 12px rgba(15,40,60,.1)}
+.crb span{font-size:11px;font-weight:700}
+.crb svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round}
+.crb.si{color:#c88a00}.crb.si.on svg{fill:currentColor}
+.crb.no{color:#c0392b}.crb.gi{width:58px;height:58px;font-size:22px;color:var(--blue)}
+.crb.dado{width:84px;height:84px;font-size:32px;background:var(--blue);border-color:var(--blue);color:#fff}
+.crb:active{transform:scale(.94)}
+.crb:focus-visible{outline:3px solid var(--or);outline-offset:3px}
+.crsm{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.cfine{align-self:center;text-align:center;display:grid;gap:10px;justify-items:center;padding:20px}
+.cfine b{font-size:20px}.cfine p{margin:0;color:var(--soft)}
+.crhome svg{stroke:var(--blue)}
+@media (min-width:700px) and (min-height:800px){.crstage{max-width:540px}.cracts,.crbar{max-width:640px}}
+@media (max-height:640px){.cmat{display:none}.cnome{font-size:21px}.crb{width:60px;height:60px;font-size:22px}.crb.dado{width:68px;height:68px}.crb.gi{width:50px;height:50px}.crstage{margin:auto auto 8px}.ctx{padding:12px 14px;gap:6px}}
+@media (prefers-reduced-motion:reduce){.carta,.cin{animation:none;transition:none}}
 .toast .tbtn{flex:none;background:none;border:1.5px solid currentColor;color:inherit;font:inherit;font-weight:700;border-radius:10px;padding:6px 12px;min-height:40px;cursor:pointer}
 @media(prefers-reduced-motion:reduce){.arrow,.item{transition:none}}
 @media(max-width:600px){.row small{display:none}.mark{width:46px;height:46px}.tbtns{width:100%;margin:0}.tbtns #nuovo{flex:1}}
@@ -1268,6 +1315,11 @@ details>summary{min-height:44px;box-sizing:border-box}.riep .lnk{min-width:44px;
   <button data-bn="classi" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg><span>Classi</span></button>
   <button data-bn="prop"><svg viewBox="0 0 24 24" aria-hidden="true" id="bnpropi"><path d="M13 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7"/><path d="M18.4 2.6a2 2 0 0 1 2.9 2.9L12.5 14.3 9 15l.7-3.5z"/></svg><span id="bnprop">Proposte</span></button>
 </nav>
+<div class="carte" id="carte" role="dialog" aria-modal="true" aria-labelledby="crtit" hidden>
+  <div class="crbar"><h2 id="crtit"></h2><span class="crcont" id="crcont"></span><button type="button" class="btn" id="crx">✕ Chiudi</button></div>
+  <div class="crstage" id="crstage"></div>
+  <div class="cracts" id="cracts"></div>
+</div>
 <div class="lez" id="lez" role="dialog" aria-modal="true" aria-labelledby="lezn" hidden>
   <div class="lezbar"><button class="btn" id="lezx" aria-label="Esci dalla lezione">← <span class="lzx-l">Esci dalla lezione</span><span class="lzx-s">Esci</span></button><span class="sp"></span><button class="lzclock" id="lzclock" hidden aria-label="Vai al tempo"></button><button class="btn" id="lezm" aria-label="Testo più piccolo">A−</button><button class="btn" id="lezp" aria-label="Testo più grande">A+</button></div>
   <div class="lezbody" id="lezbody"></div>
@@ -2135,6 +2187,7 @@ const _render = ()=>{
       <button class="stat${nn?' hot':''}" data-st="nuovi" aria-label="${nn} giochi nuovi da scoprire">${anello(nn,nn?1:0)}<span class="lab">Nuovi</span><span class="sub">da scoprire</span></button>
       <button class="stat" data-st="pref" aria-label="${np} preferiti${U.pref?`, ${U.pref} usati quest'anno`:''}">${anello(np,np?U.pref/np:0)}<span class="lab">Preferiti</span><span class="sub">${U.pref?`${U.pref} ${U.pref===1?'usato':'usati'} quest'anno`:'salvati da te'}</span></button></div>
       ${consiglioHome()}
+      <button type="button" class="crhome" data-sfoglia="1"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="3" width="12" height="16" rx="2.5" transform="rotate(8 13 11)"/><rect x="4" y="5" width="12" height="16" rx="2.5" transform="rotate(-6 10 13)"/></svg><span><b>Sfoglia i giochi come carte</b> · scorri a destra per salvare, a sinistra per passare</span><span aria-hidden="true">›</span></button>
       ${pubBase().length?`<button class="basebtn${vista==='base'?' on':''}" data-st="base"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 3 8l9 5 9-5z"/><path d="M3 13l9 5 9-5"/></svg><span><b>Attività di base</b> · ${pubBase().length} esercizi di supporto${ruolo==='adm'&&!baseOn()?' <small>(le vedi solo tu)</small>':''}</span><span aria-hidden="true">›</span></button>`:''}`}
   const chiusi=leggi('bacheca-avviso-chiusi',[]);const av=avvisoAttivo()&&!chiusi.includes((utente?.codice||'')+'|'+AVVISO.id);
   const avPrima=$('avviso').hidden;$('avviso').hidden=!av; if(av&&$('avtxt').textContent!==AVVISO.testo){$('avtxt').textContent=AVVISO.testo;const tr=$('avtrack');tr.textContent=AVVISO.testo.split(/\n+/).map(s=>s.trim()).filter(Boolean).join('   •   ');
@@ -3105,7 +3158,7 @@ $('invx').addEventListener('click',chiudiInv);$('invsheet').addEventListener('cl
 $('invcp').addEventListener('click',()=>{navigator.clipboard.writeText($('invtxt').value).then(()=>toast('Messaggio copiato.'),()=>{$('invtxt').select();toast('Seleziona il testo e copialo.')})});
 // porta all'inizio dell'elenco: sul telefono le schede in alto sono nascoste, quindi si va alla barra dei filtri
 const vaiLista=o=>{const t=$('tabs');const el=t&&t.offsetParent?t:(document.querySelector('.bar:not([hidden])')||$('list'));el?.scrollIntoView(o||{block:'start'})};
-$('welcome').addEventListener('click',e=>{const b=e.target.closest('[data-st]');if(!b)return;const s=b.dataset.st;if(s==='pref'&&!PREF.size){toast('Non hai ancora preferiti: tocca la stellina ☆ accanto a un gioco per salvarlo. Comparirà la sezione «Preferiti».');return}aperto=null;
+$('welcome').addEventListener('click',e=>{if(e.target.closest('[data-sfoglia]')){apriCarte('sfoglia',VISTE.tutti.lista().filter(passa));return}const b=e.target.closest('[data-st]');if(!b)return;const s=b.dataset.st;if(s==='pref'&&!PREF.size){toast('Non hai ancora preferiti: tocca la stellina ☆ accanto a un gioco per salvarlo. Comparirà la sezione «Preferiti».');return}aperto=null;
   if(s==='pref'){vista='pref';render();vaiLista({block:'start',behavior:'smooth'});return}
   if(s==='base'){vista='base';FILTRI.forEach(f=>sel[f.k].clear());q='';$('q').value='';$('qx').hidden=true;render();vaiLista({block:'start',behavior:'smooth'});return}
   vista='tutti';
@@ -3114,11 +3167,73 @@ $('welcome').addEventListener('click',e=>{const b=e.target.closest('[data-st]');
 $('avscorri').addEventListener('click',()=>$('avscorri').classList.toggle('pausa'));
 $('avx').addEventListener('click',()=>{const c=leggi('bacheca-avviso-chiusi',[]);c.push((utente?.codice||'')+'|'+AVVISO.id);scrivi('bacheca-avviso-chiusi',c);$('avviso').hidden=true});
 $('solonat').addEventListener('click',()=>{soloNat=!soloNat;aperto=null;render();toast(soloNat?'Vedi solo i giochi di Natale.':'Vedi di nuovo tutti i giochi.')});
+/* ---------- giochi come carte: sfoglia (destra = preferiti, sinistra = passa) e gioco a sorpresa istantaneo ---------- */
+let CR={modo:null,L:[],i:0,giro:false,storia:[]};
+const kCarteViste=()=>'bacheca-carte-viste|'+(utente?.codice||'');
+const mescola=L=>{const a=[...L];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const disegnoDi=g=>g.svg?svgOk(g.svg):(g.d&&DRAW[g.d]?DRAW[g.d]:'');
+const cartaHtml=(g,dietro)=>{if(!g)return '';const fv=k=>vals(g,FILTRI.find(f=>f.k===k)||{k}).join(', ');const dis=disegnoDi(g);
+  const meta=[['⏱',g.durata],['👥',fv('coop')],['🎓',(g.classi||[]).join(', ')]].filter(x=>x[1]);
+  return `<div class="carta${dietro?' dietro':''}${!dietro&&CR.giro?' girata':''}" data-n="${esc(g.n)}"${dietro?' aria-hidden="true"':''}><div class="cin">
+    <div class="cf"><div class="cdis">${dis||'<span class="cdis0">🏃</span>'}</div><div class="ctx"><b class="cnome">${esc(g.n)}</b>
+      <div class="cmeta">${meta.map(([i,v])=>`<span><i aria-hidden="true">${i}</i>${esc(v)}</span>`).join('')}</div>
+      ${fv('mat')?`<p class="cmat"><b>Materiali:</b> ${esc(fv('mat'))}</p>`:''}<span class="cgira">Tocca la carta per girarla ↻</span></div></div>
+    <div class="cb"><b class="cnome">${esc(g.n)}</b>${g.o?`<h3>Organizzazione</h3><p>${esc(g.o)}</p>`:''}${g.g?`<h3>Come si gioca</h3><p>${esc(g.g)}</p>`:''}${(g.r||[]).length?`<h3>Regole</h3><ol>${g.r.map(r=>`<li>${esc(r)}</li>`).join('')}</ol>`:''}</div>
+  </div>${dietro?'':'<span class="cstamp si" aria-hidden="true">★ Salva</span><span class="cstamp no" aria-hidden="true">Passa ✕</span>'}</div>`};
+const disegnaCarte=()=>{const el=$('carte');if(el.hidden)return;const sf=CR.modo==='sfoglia',g=CR.L[CR.i],stella=g&&PREF.has(g.n);
+  $('crtit').textContent=sf?'Sfoglia i giochi':'Gioco a sorpresa';
+  $('crcont').textContent=sf&&g?`${CR.i+1} di ${CR.L.length}`:'';
+  if(!g){$('crstage').innerHTML=`<div class="cfine"><b>Hai sfogliato tutte le carte!</b><p>Quelli che hai salvato li trovi nei <b>Preferiti</b>.</p><button type="button" class="btn main" data-cr="ricomincia">Ricomincia da capo</button></div>`;$('cracts').innerHTML='';return}
+  $('crstage').innerHTML=(sf?cartaHtml(CR.L[CR.i+1],true):'')+cartaHtml(g,false);
+  const st=`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg>`;
+  $('cracts').innerHTML=sf?`<div class="crbig"><button type="button" class="crb no" data-cr="passa" aria-label="Passa al prossimo gioco">✕<span>Passa</span></button><button type="button" class="crb gi" data-cr="gira" aria-label="Gira la carta">↻<span>Gira</span></button><button type="button" class="crb si${stella?' on':''}" data-cr="salva" aria-label="${stella?'Già nei preferiti: passa al prossimo':'Salva nei preferiti'}">${st}<span>${stella?'Salvato':'Salva'}</span></button></div>
+    <div class="crsm"><button type="button" class="btn" data-cr="indietro"${CR.storia.length?'':' disabled'}>↶ Indietro</button><button type="button" class="btn" data-cr="apri">Apri il gioco</button><button type="button" class="btn" data-cr="lez">Modalità lezione</button></div>`
+   :`<div class="crbig"><button type="button" class="crb dado" data-cr="altro">🎲<span>Un altro</span></button><button type="button" class="crb gi" data-cr="gira" aria-label="Gira la carta">↻<span>Gira</span></button><button type="button" class="crb si${stella?' on':''}" data-cr="stella" aria-pressed="${stella}" aria-label="${stella?'Togli dai preferiti':'Salva nei preferiti'}">${st}<span>${stella?'Salvato':'Salva'}</span></button></div>
+    <div class="crsm"><button type="button" class="btn main" data-cr="apri">Apri il gioco</button><button type="button" class="btn" data-cr="lez">Modalità lezione</button></div>`;
+  trascina()};
+const apriCarte=(modo,L)=>{if(!L.length){toast('Nessun gioco con questi filtri: togline qualcuno.');return}
+  if(modo==='sfoglia'){const V=new Set(leggi(kCarteViste(),[]));const nuove=mescola(L.filter(g=>!V.has(g.n))),viste=mescola(L.filter(g=>V.has(g.n)));CR={modo,L:[...nuove,...viste],i:0,giro:false,storia:[]}}
+  else CR={modo,L:mescola(L),i:0,giro:false,storia:[]};
+  $('carte').hidden=false;document.body.classList.add('carte-on');document.body.style.overflow='hidden';disegnaCarte();$('crx').focus()};
+const chiudiCarte=()=>{if($('carte').hidden)return;$('carte').hidden=true;document.body.classList.remove('carte-on');document.body.style.overflow=fullN?'hidden':'';render()};
+const segnaVista=n=>{const V=leggi(kCarteViste(),[]);if(!V.includes(n)){V.push(n);scrivi(kCarteViste(),V.slice(-2000))}};
+// la carta esce con un'animazione breve (niente attesa se il sistema chiede movimenti ridotti)
+const RIDOTTO=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+const vola=(dir,dopo)=>{const c=document.querySelector('#crstage .carta:not(.dietro)');if(!c||RIDOTTO()){dopo();return}c.style.transition='transform .22s ease-in,opacity .22s';c.style.transform=`translateX(${dir*120}vw) rotate(${dir*18}deg)`;c.style.opacity='0';setTimeout(dopo,200)};
+const avanti=(azione)=>{const g=CR.L[CR.i];if(!g)return;const n=g.n;
+  if(CR.modo==='sorpresa'){CR.i=(CR.i+1)%CR.L.length;if(CR.i===0)CR.L=mescola(CR.L);CR.giro=false;disegnaCarte();return}
+  const eraPref=PREF.has(n);
+  vola(azione==='salva'?1:-1,()=>{if(azione==='salva'&&!eraPref){PREF.add(n);salvaPref()}segnaVista(n);CR.storia.push({i:CR.i,n,agg:azione==='salva'&&!eraPref});CR.i++;CR.giro=false;disegnaCarte();
+    if(azione==='salva')toast(eraPref?`«${n}» era già nei preferiti.`:`«${n}» salvato nei preferiti.`,eraPref?null:'Annulla',eraPref?null:()=>{PREF.delete(n);salvaPref();disegnaCarte();toast('Tolto dai preferiti.')})})};
+const azioneCarte=a=>{const g=CR.L[CR.i];
+  if(a==='passa')avanti('passa');else if(a==='salva')avanti('salva');
+  else if(a==='altro'){const c=document.querySelector('#crstage .carta');if(c&&!RIDOTTO()){c.classList.add('esce');setTimeout(()=>avanti(),120)}else avanti()}
+  else if(a==='gira'){CR.giro=!CR.giro;document.querySelector('#crstage .carta:not(.dietro)')?.classList.toggle('girata',CR.giro)}
+  else if(a==='stella'&&g){PREF.has(g.n)?PREF.delete(g.n):PREF.add(g.n);salvaPref();toast(PREF.has(g.n)?'Aggiunto ai preferiti.':'Tolto dai preferiti.');disegnaCarte()}
+  else if(a==='indietro'){const s=CR.storia.pop();if(!s)return;if(s.agg){PREF.delete(s.n);salvaPref()}CR.i=s.i;CR.giro=false;disegnaCarte()}
+  else if(a==='ricomincia'){try{localStorage.removeItem(kCarteViste())}catch(e){}CR.L=mescola(CR.L);CR.i=0;CR.storia=[];disegnaCarte()}
+  else if((a==='apri'||a==='lez')&&g){const n=g.n;chiudiCarte();if(a==='lez'){apriLezione(n);return}if(OPZ.full){apriFull(n);return}aperto=n;render();const b=document.querySelector(`.row[data-n="${CSS.escape(n)}"]`);if(b){b.focus();b.scrollIntoView({block:'start'})}}};
+// trascinare la carta col dito: oltre una certa distanza a destra la salva, a sinistra la passa; un tocco la gira
+const trascina=()=>{const c=document.querySelector('#crstage .carta:not(.dietro)');if(!c)return;let x0=null,y0=0,dx=0,mosso=false,id=null;
+  const si=c.querySelector('.cstamp.si'),no=c.querySelector('.cstamp.no');const sf=CR.modo==='sfoglia';
+  c.addEventListener('pointerdown',e=>{if(e.button>0)return;x0=e.clientX;y0=e.clientY;dx=0;mosso=false;id=e.pointerId;c.style.transition='none'});
+  c.addEventListener('pointermove',e=>{if(x0===null||e.pointerId!==id)return;dx=e.clientX-x0;const dy=e.clientY-y0;if(!mosso&&Math.abs(dx)>10&&Math.abs(dx)>Math.abs(dy)){mosso=true;try{c.setPointerCapture(id)}catch(_){}}
+    if(!mosso)return;c.style.transform=`translateX(${dx}px) rotate(${dx/18}deg)`;if(sf){si.style.opacity=Math.max(0,Math.min(1,dx/90));no.style.opacity=Math.max(0,Math.min(1,-dx/90))}});
+  const fine=e=>{if(x0===null)return;const era=mosso;x0=null;if(!era){return}
+    if(Math.abs(dx)>90){if(sf)avanti(dx>0?'salva':'passa');else{c.style.transition='transform .15s,opacity .15s';c.style.transform=`translateX(${Math.sign(dx)*120}vw) rotate(${Math.sign(dx)*14}deg)`;c.style.opacity='0';setTimeout(()=>avanti(),130)}}
+    else{c.style.transition='transform .2s';c.style.transform='';if(si)si.style.opacity=0;if(no)no.style.opacity=0}
+    c.dataset.trascinata='1';setTimeout(()=>delete c.dataset.trascinata,50)};
+  c.addEventListener('pointerup',fine);c.addEventListener('pointercancel',fine);
+  c.addEventListener('click',e=>{if(c.dataset.trascinata)return;if(e.target.closest('a,button'))return;const cb=c.querySelector('.cb');if(CR.giro&&cb&&cb.scrollHeight>cb.clientHeight+4&&e.target.closest('.cb')&&getSelection().toString())return;azioneCarte('gira')})};
+$('carte').addEventListener('click',e=>{const b=e.target.closest('[data-cr]');if(!b)return;azioneCarte(b.dataset.cr)});
+$('crx').addEventListener('click',chiudiCarte);
+document.addEventListener('keydown',e=>{if($('carte').hidden)return;if(e.target.closest&&e.target.closest('input,textarea'))return;
+  if(e.key==='Escape'){chiudiCarte();e.stopImmediatePropagation();return}
+  if(e.key==='ArrowRight'){e.preventDefault();azioneCarte(CR.modo==='sfoglia'?'salva':'altro')}else if(e.key==='ArrowLeft'){e.preventDefault();azioneCarte(CR.modo==='sfoglia'?'passa':'altro')}
+  else if(e.key===' '&&!e.target.closest('button')){e.preventDefault();azioneCarte('gira')}},true);
 $('caso').addEventListener('click',()=>{const L=VISTE[vista].lista().filter(passa);
   if(!L.length){toast('Nessun gioco con questi filtri: togline qualcuno.');return}
-  const g=L[Math.floor(Math.random()*L.length)];toast(`Gioco a sorpresa: ${g.n}`);
-  if(OPZ.full){apriFull(g.n);return}
-  aperto=g.n;render();const b=document.querySelector(`.row[data-n="${CSS.escape(g.n)}"]`);if(b){b.focus();b.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}});
+  apriCarte('sorpresa',L)});
 // caratteri che Word non accetta: si tolgono, così il file si apre sempre
 const xmlE=s=>String(s??'').replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f￾￿]/g,'').replace(/[\ud800-\udbff](?![\udc00-\udfff])|(^|[^\ud800-\udbff])[\udc00-\udfff]/g,'$1').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 /* ---------- file ZIP fatti in casa (Word è un file ZIP): niente programmi scaricati da fuori ---------- */
@@ -3439,6 +3554,7 @@ const GUIDA=[
   {q:'Cosa vogliono dire Classe, Sport, Cooperazione e le altre voci?',a:'Quando apri un gioco, in alto trovi le sue caratteristiche: a sinistra la voce (Classe, Sport, Cooperazione, Materiali…), a destra quello che vale per quel gioco. <b>Tocca il nome di una voce</b> e ti spiego cosa vuol dire. La stessa spiegazione la trovi in cima ai <b>Filtri</b> («Cosa vogliono dire questi filtri?») o chiedendola a me.',go:apriPrimo,sel:IN_G('.clab')},
   {q:'Come salvo un gioco nei preferiti?',a:'Tocca la <b>stellina</b> accanto al nome del gioco. Lo ritrovi nella sezione <b>Preferiti</b>. Per toglierlo, tocca di nuovo la stellina.',go:vaiHome,sel:'#list .rstar'},
   {q:'Come uso la modalità lezione, il timer e il punteggio?',a:'Apri un gioco e tocca <b>Modalità lezione</b>: il testo diventa grande. Per il timer scegli il tempo (30 secondi, 1, 5 o 10 minuti) e premi <b>Avvia</b>; puoi usare anche il cronometro. In <b>Orologio</b> scegli <b>Digitale</b> (i numeri) o <b>Analogico</b> (un quadrante: nel timer la parte rossa è il tempo che resta). <b>Schermo grande</b> mostra il tempo enorme, da leggere da lontano in palestra o alla LIM; lo chiudi con <b>✕ Chiudi</b>. Più in basso trovi il punteggio per le squadre e, in fondo, <b>Svolto in</b> per segnare la classe. Quando esci compare <b>Com\'è andata?</b>: dai il tuo voto da 1 a 5 stelle e, se vuoi, scegli la classe.',go:apriPrimo,sel:IN_G('[data-lez]')},
+  {q:'Come sfoglio i giochi come carte?',a:'Nella pagina iniziale tocca <b>Sfoglia i giochi come carte</b>. Ogni carta è un gioco: trascinala a <b>destra</b> (o tocca la stella) per salvarla nei preferiti, a <b>sinistra</b> (o tocca ✕) per passare. Tocca la carta per <b>girarla</b> e leggere come si gioca. <b>Indietro</b> torna alla carta di prima. Se hai scelto dei filtri, sfogli solo quei giochi. La volta dopo ripartono prima le carte che non hai ancora visto. Anche <b>Sorpresa</b> ti mostra subito una carta a caso: tocca il dado per averne un\'altra.',go:vaiHome,sel:'.crhome'},
   {q:'Cosa indicano i cerchi nella pagina iniziale?',a:'Il numero al centro è quanti giochi ci sono. La parte colorata del cerchio di <b>Giochi</b> mostra quanti ne hai già usato quest\'anno con le tue classi (quelli segnati in <b>Svolto in</b>); quella di <b>Preferiti</b>, quanti dei tuoi preferiti hai usato. Il cerchio di <b>Nuovi</b> si colora quando ci sono giochi nuovi. Tocca un cerchio per vedere quei giochi.',go:vaiHome,sel:'.stats'},
   {q:'Cosa sono i consigli per le mie classi?',a:'Ludarium guarda i giochi che hai segnato in <b>Svolto in</b> e ti suggerisce come variare: obiettivi che con una classe non lavori da tempo, giochi che non fai da più di un mese, giochi simili a uno che ripeti spesso. In <b>Home</b> trovi un consiglio al giorno (lo chiudi con la <b>×</b>); in <b>Le mie classi</b>, toccando una classe, vedi tutti i suoi consigli. Tocca il nome di un gioco per aprirlo. Più segni i giochi svolti, più i consigli sono precisi.',go:()=>{vista='classi';aperto=null;render()},sel:['.cons','.tab[data-v="classi"]','#bnav [data-bn="classi"]']},
   {q:'Come voto un gioco?',a:'Alla fine della <b>Modalità lezione</b> compare <b>Com\'è andata?</b>: tocca da 1 a 5 stelle e premi <b>Salva</b>. Puoi votare o cambiare voto anche in fondo alla scheda del gioco, alla voce <b>Il tuo voto</b>, dove vedi le stelle che hai dato. Il voto lo vedete solo tu e l\'amministratore.',go:apriPrimo,sel:IN_G('.voto')},
@@ -4189,7 +4305,7 @@ if(ONLINE){ONLH=ONL;$('app').hidden=true;$('login').hidden=true;$('notaprova').h
 /* ---------- aggiornamenti senza domande: la nuova versione si usa e basta ----------
    Ogni aggiornamento: cambiare APP_VER e scrivere in NOVITA una frase. Nessuna conferma, nessuna nuova accettazione
    (l'informativa si fa riaccettare SOLO se cambia davvero il modo di usare i dati: in quel caso si cambia PRIV_TS). */
-const APP_VER='2026.12.07.2214',NOVITA='';
+const APP_VER='2026.12.07.2245',NOVITA='';
 setTimeout(()=>{try{const v=leggi('bacheca-versione',null);if(utente&&v&&v!==APP_VER&&NOVITA)toast('Ludarium si è aggiornato. '+NOVITA);scrivi('bacheca-versione',APP_VER)}catch(e){}},1500);
 }
 </script>
