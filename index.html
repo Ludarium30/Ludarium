@@ -2,6 +2,7 @@
 <html lang="it">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-h4jfYhPk20L+2SrpGZrMapIVP+6dgQ7be3xHd735Png=' 'sha256-cREfevvUVre/DRcjf0tepsrzq4nYjfh0QSPMB+HP2i0=' 'unsafe-eval' https://www.gstatic.com https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https: wss:; media-src 'self' data: blob:; manifest-src 'self' data: blob:; worker-src 'self' blob: https://cdnjs.cloudflare.com; frame-src https://ludarium-3fc5c.firebaseapp.com; object-src 'none'; base-uri 'none'; form-action 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>/* solo iPad: niente zoom con il doppio tocco */(function(){var u=navigator.userAgent;if(/iPad/.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1))document.documentElement.classList.add('ipad')})();</script>
 <title>Ludarium</title>
@@ -1520,7 +1521,7 @@ if(!leggi('bacheca-carico-2',false)){const es=new Set(GIOCHI.map(g=>norm(g.n)));
   const tr=GIOCHI.find(g=>g.n==='Gioco del tris'&&g.stato==='attesa'),trN=CARICO.find(g=>g.n==='Gioco del tris');if(tr&&trN&&tr.v!==trN.v&&trN.v.startsWith(tr.v||'')){tr.v=trN.v;ch=true}
   scrivi('bacheca-carico-1',true);scrivi('bacheca-carico-2',true);if(ch)scrivi('bacheca-giochi-v3',GIOCHI)}
 let UTENTI = (()=>{const L=leggiA('bacheca-utenti-v2',null);const ok=L&&L.filter(u=>obj(u)&&typeof u.codice==='string'&&u.codice&&typeof (u.nome??'')==='string').map(u=>({...u,nome:u.nome||u.codice,pw:typeof u.pw==='string'?u.pw:null}));
-  return ok&&ok.length?ok:[{nome:'Amministratore',codice:'ADMIN-2026',ruolo:'adm',stato:'nuovo',pw:null}]})();
+  return ok&&ok.length?ok:[{nome:'Amministratore',codice:'ADMIN',ruolo:'adm',stato:'nuovo',pw:null}]})();
 // via gli utenti di esempio della prova (una volta sola)
 if(!leggi('bacheca-utenti-esempio-tolti',false)){const EX={'ROSSI-4827':'Maria Rossi','BIANCHI-1390':'Luca Bianchi','VERDI-7712':'Anna Verdi'};const pr=UTENTI.length;
   UTENTI=UTENTI.filter(u=>!(EX[u.codice]&&EX[u.codice]===u.nome&&u.ruolo!=='adm'));if(UTENTI.length!==pr)scrivi('bacheca-utenti-v2',UTENTI);scrivi('bacheca-utenti-esempio-tolti',true)}
@@ -3837,7 +3838,7 @@ const informativaHtml=()=>{const P=leggi('bacheca-privacy',{}),chi=P.nome?esc(P.
     <li><b>Da sapere:</b> chi amministra Ludarium è anche il gestore tecnico del servizio Firebase. Dal pannello di controllo di Google potrebbe tecnicamente vedere tutti i dati conservati, anche quelli che nell'app restano riservati (bacheche personali, classi, chi ha dato quale voto). L'amministratore si impegna a usare questo accesso <b>solo per manutenzione, per risolvere problemi o per cancellare dati</b>, mai per consultare i tuoi dati personali.</li>
     <li>I dati <b>non vengono venduti né ceduti</b> a nessuno.</li></ul>
   <h3>6. Dove sono conservati e chi ci aiuta</h3><p>Ludarium usa <b>Firebase</b>, un servizio di Google, per l'accesso con codice e password e per conservare i dati. I dati dell'archivio sono conservati in un <b>centro dati in Italia (Milano)</b>. Google tratta i dati <b>per conto dell'amministratore</b> («responsabile del trattamento», art. 28 GDPR), secondo i propri termini sul trattamento dei dati, e non li usa per pubblicità. </p><p>La pagina dell'app è pubblicata su <b>GitHub Pages</b>, un servizio di GitHub (gruppo Microsoft): quando apri Ludarium, GitHub registra i dati tecnici di collegamento, come l'indirizzo IP. Solo nel periodo natalizio, un carattere decorativo per i titoli viene scaricato da <b>Google Fonts</b>, che riceve anch'esso l'indirizzo IP; per il resto dell'anno i caratteri sono già dentro l'app.</p><p>Alcuni servizi tecnici di Google e di GitHub possono trattare dati anche fuori dall'Unione europea (per esempio negli Stati Uniti): in questo caso valgono le garanzie previste dal GDPR (EU-U.S. Data Privacy Framework e clausole contrattuali standard).</p>
-  <p>La tua <b>password</b> è gestita dal servizio di accesso di Google e conservata in forma cifrata: <b>nessuno, nemmeno l'amministratore, può leggerla</b>. I dati viaggiano sempre cifrati e sono protetti da regole che permettono a ciascuno di vedere solo quello che gli spetta. Alcune impostazioni (per esempio la dimensione del testo) e una copia temporanea dei dati restano anche sul tuo dispositivo, per far funzionare l'app più velocemente.</p>
+  <p>La tua <b>password</b> è gestita dal servizio di accesso di Google e conservata in forma cifrata: <b>nessuno, nemmeno l'amministratore, può leggerla</b>. I dati viaggiano sempre cifrati e sono protetti da regole che permettono a ciascuno di vedere solo quello che gli spetta. Alcune impostazioni (per esempio la dimensione del testo) e una copia temporanea dei dati restano anche sul tuo dispositivo, per far funzionare l'app più velocemente: la copia dei dati viene cancellata quando premi <b>Esci</b>.</p>
   <h3>7. Per quanto tempo</h3><p>Finché il tuo account è attivo. Se chiedi di essere cancellato, l'amministratore elimina il tuo account: vengono cancellati anche i giochi della tua bacheca personale, preferiti, note, classi e voti, e il tuo nome viene tolto dai giochi che hai proposto (che restano nell'archivio come proposti da «un collega»). Resta soltanto, nel servizio di accesso di Google, un identificativo tecnico (il tuo codice, senza nome) con le date di accesso: non permette più di entrare e l'amministratore lo cancella a mano dal pannello di Firebase. I giochi nel cestino vengono eliminati dopo 30 giorni.</p>
   <h3>8. I tuoi diritti</h3><p>Puoi chiedere in qualsiasi momento di <b>vedere</b> i tuoi dati, <b>correggerli</b>, <b>cancellarli</b>, limitarne l'uso o opporti, rivolgendoti ${chiA}. Se pensi che i tuoi dati non siano trattati correttamente puoi fare reclamo al <b>Garante per la protezione dei dati personali</b> (www.garanteprivacy.it).</p>
   <h3>9. Condizioni d'uso e responsabilità</h3><ul>
@@ -4079,7 +4080,7 @@ const preparaLogin=async()=>{attesa('');try{const s=await ONL.fb.getDoc(rif('con
 const accediOnline=async user=>{const C=codiceDa(user.email);const veloce=ONL.veloce===C&&utente&&utente.codice===C;if(!veloce)attesa('Carico i tuoi dati…');
   let d=null;try{const s=await ONL.fb.getDoc(rif('utenti',C));d=s.exists()?s.data():null}
   catch(e){const loc=leggiA('bacheca-utenti-v2').find(u=>u.codice===C);if(loc)d=loc}
-  if(!d||d.stato!=='attivo'||(d.uid&&d.uid!==user.uid)){attesa('');if(utente){ONL.veloce=null;utente=null;$('app').hidden=true;$('bnav').hidden=true;document.body.classList.remove('connesso')}ONL.ignoraAuth=true;try{await ONL.fb.signOut(ONL.auth)}catch(e){}ONL.ignoraAuth=false;mostraLogin('code');
+  if(!d||d.stato!=='attivo'||(d.uid&&d.uid!==user.uid)){attesa('');if(utente){ONL.veloce=null;utente=null;$('app').hidden=true;$('bnav').hidden=true;document.body.classList.remove('connesso');if(!d||d.stato==='eliminato'||!d.stato)pulisciLocale()}ONL.ignoraAuth=true;try{await ONL.fb.signOut(ONL.auth)}catch(e){}ONL.ignoraAuth=false;mostraLogin('code');
     lerr(msgStato(d));return}
   if(leggi('bacheca-ultimo-cod',null)!==C){pulisciLocale();localStorage.setItem('bacheca-ultimo-cod',JSON.stringify(C))}
   ONL.C=C;ONL.pid=d.pid||C;ONL.adm=d.ruolo==='adm';
@@ -4298,7 +4299,9 @@ const mostraCodiceAdmin=C=>{const d=document.createElement('div');d.className='s
 
 /* ---------- uscita ---------- */
 const esciLocale=()=>{fermaAscolti();if(SUPC)pulisciLocale()};
-const esciOnline=async()=>{svuotaCoda();ONL.ignoraAuth=true;fermaAscolti();try{await ONL.fb.signOut(ONL.auth)}catch(e){}ONL.ignoraAuth=false;if(SUPC)pulisciLocale()};
+// premendo Esci non resta nulla dei tuoi dati su questo dispositivo (utile se il telefono o l'iPad è usato anche da altri)
+const esciOnline=async()=>{svuotaCoda();ONL.ignoraAuth=true;fermaAscolti();try{await ONL.fb.signOut(ONL.auth)}catch(e){}ONL.ignoraAuth=false;pulisciLocale();
+  if(!SUPC){try{await ONL.fb.terminate(ONL.db);await ONL.fb.clearIndexedDbPersistence(ONL.db)}catch(e){}try{location.replace(location.pathname)}catch(e){}}};
 
 /* ---------- cambio password (online la gestisce Firebase) ---------- */
 const cambiaPwOnline=async(vecchia,nuova)=>{const F=ONL.fb,u=ONL.auth.currentUser;if(!u)throw {code:'no-user'};
@@ -4317,7 +4320,7 @@ if(ONLINE){ONLH=ONL;$('app').hidden=true;$('login').hidden=true;$('notaprova').h
 /* ---------- aggiornamenti senza domande: la nuova versione si usa e basta ----------
    Ogni aggiornamento: cambiare APP_VER e scrivere in NOVITA una frase. Nessuna conferma, nessuna nuova accettazione
    (l'informativa si fa riaccettare SOLO se cambia davvero il modo di usare i dati: in quel caso si cambia PRIV_TS). */
-const APP_VER='2026.12.22.1816',NOVITA='';
+const APP_VER='2026.12.22.2241',NOVITA='';
 setTimeout(()=>{try{const v=leggi('bacheca-versione',null);if(utente&&v&&v!==APP_VER&&NOVITA)toast('Ludarium si è aggiornato. '+NOVITA);scrivi('bacheca-versione',APP_VER)}catch(e){}},1500);
 }
 </script>
