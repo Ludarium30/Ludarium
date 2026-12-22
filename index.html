@@ -74,6 +74,8 @@ h1{font:700 clamp(30px,5vw,44px)/1.05 Outfit,system-ui,sans-serif;letter-spacing
 .seg button{min-height:40px;padding:0 14px;border:0;background:none;color:var(--ink);font-size:14px}
 .seg button[aria-pressed=true]{background:var(--blue);color:var(--on);font-weight:600}
 .tm-full{display:inline-flex;align-items:center;justify-content:center}
+.lezb{display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.lezb svg{flex:none}
 .btn{min-height:44px;padding:0 18px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-weight:600;font-size:15px}
 .btn.main{background:var(--blue);border-color:var(--blue);color:var(--on)}
 .btn.acc{background:var(--or);border-color:var(--or);color:var(--on)}
@@ -1742,7 +1744,7 @@ const adBox=G=>{if(!conSport())return '';
     ${L.length?`<ul>${L.map(a=>`<li><span class="lv sp">${ico('sport')}${esc(a.sport)}</span>${a.stato==='attesa'?'<span class="stato attesa">In attesa di approvazione</span>':''}
       ${a.mat?`<p><b>Materiale:</b> ${esc(a.mat)}</p>`:''}<p>${esc(a.testo)}</p>${a.autore!=='Amministratore'?`<small>Proposto da ${esc(a.autore)}</small>`:''}
       ${ruolo==='adm'?`<div class="acts">${a.stato==='attesa'?`<button class="btn sm main" data-ada="${a.id}">Approva</button>`:''}<button class="btn sm" data-ade="${a.id}">Modifica</button><button class="btn sm danger" data-adel="${a.id}">Elimina</button></div>`:''}</li>`).join('')}</ul>`
-      :'<p class="empty-t" style="margin:0 0 12px">Nessun adattamento: questo gioco si fa così com\'è.</p>'}
+      :'<p class="empty-t" style="margin:0 0 12px">Questo gioco funziona già bene così: non servono adattamenti.</p>'}
     ${ruolo==='adm'?`<button class="btn sm" data-adn="${esc(G.n)}">+ Aggiungi un adattamento</button>`:'<p class="empty-t" style="margin:0">Per proporne uno usa «Proponi un cambiamento».</p>'}</div>`};
 const sezione=(n,t,body)=>`<div class="sec"><i>${n}</i><div><h4>${t}</h4>${body}</div></div>`;
 const STATI={attesa:'Proposto, in attesa',pubblicato:'Pubblicato',rifiutato:'Non approvato',personale:'Solo tuo'};
@@ -4221,7 +4223,7 @@ const invia=k=>{if(!ONL.pronto)return;if(!ONL.baseOk){ONL.push(k);return}const F
         else if(jd!==prima){const p=JSON.parse(prima),ch={};UTENTE_CAMPI.forEach(f=>{if(f!=='uid'&&f!=='principale'&&d[f]!==undefined&&J(d[f])!==J(p[f]))ch[f]=d[f]});
           if(p.uid&&!d.uid&&d.stato==='nuovo')ch.uid=F.deleteField();if(Object.keys(ch).length)ops.push(()=>F.updateDoc(rif('utenti',C2),ch));if(p.stato!==d.stato||p.nome!==d.nome||(p.gen||0)!==(d.gen||0))set(rif('accessi',C2),{stato:d.stato,nome:String(d.nome||''),gen:d.gen||0})}});
       salvaL(k,L);
-      BU.forEach((j,C2)=>{if(L.some(u=>u.codice===C2))return;const p=JSON.parse(j);if(p.principale)return;del(rif('utenti',C2));set(rif('accessi',C2),{stato:'eliminato',nome:String(p.nome||''),gen:p.gen||0});if(p.pid&&!L.some(u=>u.pid===p.pid))del(rif('personali',p.pid))})}
+      BU.forEach((j,C2)=>{if(L.some(u=>u.codice===C2))return;const p=JSON.parse(j);if(p.principale)return;del(rif('utenti',C2));set(rif('accessi',C2),{stato:'eliminato',gen:p.gen||0});if(p.pid&&!L.some(u=>u.pid===p.pid))del(rif('personali',p.pid))})}
     else{const me=L.find(u=>u.codice===C);if(me){const d=soloCampi(me,UTENTE_PROPRI),prima=JSON.parse(BU.get(C)||'{}');const ch={};UTENTE_PROPRI.forEach(f=>{if(J(d[f])!==J(prima[f])&&d[f]!==undefined)ch[f]=d[f]});if(Object.keys(ch).length)ops.push(()=>F.updateDoc(rif('utenti',C),ch))}}}
   else if(k==='bacheca-suggerimenti'){const L=leggiA(k).filter(obj),BS=B.sugg||new Map();L.forEach(s=>{if(!s.id)s.id=nid();const j=J(s);if(j===BS.get(s.id))return;if(!BS.has(s.id))set(rif('suggerimenti',s.id),pulito({...s,c:s.c||C}));else if(ADM)set(rif('suggerimenti',s.id),pulito(s))});
     if(ADM)BS.forEach((j,id)=>{if(!L.some(s=>s.id===id))del(rif('suggerimenti',id))})}
@@ -4305,7 +4307,7 @@ if(ONLINE){ONLH=ONL;$('app').hidden=true;$('login').hidden=true;$('notaprova').h
 /* ---------- aggiornamenti senza domande: la nuova versione si usa e basta ----------
    Ogni aggiornamento: cambiare APP_VER e scrivere in NOVITA una frase. Nessuna conferma, nessuna nuova accettazione
    (l'informativa si fa riaccettare SOLO se cambia davvero il modo di usare i dati: in quel caso si cambia PRIV_TS). */
-const APP_VER='2026.12.07.2245',NOVITA='';
+const APP_VER='2026.12.22.1742',NOVITA='';
 setTimeout(()=>{try{const v=leggi('bacheca-versione',null);if(utente&&v&&v!==APP_VER&&NOVITA)toast('Ludarium si è aggiornato. '+NOVITA);scrivi('bacheca-versione',APP_VER)}catch(e){}},1500);
 }
 </script>
