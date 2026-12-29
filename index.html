@@ -2,7 +2,7 @@
 <html lang="it">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-h4jfYhPk20L+2SrpGZrMapIVP+6dgQ7be3xHd735Png=' 'sha256-cREfevvUVre/DRcjf0tepsrzq4nYjfh0QSPMB+HP2i0=' 'unsafe-eval' https://www.gstatic.com https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https: wss:; media-src 'self' data: blob:; manifest-src 'self' data: blob:; worker-src 'self' blob: https://cdnjs.cloudflare.com; frame-src https://ludarium-3fc5c.firebaseapp.com; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-h4jfYhPk20L+2SrpGZrMapIVP+6dgQ7be3xHd735Png=' 'sha256-iitIWjSFWOaqDjIL8YCy1or11OsbDbAb9lTmN1VbMko=' 'unsafe-eval' https://www.gstatic.com https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https: wss:; media-src 'self' data: blob:; manifest-src 'self' data: blob:; worker-src 'self' blob: https://cdnjs.cloudflare.com; frame-src https://ludarium-3fc5c.firebaseapp.com; object-src 'none'; base-uri 'none'; form-action 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>/* solo iPad: niente zoom con il doppio tocco */(function(){var u=navigator.userAgent;if(/iPad/.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1))document.documentElement.classList.add('ipad')})();</script>
 <title>Ludarium</title>
@@ -915,6 +915,36 @@ del.dx{color:#b3192b;text-decoration:line-through;text-decoration-thickness:2px;
 .contrasto .rstar svg{stroke:var(--ink);stroke-width:1.8}
 .empty{text-align:center;padding:44px 16px;color:var(--soft)}
 .note{font-size:13px;color:var(--soft);margin:28px 0 0}
+ .lav{position:fixed;inset:0;z-index:60;background:var(--bg);color:var(--ink);display:flex;flex-direction:column;gap:10px;padding:max(10px,env(safe-area-inset-top)) max(12px,2vw) max(12px,env(safe-area-inset-bottom));overflow-y:auto}
+.lav[hidden]{display:none}
+.lav>*{flex:none}
+.lavbar,.lavsf,.lavcampo,.lavhelp,.lavtools,.lavrow{width:100%;max-width:min(900px,calc((100dvh - 250px)*16/9));min-width:min(100%,300px);margin:0 auto}
+.lavbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.lavbar h2{flex:1 1 160px;margin:0;font:700 20px/1.2 Outfit,system-ui,sans-serif}
+.lavsf{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:14px;color:var(--soft)}
+.lavsf .chip{min-height:38px}
+.lavcampo{touch-action:none;user-select:none;-webkit-user-select:none;border-radius:12px;overflow:hidden;box-shadow:0 6px 20px rgba(15,40,60,.18);cursor:crosshair}
+.lavcampo svg{display:block;width:100%;height:auto}
+.lavcampo.sposta{cursor:grab}
+#lavsvg .lsel{filter:drop-shadow(0 0 2px #ffd23f) drop-shadow(0 0 2px #ffd23f)}
+#lavsvg .lh{fill:#ffd23f;stroke:#1b2233;stroke-width:1.5;cursor:move}
+.lavhelp{margin:0;font-size:14px;color:var(--soft);min-height:1.4em}
+.lavtools{display:grid;grid-template-columns:repeat(auto-fill,minmax(66px,1fr));gap:6px}
+.lvt{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:58px;padding:6px 2px;border:2px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font:600 11.5px/1.15 system-ui,sans-serif;cursor:pointer;text-align:center}
+.lvt svg{width:30px;height:30px;border-radius:7px}
+.lvt[aria-pressed=true]{border-color:var(--blue);background:var(--blueb);box-shadow:0 0 0 2px var(--blue) inset}
+.lvt:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+.lavrow{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.lavtx{display:flex;align-items:center;gap:6px;flex:1 1 180px;font-size:14px;color:var(--soft)}.lavtx input{flex:1;min-width:0;min-height:44px;padding:0 10px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font:inherit;font-size:16px}
+body.lav-on .toast{z-index:70}
+@media (orientation:landscape) and (max-height:560px){
+  .lav{display:grid;grid-template-columns:minmax(0,1fr) minmax(210px,36%);grid-template-rows:auto auto auto 1fr auto;gap:6px 12px;align-content:start}
+  .lav>*{max-width:none;min-width:0;margin:0}
+  .lavbar{grid-column:1/-1}.lavbar h2{font-size:17px}
+  .lavcampo{grid-column:1;grid-row:2/6;align-self:start;width:100%;max-width:calc((100dvh - 80px)*16/9);justify-self:center;position:sticky;top:0;z-index:1}
+  .lavrow .btn{min-height:40px;padding:0 12px}.lavtx input{min-height:40px}
+  .lavsf,.lavhelp,.lavtools,.lavrow{grid-column:2}
+  .lavtools{grid-template-columns:repeat(auto-fill,minmax(56px,1fr));gap:4px}.lvt{min-height:46px;font-size:10px}.lvt svg{width:22px;height:22px}
+  .lavhelp{font-size:12.5px}.lavsf .chip{min-height:34px;font-size:13px}}
 .sheet{position:fixed;inset:0;background:rgba(10,18,40,.45);display:none;z-index:10;overflow-y:auto;padding:24px 12px}
 .sheet.on{display:block}
 .form{max-width:640px;margin:0 auto;background:var(--bg);border-radius:18px;padding:clamp(18px,4vw,30px);box-shadow:0 20px 60px rgba(0,0,0,.3)}
@@ -1244,6 +1274,15 @@ details>summary{min-height:44px;box-sizing:border-box}.riep .lnk{min-width:44px;
 </main>
 </div>
 
+<div class="lav" id="lav" role="dialog" aria-modal="true" aria-labelledby="lavt" hidden>
+  <div class="lavbar"><h2 id="lavt">Disegna il campo</h2><button type="button" class="btn" id="lavno">Annulla</button><button type="button" class="btn main" id="lavok">Usa questo disegno</button></div>
+  <div class="lavsf" role="group" aria-label="Campo"><span>Campo:</span><span id="lavsfb"></span></div>
+  <div class="lavcampo" id="lavsvg"></div>
+  <p class="lavhelp" id="lavhelp" aria-live="polite"></p>
+  <div class="lavtools" id="lavtools" role="group" aria-label="Cosa vuoi mettere sul campo"></div>
+  <div class="lavrow"><label class="lavtx"><span>Scritta</span><input type="text" id="lavtx" maxlength="18" placeholder="es. Via!" autocomplete="off"></label>
+    <button type="button" class="btn" id="lavdel" disabled>Elimina</button><button type="button" class="btn" id="lavund" disabled>↶ Indietro</button><button type="button" class="btn" id="lavclr">Svuota</button></div>
+</div>
 <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="ftitle">
   <form class="form" id="form" novalidate autocomplete="off">
     <h2 id="ftitle">Nuovo gioco</h2>
@@ -1259,8 +1298,8 @@ details>summary{min-height:44px;box-sizing:border-box}.riep .lnk{min-width:44px;
     <div class="f"><label class="fl" for="fr">3. Regole</label><textarea id="fr" maxlength="3000" autocomplete="off"></textarea><small>Una regola per riga.</small></div>
     <div class="f"><label class="fl" for="fv">4. Variante</label><textarea id="fv" maxlength="3000" autocomplete="off"></textarea><small>Facoltativa.</small></div>
     <div class="f"><span class="fl">Disegno</span><div class="dprev" id="dprev"></div>
-      <div class="acts" style="margin-top:8px"><button type="button" class="btn green sm" id="dcar">Carica disegno</button><button type="button" class="btn sm" id="drm" hidden>Rimuovi disegno</button></div>
-      <input type="file" id="dfile" accept="image/png,image/jpeg,image/webp,image/svg+xml,.svg" hidden><small>Foto o immagine (JPG, PNG, WEBP) oppure disegno SVG. Le foto vengono rimpicciolite in automatico.</small></div>
+      <div class="acts" style="margin-top:8px"><button type="button" class="btn main sm" id="dlav"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13.5 6.5 4 4"/></svg>Disegna il campo</button><button type="button" class="btn green sm" id="dcar">Carica disegno</button><button type="button" class="btn sm" id="drm" hidden>Rimuovi disegno</button></div>
+      <input type="file" id="dfile" accept="image/png,image/jpeg,image/webp,image/svg+xml,.svg" hidden><small><b>Disegna il campo</b> apre una lavagnetta: tocchi e metti alunni, cinesini, palle e frecce. Oppure carica una foto del tuo disegno (JPG, PNG, WEBP) o un file SVG.</small></div>
     <div class="f" id="fadwrap"><span class="fl">Adattamenti agli sport</span><div id="fad"></div>
       <button type="button" class="btn sm" id="fadadd">+ Aggiungi un adattamento</button><small>Facoltativi. Uno per ogni sport: scrivi solo cosa cambia rispetto al gioco originale.</small></div>
     <datalist id="sportlist"></datalist>
@@ -2566,6 +2605,85 @@ $('fdok').addEventListener('click',()=>{const d=leggi(chiaveBozza(),null);if(!d)
   ['fn','fo','fg','fr','fv'].forEach(k=>$(k).value=d[k]||'');FILTRI.forEach(f=>{if(d.fsel&&f.k in d.fsel)fsel[f.k]=d.fsel[f.k]});pinta();$('fdraft').classList.remove('on');toast('Bozza ripresa.')});
 $('dcar').addEventListener('click',()=>{$('dfile').value='';$('dfile').click()});
 $('drm').addEventListener('click',()=>{fDis={img:'',svg:'',d:''};mostraDis();toast('Disegno rimosso: ricordati di salvare.')});
+/* ---------- lavagnetta: disegnare il campo dentro l'app, nello stile dei disegni di Ludarium ---------- */
+const LV={el:[],sf:'meta',tool:'a',sel:-1,storia:[],drag:null,cambiato:false};
+const LVT=[['sposta','Sposta'],['a','Squadra A'],['b','Squadra B'],['r','Ruolo speciale'],['palla','Palla'],['cono','Cinesino'],['cerchio','Cerchio'],['pett','Pettorina'],['freccia','Freccia'],['corda','Corda'],['testo','Scritta']];
+const LVSF=[['libero','Libero'],['meta','Metà campo'],['porte','Con le porte'],['corsie','Corsie']];
+const LVAIUTO={sposta:'Tocca un elemento e trascinalo. Per toglierlo, toccalo e premi Elimina.',a:'Tocca il campo per mettere un alunno della squadra A (arancione). Puoi toccare più volte.',b:'Tocca il campo per mettere un alunno della squadra B (azzurro).',r:'Tocca il campo per mettere l\'insegnante o un alunno con un ruolo speciale.',palla:'Tocca il campo per mettere una palla.',cono:'Tocca il campo per mettere un cinesino.',cerchio:'Tocca il campo per mettere un cerchio.',pett:'Tocca il campo per mettere una pettorina.',freccia:'Trascina il dito sul campo: la freccia va da dove inizi a dove ti fermi.',corda:'Trascina il dito sul campo per stendere una corda.',testo:'Scrivi la parola qui sotto, poi tocca il campo dove vuoi metterla.'};
+const r1=n=>Math.round(n*10)/10;
+const lvSfondo=k=>{let s='<rect width="320" height="180" fill="#1a44b8"/><rect x="10" y="10" width="300" height="160" fill="none" stroke="#ffffff" stroke-width="2.5" rx="3"/>';
+  if(k==='meta'||k==='porte')s+='<line x1="160" y1="10" x2="160" y2="170" stroke="#ffffff" stroke-width="2"/><circle cx="160" cy="90" r="22" fill="none" stroke="#ffffff" stroke-width="2"/>';
+  if(k==='porte')s+='<rect x="10" y="62" width="24" height="56" fill="none" stroke="#ffffff" stroke-width="2"/><rect x="286" y="62" width="24" height="56" fill="none" stroke="#ffffff" stroke-width="2"/>';
+  if(k==='corsie')[50,90,130].forEach(y=>s+=`<line x1="10" y1="${y}" x2="310" y2="${y}" stroke="#ffffff" stroke-width="1.6" stroke-dasharray="6 5"/>`);
+  return s};
+const lvFreccia=e=>{const dx=e.x2-e.x,dy=e.y2-e.y,L=Math.hypot(dx,dy)||1,ux=dx/L,uy=dy/L,hx=e.x2-ux*9,hy=e.y2-uy*9;
+  return `<line x1="${r1(e.x)}" y1="${r1(e.y)}" x2="${r1(hx)}" y2="${r1(hy)}" stroke="#ffffff" stroke-width="2.5" stroke-dasharray="5 4" stroke-linecap="round"/><polygon points="${r1(e.x2)},${r1(e.y2)} ${r1(hx-uy*5.5)},${r1(hy+ux*5.5)} ${r1(hx+uy*5.5)},${r1(hy-ux*5.5)}" fill="#ffffff"/>`};
+const lvCorda=e=>{const dx=e.x2-e.x,dy=e.y2-e.y,L=Math.hypot(dx,dy)||1,ux=dx/L,uy=dy/L,n=Math.max(2,Math.round(L/12)),p=[];
+  for(let i=0;i<=n*6;i++){const k=i/(n*6),w=Math.sin(k*n*2*Math.PI)*3.5;p.push(`${r1(e.x+dx*k-uy*w)},${r1(e.y+dy*k+ux*w)}`)}
+  return `<polyline points="${p.join(' ')}" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>`};
+const lvPezzo=e=>{const x=r1(e.x),y=r1(e.y);switch(e.t){
+  case 'a':return `<circle cx="${x}" cy="${y}" r="9" fill="#ff8a45" stroke="#ffffff" stroke-width="1.5"/>`;
+  case 'b':return `<circle cx="${x}" cy="${y}" r="9" fill="#dbe5ff" stroke="#ffffff" stroke-width="1.5"/>`;
+  case 'r':return `<circle cx="${x}" cy="${y}" r="9" fill="#ffffff" stroke="#ff8a45" stroke-width="3"/>`;
+  case 'palla':return `<circle cx="${x}" cy="${y}" r="5" fill="#ffffff"/>`;
+  case 'cono':return `<polygon points="${x},${r1(y-7)} ${r1(x-6.5)},${r1(y+5.5)} ${r1(x+6.5)},${r1(y+5.5)}" fill="#ff8a45" stroke="#ffffff" stroke-width="1"/>`;
+  case 'cerchio':return `<circle cx="${x}" cy="${y}" r="10" fill="none" stroke="#ffffff" stroke-width="2.5"/>`;
+  case 'pett':return `<rect x="${r1(x-6)}" y="${r1(y-4.5)}" width="12" height="9" rx="1.5" fill="#ff8a45"/>`;
+  case 'freccia':return lvFreccia(e);
+  case 'corda':return lvCorda(e);
+  case 'testo':return `<text x="${x}" y="${y}" fill="#ffffff" font-size="11" font-family="Arial, Helvetica, sans-serif" font-weight="700" text-anchor="middle" dominant-baseline="middle">${esc(e.s||'')}</text>`}
+  return ''};
+const LINEA=t=>t==='freccia'||t==='corda';
+// out: disegno finale (con i dati per poterlo riaprire); altrimenti: versione per la lavagnetta, con zone di tocco e maniglie
+const lvSvg=out=>{const corpo=LV.el.map((e,i)=>{const z=!out&&LINEA(e.t)?`<line x1="${r1(e.x)}" y1="${r1(e.y)}" x2="${r1(e.x2)}" y2="${r1(e.y2)}" stroke="transparent" stroke-width="18" stroke-linecap="round"/>`:!out?`<circle cx="${r1(e.x)}" cy="${r1(e.y)}" r="${e.t==='testo'?14:13}" fill="transparent"/>`:'';
+    return out?lvPezzo(e):`<g data-i="${i}"${LV.sel===i?' class="lsel"':''}>${z}${lvPezzo(e)}</g>`}).join('');
+  const man=!out&&LV.sel>=0&&LINEA(LV.el[LV.sel]?.t)?(()=>{const e=LV.el[LV.sel];return `<circle class="lh" data-h="1" cx="${r1(e.x)}" cy="${r1(e.y)}" r="6"/><circle class="lh" data-h="2" cx="${r1(e.x2)}" cy="${r1(e.y2)}" r="6"/>`})():'';
+  return `<svg viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg"${out?` data-lav="${esc(JSON.stringify({v:1,sf:LV.sf,el:LV.el}))}"`:' role="img" aria-label="Campo da disegnare"'}>${lvSfondo(LV.sf)}${corpo}${man}</svg>`};
+const icoLav=k=>{const e={t:k,x:0,y:0,x2:9,y2:-6,s:'Aa'};if(k==='freccia'||k==='corda'){e.x=-9;e.y=6}
+  const dentro=k==='sposta'?'<g fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M0 -9v18M-9 0h18"/><path d="M-3 -6l3-3 3 3M-3 6l3 3 3-3M-6 -3l-3 3 3 3M6 -3l3 3-3 3"/></g>':lvPezzo(e);
+  return `<svg viewBox="-13 -13 26 26" aria-hidden="true"><rect x="-13" y="-13" width="26" height="26" rx="5" fill="#1a44b8"/>${dentro}</svg>`};
+const disegnaLav=()=>{$('lavsvg').innerHTML=lvSvg(false);$('lavsvg').classList.toggle('sposta',LV.tool==='sposta');
+  $('lavtools').innerHTML=LVT.map(([k,l])=>`<button type="button" class="lvt" data-lt="${k}" aria-pressed="${LV.tool===k}">${icoLav(k)}<span>${l}</span></button>`).join('');
+  $('lavsfb').innerHTML=LVSF.map(([k,l])=>`<button type="button" class="chip" data-lsf="${k}" aria-pressed="${LV.sf===k}">${l}</button>`).join('');
+  const s=LV.el[LV.sel];$('lavdel').disabled=!s;$('lavund').disabled=!LV.storia.length;$('lavclr').disabled=!LV.el.length;
+  $('lavhelp').textContent=s&&LV.tool==='sposta'?(s.t==='testo'?'Scritta selezionata: puoi cambiarla qui sotto, spostarla o eliminarla.':LINEA(s.t)?'Trascina i pallini gialli per allungarla o girarla, oppure spostala tutta.':'Elemento selezionato: trascinalo oppure premi Elimina.'):LVAIUTO[LV.tool]};
+const lvSalvaStoria=()=>{LV.storia.push(JSON.stringify({el:LV.el,sf:LV.sf}));if(LV.storia.length>60)LV.storia.shift();LV.cambiato=true};
+const lvPt=ev=>{const s=$('lavsvg').querySelector('svg');const m=s.getScreenCTM();if(!m)return {x:160,y:90};const p=new DOMPoint(ev.clientX,ev.clientY).matrixTransform(m.inverse());return {x:Math.max(4,Math.min(316,p.x)),y:Math.max(4,Math.min(176,p.y))}};
+const apriLav=()=>{LV.el=[];LV.sf='meta';LV.sel=-1;LV.storia=[];LV.tool='a';LV.cambiato=false;
+  if(fDis.svg){try{const d=new DOMParser().parseFromString(fDis.svg,'image/svg+xml').documentElement.getAttribute('data-lav');if(d){const o=JSON.parse(d);if(Array.isArray(o.el)){LV.el=o.el.filter(e=>e&&LVT.some(([k])=>k===e.t)).map(e=>({t:e.t,x:+e.x||0,y:+e.y||0,x2:+e.x2||0,y2:+e.y2||0,s:String(e.s||'').slice(0,18)}));LV.sf=LVSF.some(([k])=>k===o.sf)?o.sf:'meta';LV.tool='sposta'}}}catch(e){}}
+  $('lavtx').value='';$('lav').hidden=false;document.body.classList.add('lav-on');disegnaLav();
+  if((fDis.img||fDis.svg||fDis.d)&&!LV.el.length)toast('Il disegno che farai qui sostituirà quello attuale.');
+  $('lavok').focus()};
+const chiudiLav=()=>{$('lav').hidden=true;document.body.classList.remove('lav-on');LV.drag=null;$('dlav')?.focus()};
+$('dlav').addEventListener('click',apriLav);
+$('lavno').addEventListener('click',chiudiLav);
+$('lavok').addEventListener('click',()=>{if(!LV.el.length){toast('Il campo è vuoto: metti almeno un elemento, oppure premi Annulla.');return}
+  fDis={img:'',svg:lvSvg(true),d:''};mostraDis();chiudiLav();toast('Disegno pronto: ricordati di salvare il gioco.')});
+$('lavtools').addEventListener('click',e=>{const b=e.target.closest('[data-lt]');if(!b)return;LV.tool=b.dataset.lt;if(LV.tool!=='sposta')LV.sel=-1;disegnaLav();if(LV.tool==='testo')$('lavtx').focus()});
+$('lavsfb').addEventListener('click',e=>{const b=e.target.closest('[data-lsf]');if(!b||b.dataset.lsf===LV.sf)return;lvSalvaStoria();LV.sf=b.dataset.lsf;disegnaLav()});
+$('lavdel').addEventListener('click',()=>{if(LV.sel<0)return;lvSalvaStoria();LV.el.splice(LV.sel,1);LV.sel=-1;disegnaLav()});
+$('lavund').addEventListener('click',()=>{const s=LV.storia.pop();if(!s)return;const o=JSON.parse(s);LV.el=o.el;LV.sf=o.sf;LV.sel=-1;disegnaLav()});
+$('lavclr').addEventListener('click',e=>{if(!LV.el.length)return;if(!conferma(e.currentTarget,'Sicuro? Tocca di nuovo'))return;lvSalvaStoria();LV.el=[];LV.sel=-1;e.currentTarget.classList.remove('sure');e.currentTarget.textContent='Svuota';disegnaLav()});
+$('lavtx').addEventListener('input',()=>{const s=LV.el[LV.sel];if(s&&s.t==='testo'){s.s=$('lavtx').value.slice(0,18);LV.cambiato=true;$('lavsvg').innerHTML=lvSvg(false)}});
+$('lavsvg').addEventListener('pointerdown',ev=>{if(ev.button>0)return;const p=lvPt(ev),w=$('lavsvg');
+  const h=ev.target.closest('[data-h]'),g=ev.target.closest('g[data-i]');
+  if(h&&LV.sel>=0){lvSalvaStoria();LV.drag={k:'h',h:+h.dataset.h}}
+  else if(LV.tool==='sposta'){if(!g){LV.sel=-1;disegnaLav();return}lvSalvaStoria();LV.sel=+g.dataset.i;const e=LV.el[LV.sel];LV.drag={k:'m',dx:p.x-e.x,dy:p.y-e.y,dx2:p.x-e.x2,dy2:p.y-e.y2};if(e.t==='testo')$('lavtx').value=e.s||''}
+  else if(LINEA(LV.tool)){lvSalvaStoria();LV.el.push({t:LV.tool,x:p.x,y:p.y,x2:p.x,y2:p.y});LV.sel=LV.el.length-1;LV.drag={k:'h',h:2,nuova:true}}
+  else if(LV.tool==='testo'){const s=$('lavtx').value.trim();if(!s){toast('Scrivi prima la parola nel riquadro «Scritta».');$('lavtx').focus();return}lvSalvaStoria();LV.el.push({t:'testo',x:p.x,y:p.y,s:s.slice(0,18)});LV.sel=LV.el.length-1;LV.drag={k:'m',dx:0,dy:0}}
+  else{lvSalvaStoria();LV.el.push({t:LV.tool,x:p.x,y:p.y});LV.sel=LV.el.length-1;LV.drag={k:'m',dx:0,dy:0}}
+  try{w.setPointerCapture(ev.pointerId)}catch(_){}ev.preventDefault();disegnaLav()});
+$('lavsvg').addEventListener('pointermove',ev=>{const d=LV.drag,e=LV.el[LV.sel];if(!d||!e)return;const p=lvPt(ev);
+  if(d.k==='h'){if(d.h===1){e.x=p.x;e.y=p.y}else{e.x2=p.x;e.y2=p.y}}
+  else{e.x=Math.max(4,Math.min(316,p.x-d.dx));e.y=Math.max(4,Math.min(176,p.y-d.dy));if(LINEA(e.t)){e.x2=Math.max(4,Math.min(316,p.x-d.dx2));e.y2=Math.max(4,Math.min(176,p.y-d.dy2))}}
+  $('lavsvg').innerHTML=lvSvg(false)});
+const lvFine=()=>{const d=LV.drag,e=LV.el[LV.sel];LV.drag=null;if(d&&d.nuova&&e&&Math.hypot(e.x2-e.x,e.y2-e.y)<12){e.x2=Math.min(316,e.x+40);e.y2=e.y}
+  // dopo aver messo un pezzo, il prossimo tocco ne mette un altro: la selezione resta solo in «Sposta» o per frecce e corde da ritoccare
+  if(LV.tool!=='sposta'&&e&&!LINEA(e.t))LV.sel=-1;if(d)disegnaLav()};
+$('lavsvg').addEventListener('pointerup',lvFine);$('lavsvg').addEventListener('pointercancel',lvFine);
+document.addEventListener('keydown',e=>{if($('lav').hidden)return;
+  if(e.key==='Escape'){chiudiLav();e.stopImmediatePropagation();return}
+  if((e.key==='Delete'||e.key==='Backspace')&&LV.sel>=0&&!e.target.closest('input,textarea')){e.preventDefault();$('lavdel').click()}},true);
 $('dfile').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;if(f.size>25*1024*1024){toast('L\'immagine è troppo grande (più di 25 MB).');e.target.value='';return}
   try{
     if(/svg/i.test(f.type)||/\.svg$/i.test(f.name)){const s=pulisciSvg(await f.text());if(!s)throw new Error('svg');fDis={img:'',svg:s,d:''}}
@@ -3561,6 +3679,7 @@ const GUIDA=[
   {q:'Come sfoglio i giochi come carte?',a:'Nella pagina iniziale tocca <b>Sfoglia i giochi come carte</b>. Ogni carta è un gioco: trascinala a <b>destra</b> (o tocca la stella) per salvarla nei preferiti, a <b>sinistra</b> (o tocca ✕) per passare. Tocca la carta per <b>girarla</b> e leggere come si gioca. <b>Indietro</b> torna alla carta di prima. Se hai scelto dei filtri, sfogli solo quei giochi. La volta dopo ripartono prima le carte che non hai ancora visto. Anche <b>Sorpresa</b> ti mostra subito una carta a caso: tocca il dado per averne un\'altra.',go:vaiHome,sel:'.crhome'},
   {q:'Cosa indicano i cerchi nella pagina iniziale?',a:'Il numero al centro è quanti giochi ci sono. La parte colorata del cerchio di <b>Giochi</b> mostra quanti ne hai già usato quest\'anno con le tue classi (quelli segnati in <b>Svolto in</b>); quella di <b>Preferiti</b>, quanti dei tuoi preferiti hai usato. Il cerchio di <b>Nuovi</b> si colora quando ci sono giochi nuovi. Tocca un cerchio per vedere quei giochi.',go:vaiHome,sel:'.stats'},
   {q:'Cosa sono i consigli per le mie classi?',a:'Ludarium guarda i giochi che hai segnato in <b>Svolto in</b> e ti suggerisce come variare: obiettivi che con una classe non lavori da tempo, giochi che non fai da più di un mese, giochi simili a uno che ripeti spesso. In <b>Home</b> trovi un consiglio al giorno (lo chiudi con la <b>×</b>); in <b>Le mie classi</b>, toccando una classe, vedi tutti i suoi consigli. Tocca il nome di un gioco per aprirlo. Più segni i giochi svolti, più i consigli sono precisi.',go:()=>{vista='classi';aperto=null;render()},sel:['.cons','.tab[data-v="classi"]','#bnav [data-bn="classi"]']},
+  {q:'Come aggiungo un disegno al mio gioco?',a:'Quando crei o modifichi un gioco, al passo <b>Disegno e sport</b> tocca <b>Disegna il campo</b>. Scegli il campo (libero, metà campo, con le porte, corsie), poi tocca un pulsante e tocca il campo per mettere alunni della squadra A (arancioni) o B (azzurri), insegnante, palle, cinesini, cerchi e pettorine. Per frecce e corde trascina il dito. Con <b>Sposta</b> tocchi un elemento e lo trascini o lo elimini; <b>Indietro</b> annulla l\'ultima mossa. Alla fine premi <b>Usa questo disegno</b> e salva il gioco. Puoi riaprire il disegno quando vuoi per cambiarlo. In alternativa puoi caricare una foto del tuo disegno fatto a mano (senza alunni riconoscibili).'},
   {q:'Come voto un gioco?',a:'Alla fine della <b>Modalità lezione</b> compare <b>Com\'è andata?</b>: tocca da 1 a 5 stelle e premi <b>Salva</b>. Puoi votare o cambiare voto anche in fondo alla scheda del gioco, alla voce <b>Il tuo voto</b>, dove vedi le stelle che hai dato. Il voto lo vedete solo tu e l\'amministratore.',go:apriPrimo,sel:IN_G('.voto')},
   {q:'Ho dimenticato la password: cosa faccio?',a:'Chiedi all\'amministratore di <b>reimpostarla</b>. Poi entri con <b>lo stesso codice</b> e ne crei una nuova: preferiti, note, voti e Le mie classi restano.'},
   {q:'Come scrivo un appunto su un gioco?',a:'Apri il gioco e scorri fino a <b>Le mie note</b>. Scrivi quello che vuoi: si salva da solo e lo vedi solo tu. Lo ritrovi anche in modalità lezione.',go:apriPrimo,sel:IN_G('.nota textarea')},
@@ -4320,7 +4439,7 @@ if(ONLINE){ONLH=ONL;$('app').hidden=true;$('login').hidden=true;$('notaprova').h
 /* ---------- aggiornamenti senza domande: la nuova versione si usa e basta ----------
    Ogni aggiornamento: cambiare APP_VER e scrivere in NOVITA una frase. Nessuna conferma, nessuna nuova accettazione
    (l'informativa si fa riaccettare SOLO se cambia davvero il modo di usare i dati: in quel caso si cambia PRIV_TS). */
-const APP_VER='2026.12.22.2241',NOVITA='';
+const APP_VER='2026.12.29.1221',NOVITA='';
 setTimeout(()=>{try{const v=leggi('bacheca-versione',null);if(utente&&v&&v!==APP_VER&&NOVITA)toast('Ludarium si è aggiornato. '+NOVITA);scrivi('bacheca-versione',APP_VER)}catch(e){}},1500);
 }
 </script>
