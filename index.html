@@ -2,7 +2,7 @@
 <html lang="it">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-h4jfYhPk20L+2SrpGZrMapIVP+6dgQ7be3xHd735Png=' 'sha256-02/0jwy/TcOjXeZldaSFH3HBKzWWtUTe3TIch5CQS3g=' 'unsafe-eval' https://www.gstatic.com https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https: wss:; media-src 'self' data: blob:; manifest-src 'self' data: blob:; worker-src 'self' blob: https://cdnjs.cloudflare.com; frame-src https://ludarium-3fc5c.firebaseapp.com; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-h4jfYhPk20L+2SrpGZrMapIVP+6dgQ7be3xHd735Png=' 'sha256-2OJMGBgrIVG8waxt8UjDHnG9FHTmNuZljoNjvDApAYc=' 'unsafe-eval' https://www.gstatic.com https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https: wss:; media-src 'self' data: blob:; manifest-src 'self' data: blob:; worker-src 'self' blob: https://cdnjs.cloudflare.com; frame-src https://ludarium-3fc5c.firebaseapp.com; object-src 'none'; base-uri 'none'; form-action 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>/* solo iPad: niente zoom con il doppio tocco */(function(){var u=navigator.userAgent;if(/iPad/.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1))document.documentElement.classList.add('ipad')})();</script>
 <title>Ludarium</title>
@@ -2948,7 +2948,7 @@ document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(lezN){term
 /* ---------- eventi ---------- */
 const trova=n=>GIOCHI.find(x=>x.n===n);
 // nome per il saluto: quello scelto dall'utente, altrimenti il primo nome
-const nomeSaluto=()=>{if(!utente)return '';if(utente.saluto)return utente.saluto;const n=String(utente.nome||'').trim();return n==='Amministratore'?'':n.split(/\s+/)[0]};
+const nomeSaluto=()=>{if(!utente)return '';const sp=leggi('bacheca-saluto|'+utente.codice,'');if(typeof sp==='string'&&sp)return sp;if(utente.saluto)return utente.saluto;const n=String(utente.nome||'').trim();return n==='Amministratore'?'':n.split(/\s+/)[0]};
 /* ---------- note personali e classi (solo per chi le scrive) ---------- */
 const kNote=()=>'bacheca-note|'+(utente?.codice||'');
 const notaDi=n=>leggi(kNote(),{})[n]||'';
@@ -3856,7 +3856,7 @@ const applicaOpz=()=>{document.body.style.zoom=OPZ.s;strettoOk();applicaTema();d
   $('o-tema-f').hidden=ruolo!=='adm';document.querySelectorAll('#o-tema button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.tema===(OPZ.tema==='nat'||OPZ.tema==='pas'?OPZ.tema:'auto')));
   document.querySelectorAll('#o-size button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.s===OPZ.s));
   document.querySelectorAll('#o-full button').forEach(b=>b.setAttribute('aria-pressed',(b.dataset.x==='1')===OPZ.full))};
-$('o-nome').addEventListener('change',()=>{if(!utente)return;const v=$('o-nome').value.trim().replace(/\s+/g,' ').slice(0,30);if(v)utente.saluto=v;else delete utente.saluto;salvaUtenti();$('o-nome').value=nomeSaluto();render();toast(v?`D'ora in poi ti saluto come «${v}».`:'Nome del saluto tolto.')});
+$('o-nome').addEventListener('change',()=>{if(!utente)return;const v=$('o-nome').value.trim().replace(/\s+/g,' ').slice(0,30);delete utente.saluto;scrivi('bacheca-saluto|'+utente.codice,v);$('o-nome').value=nomeSaluto();render();toast(v?`D'ora in poi ti saluto come «${v}».`:'Nome del saluto tolto.')});
 $('o-classi').addEventListener('change',()=>{salvaClassi($('o-classi').value);$('o-classi').value=mieClassi().join(', ');toast('Classi salvate.');render()});
 const chiudiOpz=()=>{$('osheet').classList.remove('on');document.body.style.overflow=''};
 $('opz').addEventListener('click',()=>{applicaOpz();$('osheet').classList.add('on');document.body.style.overflow='hidden'});
@@ -4094,7 +4094,7 @@ const cancellaDatiUtente=u=>{const n=u.nome,c=u.codice,AN='un collega';
   GIOCHI=GIOCHI.filter(g=>!(g.stato==='personale'&&g.own===c));
   GIOCHI.forEach(g=>{if(g.autore===n)g.autore=AN;if(g.bozzaDa===n)g.bozzaDa=AN;(g.adatt||[]).forEach(a=>{if(a.autore===n)a.autore=AN});if(g.voti&&c in g.voti)delete g.voti[c]});salvaGiochi();
   SUGGS.forEach(s=>{if(s.da===n)s.da=AN});salvaSugg();NOTIF=NOTIF.filter(x=>x.per!==n);salvaNotif();
-  ['preferiti','note','fatti','battuta','classi'].forEach(k=>{try{localStorage.removeItem('bacheca-'+k+'|'+c)}catch(e){}})};
+  ['preferiti','note','fatti','battuta','classi','saluto'].forEach(k=>{try{localStorage.removeItem('bacheca-'+k+'|'+c)}catch(e){}})};
 
 /* ---------- app aperta in più finestre: i dati restano allineati ---------- */
 const CHIAVI_SINC={'bacheca-base-on':1,'bacheca-utenti-v2':1,'bacheca-giochi-v3':1,'bacheca-suggerimenti':1,'bacheca-notifiche':1,'bacheca-avviso':1};
@@ -4260,7 +4260,7 @@ const ord=x=>Array.isArray(x)?x.map(ord):x&&typeof x==='object'?Object.keys(x).s
 const J=x=>JSON.stringify(ord(x??null));
 const pulito=x=>JSON.parse(JSON.stringify(x??null));
 const CFG_CHIAVI={'bacheca-filtri-def':'filtri-def','bacheca-avviso':'avviso','bacheca-base-on':'base-on','bacheca-diversi':'diversi','bacheca-privacy':'privacy'};
-const PERS_CAMPI=['preferiti','note','classi','fatti','punti'];
+const PERS_CAMPI=['preferiti','note','classi','fatti','punti','saluto'];
 const UTENTE_CAMPI=['nome','ruolo','stato','principale','privacy','ultimo','ingr','base','prec','pid','uid','gen','creato','usaClassi'];
 const UTENTE_PROPRI=['privacy','ultimo','ingr','base','prec','usaClassi'];
 // chiavi locali da non portare da un utente all'altro sullo stesso dispositivo
@@ -4366,7 +4366,7 @@ const ricomponiOra=()=>{if(!tuttiArrivati())return;if(Object.keys(ONL.timer).len
   ONL.modC=new Map();(R.mod||new Map()).forEach((m,id)=>ONL.modC.set(id,m.c));
   ONL.votiId=new Map();(R.voti||new Map()).forEach((v,id)=>{if(v&&v.g)ONL.votiId.set(v.g,[...(ONL.votiId.get(v.g)||[]),id])});
   // dati personali
-  const P=R.pers||{};B.campi={};PERS_CAMPI.forEach(f=>{const def=f==='preferiti'?[]:{};const v=P[f]??def;salvaL(`bacheca-${f}|${C}`,(v));B.campi[f]=J(v)});
+  const P=R.pers||{};B.campi={};PERS_CAMPI.forEach(f=>{const def=f==='preferiti'?[]:f==='saluto'?'':{};const v=P[f]??def;salvaL(`bacheca-${f}|${C}`,(v));B.campi[f]=J(v)});
   // uso: statistiche anonime
   const nomeDi=new Map(N.map(g=>[g.id,g.n]));const S={a:{},l:{},m:{}},A={p:{},f:{}};
   (R.uso||new Map()).forEach((d,id)=>{const n=nomeDi.get(id);if(!n||!obj(d))return;const num=x=>typeof x==='number'&&isFinite(x)?x:0;
@@ -4407,8 +4407,8 @@ const idDiNome=()=>{const m=new Map();GIOCHI.forEach(g=>{if(g.id)m.set(g.n,g.id)
 // statistiche contate per gioco (id), così rinominare un gioco non le raddoppia
 const statPerId=(S,idOf)=>{const r={a:{},l:{},m:{}};const add=(o,dst)=>{for(const n in (o||{})){const id=idOf(n),v=o[n];if(id&&typeof v==='number')dst[id]=(dst[id]||0)+v}};
   add(S.a,r.a);add(S.l,r.l);for(const mk in (S.m||{})){r.m[mk]={a:{},l:{}};add(S.m[mk]?.a,r.m[mk].a);add(S.m[mk]?.l,r.m[mk].l)}return r};
-ONL.push=k=>{if(!ONL.pronto&&ONL.veloce&&!ONL.inPull&&/^bacheca-(preferiti|note|classi|fatti|punti)\|/.test(k)){(ONL.coda=ONL.coda||new Map()).set(k,localStorage.getItem(k));return}
-  if(!ONL.pronto||ONL.inPull)return;if(!(k==='bacheca-giochi-v3'||k==='bacheca-stat'||k==='bacheca-utenti-v2'||k==='bacheca-suggerimenti'||k==='bacheca-notifiche'||k in CFG_CHIAVI||/^bacheca-(preferiti|note|classi|fatti|punti)\|/.test(k)))return;
+ONL.push=k=>{if(!ONL.pronto&&ONL.veloce&&!ONL.inPull&&/^bacheca-(preferiti|note|classi|fatti|punti|saluto)\|/.test(k)){(ONL.coda=ONL.coda||new Map()).set(k,localStorage.getItem(k));return}
+  if(!ONL.pronto||ONL.inPull)return;if(!(k==='bacheca-giochi-v3'||k==='bacheca-stat'||k==='bacheca-utenti-v2'||k==='bacheca-suggerimenti'||k==='bacheca-notifiche'||k in CFG_CHIAVI||/^bacheca-(preferiti|note|classi|fatti|punti|saluto)\|/.test(k)))return;
   clearTimeout(ONL.timer[k]);ONL.timer[k]=setTimeout(()=>{delete ONL.timer[k];invia(k)},250)};
 const svuotaCoda=()=>{Object.keys(ONL.timer).forEach(k=>{clearTimeout(ONL.timer[k]);delete ONL.timer[k];invia(k)})};
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'&&ONLINE&&ONL.pronto)svuotaCoda()});
@@ -4444,8 +4444,8 @@ const invia=k=>{if(!ONL.pronto)return;if(!ONL.baseOk){ONL.push(k);return}const F
     dif(S.a,P.a,['a']);dif(S.l,P.l,['l']);for(const mk in (S.m||{})){dif(S.m[mk]?.a,P.m?.[mk]?.a,['m',mk,'a']);dif(S.m[mk]?.l,P.m?.[mk]?.l,['m',mk,'l'])}
     for(const id in inc){const o={};inc[id].forEach(([p,d])=>{let t=o;for(let i=0;i<p.length-1;i++)t=t[p[i]]=t[p[i]]||{};t[p[p.length-1]]=F.increment(d)});set(rif('uso',id),o,{merge:true})}
     B.statId=S}
-  else if(/^bacheca-(preferiti|note|classi|fatti|punti)\|/.test(k)){const [,f,cod]=/^bacheca-([a-z]+)\|(.+)$/.exec(k);if(cod!==C)return;const v=leggi(k,f==='preferiti'?[]:{});const jv=J(v);if(jv===B.campi?.[f])return;
-    const vecchio=JSON.parse(B.campi?.[f]||(f==='preferiti'?'[]':'{}'));B.campi=B.campi||{};B.campi[f]=jv;set(rif('personali',ONL.pid),{[f]:pulito(v)},{mergeFields:[f]});
+  else if(/^bacheca-(preferiti|note|classi|fatti|punti|saluto)\|/.test(k)){const [,f,cod]=/^bacheca-([a-z]+)\|(.+)$/.exec(k);if(cod!==C)return;const v=leggi(k,f==='preferiti'?[]:f==='saluto'?'':{});const jv=J(v);if(jv===B.campi?.[f])return;
+    const vecchio=JSON.parse(B.campi?.[f]||(f==='preferiti'?'[]':f==='saluto'?'""':'{}'));B.campi=B.campi||{};B.campi[f]=jv;set(rif('personali',ONL.pid),{[f]:pulito(v)},{mergeFields:[f]});
     const idOf=idDiNome();
     if(f==='preferiti'){const ids=l=>{const r=new Set();(Array.isArray(l)?l:[]).forEach(n=>{const i=idOf(n);if(i)r.add(i)});return r};const a=ids(v),b=ids(vecchio);
       a.forEach(i=>{if(!b.has(i))set(rif('uso',i),{p:F.increment(1)},{merge:true})});b.forEach(i=>{if(!a.has(i))set(rif('uso',i),{p:F.increment(-1)},{merge:true})})}
@@ -4545,7 +4545,7 @@ if(ONLINE){ONLH=ONL;$('app').hidden=true;$('login').hidden=true;$('notaprova').h
 /* ---------- aggiornamenti senza domande: la nuova versione si usa e basta ----------
    Ogni aggiornamento: cambiare APP_VER e scrivere in NOVITA una frase. Nessuna conferma, nessuna nuova accettazione
    (l'informativa si fa riaccettare SOLO se cambia davvero il modo di usare i dati: in quel caso si cambia PRIV_TS). */
-const APP_VER='2026.12.30.1052',NOVITA='';
+const APP_VER='2026.12.30.1118',NOVITA='';
 setTimeout(()=>{try{const v=leggi('bacheca-versione',null);if(utente&&v&&v!==APP_VER&&NOVITA)toast('Ludarium si è aggiornato. '+NOVITA);scrivi('bacheca-versione',APP_VER)}catch(e){}},1500);
 }
 </script>
