@@ -2,7 +2,7 @@
 <html lang="it">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-h4jfYhPk20L+2SrpGZrMapIVP+6dgQ7be3xHd735Png=' 'sha256-SnfC8+G7RGjrsvCEuCqq4kty++bBleSlKz1YKRtMOvI=' 'unsafe-eval' https://www.gstatic.com https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https: wss:; media-src 'self' data: blob:; manifest-src 'self' data: blob:; worker-src 'self' blob: https://cdnjs.cloudflare.com; frame-src https://ludarium-3fc5c.firebaseapp.com; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-h4jfYhPk20L+2SrpGZrMapIVP+6dgQ7be3xHd735Png=' 'sha256-gLdlvzBUusi1KypnKEoqSatYHrZEGBHabf5JvuUaGDY=' 'unsafe-eval' https://www.gstatic.com https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https: wss:; media-src 'self' data: blob:; manifest-src 'self' data: blob:; worker-src 'self' blob: https://cdnjs.cloudflare.com; frame-src https://ludarium-3fc5c.firebaseapp.com; object-src 'none'; base-uri 'none'; form-action 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>/* solo iPad: niente zoom con il doppio tocco */(function(){var u=navigator.userAgent;if(/iPad/.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1))document.documentElement.classList.add('ipad')})();</script>
 <title>Ludarium</title>
@@ -2130,13 +2130,15 @@ Regole importanti:
 Come fare il DISEGNO:
 - Dopo "DISEGNO:" scrivi, a capo, un unico blocco di codice SVG che inizia con <svg e finisce con </svg>. Non usare blocchi di codice markdown, non mettere testo prima o dopo.
 - Usa sempre viewBox="0 0 320 180" e xmlns="http://www.w3.org/2000/svg", senza width e height.
-- Sfondo: un rettangolo che copre tutto, colore #1a44b8 (blu).
-- Campo e linee: bianco (#ffffff), spessore 2-3.
-- Alunni: cerchi di raggio 8-10. Squadra A arancione (#ff8a45), squadra B bianco-azzurro (#dbe5ff). Se c'è un solo gruppo, usa l'arancione.
-- Insegnante o alunno con un ruolo speciale: cerchio bianco con bordo arancione.
-- Materiali: palla = piccolo cerchio bianco (raggio 5); cinesino = triangolo arancione; cerchio = anello bianco senza riempimento; corda = linea ondulata bianca; pettorina = piccolo rettangolo arancione.
-- Movimenti: frecce bianche tratteggiate (stroke-dasharray="5 4") con punta.
-- Puoi aggiungere poche parole brevi in bianco, dimensione 10-11.
+- Usa ESATTAMENTE questo stile, uguale alla lavagnetta di Ludarium, così tutti i disegni sono uniformi:
+- Sfondo: <rect width="320" height="180" fill="#1a44b8"/>. Bordo del campo: <rect x="10" y="10" width="300" height="160" fill="none" stroke="#ffffff" stroke-width="2.5" rx="3"/>.
+- Metà campo (se serve): linea bianca da (160,10) a (160,170) spessore 2 e cerchio centrale di raggio 22. Porte (se servono): rettangoli bianchi 24x56 ai lati (x=10 e x=286, y=62). Corsie: linee bianche tratteggiate orizzontali.
+- Alunni squadra A: <circle r="9" fill="#ff8a45" stroke="#ffffff" stroke-width="1.5"/>. Squadra B: stesso cerchio con fill="#dbe5ff". Se c'è un solo gruppo, usa la squadra A.
+- Insegnante o alunno con un ruolo speciale: cerchio di raggio 9, fill="#ffffff", stroke="#ff8a45", stroke-width="3".
+- Palla: cerchio bianco di raggio 5. Cinesino (dischetto piatto): cerchio arancione #ff8a45 di raggio 6.5 con bordo bianco 1 e un forellino centrale blu #1a44b8 di raggio 2.2. Conetto: triangolo arancione #ff8a45 alto 14 e largo 13, bordo bianco 1. Cerchio a terra: anello bianco di raggio 10, spessore 2.5, senza riempimento. Corda: linea ondulata bianca spessore 2.2. Pettorina: rettangolo arancione 12x9 con angoli arrotondati.
+- Movimenti: linea bianca spessore 2.5 tratteggiata (stroke-dasharray="5 4") con una punta a triangolo bianca.
+- Scritte: poche parole brevi, bianche, font-size="11", font-weight="700", font-family="Arial, Helvetica, sans-serif".
+- Tieni gli elementi allineati su una griglia di 5 (coordinate multiple di 5).
 - Disegna solo ciò che è descritto nel testo. Mantieni il disegno semplice e leggibile.
 - Non usare immagini esterne, script, link o font particolari.
 - Se il gioco non si può rappresentare con chiarezza, scrivi "DISEGNO: DA COMPLETARE".
@@ -2612,9 +2614,9 @@ $('dcar').addEventListener('click',()=>{$('dfile').value='';$('dfile').click()})
 $('drm').addEventListener('click',()=>{fDis={img:'',svg:'',d:''};mostraDis();toast('Disegno rimosso: ricordati di salvare.')});
 /* ---------- lavagnetta: disegnare il campo dentro l'app, nello stile dei disegni di Ludarium ---------- */
 const LV={el:[],sf:'meta',tool:'a',sel:-1,storia:[],drag:null,cambiato:false};
-const LVT=[['sposta','Sposta'],['a','Squadra A'],['b','Squadra B'],['r','Ruolo speciale'],['palla','Palla'],['cono','Cinesino'],['cerchio','Cerchio'],['pett','Pettorina'],['freccia','Freccia'],['corda','Corda'],['testo','Scritta']];
+const LVT=[['sposta','Sposta'],['a','Squadra A'],['b','Squadra B'],['r','Ruolo speciale'],['palla','Palla'],['cono','Cinesino'],['conetto','Conetto'],['cerchio','Cerchio'],['pett','Pettorina'],['freccia','Freccia'],['corda','Corda'],['testo','Scritta']];
 const LVSF=[['libero','Libero'],['meta','Metà campo'],['porte','Con le porte'],['corsie','Corsie']];
-const LVAIUTO={sposta:'Tocca un elemento e trascinalo. Per toglierlo, toccalo e premi Elimina.',a:'Tocca il campo per mettere un alunno della squadra A (arancione). Puoi toccare più volte.',b:'Tocca il campo per mettere un alunno della squadra B (azzurro).',r:'Tocca il campo per mettere l\'insegnante o un alunno con un ruolo speciale.',palla:'Tocca il campo per mettere una palla.',cono:'Tocca il campo per mettere un cinesino.',cerchio:'Tocca il campo per mettere un cerchio.',pett:'Tocca il campo per mettere una pettorina.',freccia:'Trascina il dito sul campo: la freccia va da dove inizi a dove ti fermi.',corda:'Trascina il dito sul campo per stendere una corda.',testo:'Scrivi la parola qui sotto, poi tocca il campo dove vuoi metterla.'};
+const LVAIUTO={sposta:'Tocca un elemento e trascinalo. Per toglierlo, toccalo e premi Elimina.',a:'Tocca il campo per mettere un alunno della squadra A (arancione). Puoi toccare più volte.',b:'Tocca il campo per mettere un alunno della squadra B (azzurro).',r:'Tocca il campo per mettere l\'insegnante o un alunno con un ruolo speciale.',palla:'Tocca il campo per mettere una palla.',cono:'Tocca il campo per mettere un cinesino (il dischetto piatto).',conetto:'Tocca il campo per mettere un conetto.',cerchio:'Tocca il campo per mettere un cerchio.',pett:'Tocca il campo per mettere una pettorina.',freccia:'Trascina il dito sul campo: la freccia va da dove inizi a dove ti fermi.',corda:'Trascina il dito sul campo per stendere una corda.',testo:'Scrivi la parola qui sotto, poi tocca il campo dove vuoi metterla.'};
 const r1=n=>Math.round(n*10)/10;
 const lvSfondo=k=>{let s='<rect width="320" height="180" fill="#1a44b8"/><rect x="10" y="10" width="300" height="160" fill="none" stroke="#ffffff" stroke-width="2.5" rx="3"/>';
   if(k==='meta'||k==='porte')s+='<line x1="160" y1="10" x2="160" y2="170" stroke="#ffffff" stroke-width="2"/><circle cx="160" cy="90" r="22" fill="none" stroke="#ffffff" stroke-width="2"/>';
@@ -2631,7 +2633,8 @@ const lvPezzo=e=>{const x=r1(e.x),y=r1(e.y);switch(e.t){
   case 'b':return `<circle cx="${x}" cy="${y}" r="9" fill="#dbe5ff" stroke="#ffffff" stroke-width="1.5"/>`;
   case 'r':return `<circle cx="${x}" cy="${y}" r="9" fill="#ffffff" stroke="#ff8a45" stroke-width="3"/>`;
   case 'palla':return `<circle cx="${x}" cy="${y}" r="5" fill="#ffffff"/>`;
-  case 'cono':return `<polygon points="${x},${r1(y-7)} ${r1(x-6.5)},${r1(y+5.5)} ${r1(x+6.5)},${r1(y+5.5)}" fill="#ff8a45" stroke="#ffffff" stroke-width="1"/>`;
+  case 'cono':return `<circle cx="${x}" cy="${y}" r="6.5" fill="#ff8a45" stroke="#ffffff" stroke-width="1"/><circle cx="${x}" cy="${y}" r="2.2" fill="#1a44b8"/>`;
+  case 'conetto':return `<polygon points="${x},${r1(y-8)} ${r1(x-6.5)},${r1(y+6)} ${r1(x+6.5)},${r1(y+6)}" fill="#ff8a45" stroke="#ffffff" stroke-width="1"/>`;
   case 'cerchio':return `<circle cx="${x}" cy="${y}" r="10" fill="none" stroke="#ffffff" stroke-width="2.5"/>`;
   case 'pett':return `<rect x="${r1(x-6)}" y="${r1(y-4.5)}" width="12" height="9" rx="1.5" fill="#ff8a45"/>`;
   case 'freccia':return lvFreccia(e);
@@ -2653,7 +2656,9 @@ const disegnaLav=()=>{$('lavsvg').innerHTML=lvSvg(false);$('lavsvg').classList.t
   const s=LV.el[LV.sel];$('lavdel').disabled=!s;$('lavund').disabled=!LV.storia.length;$('lavclr').disabled=!LV.el.length;
   $('lavhelp').textContent=s&&LV.tool==='sposta'?(s.t==='testo'?'Scritta selezionata: puoi cambiarla qui sotto, spostarla o eliminarla.':LINEA(s.t)?'Trascina i pallini gialli per allungarla o girarla, oppure spostala tutta.':'Elemento selezionato: trascinalo oppure premi Elimina.'):LVAIUTO[LV.tool]};
 const lvSalvaStoria=()=>{LV.storia.push(JSON.stringify({el:LV.el,sf:LV.sf}));if(LV.storia.length>60)LV.storia.shift();LV.cambiato=true};
-const lvPt=ev=>{const s=$('lavsvg').querySelector('svg');const m=s.getScreenCTM();if(!m)return {x:160,y:90};const p=new DOMPoint(ev.clientX,ev.clientY).matrixTransform(m.inverse());return {x:Math.max(4,Math.min(316,p.x)),y:Math.max(4,Math.min(176,p.y))}};
+// griglia invisibile di 5 punti: file e righe vengono dritte senza fatica
+const sn=v=>Math.max(5,Math.min(315,Math.round(v/5)*5)),snY=v=>Math.max(5,Math.min(175,Math.round(v/5)*5));
+const lvPt=ev=>{const s=$('lavsvg').querySelector('svg');const m=s.getScreenCTM();if(!m)return {x:160,y:90};const p=new DOMPoint(ev.clientX,ev.clientY).matrixTransform(m.inverse());return {x:sn(p.x),y:snY(p.y)}};
 const apriLav=pre=>{LV.el=[];LV.sf='meta';LV.sel=-1;LV.storia=[];LV.tool='a';LV.cambiato=false;
   if(pre&&Array.isArray(pre.el)){LV.el=JSON.parse(JSON.stringify(pre.el));LV.sf=pre.sf||'libero';LV.tool='sposta';LV.cambiato=true}
   else if(fDis.svg){try{const d=new DOMParser().parseFromString(fDis.svg,'image/svg+xml').documentElement.getAttribute('data-lav');if(d){const o=JSON.parse(d);if(Array.isArray(o.el)){LV.el=o.el.filter(e=>e&&LVT.some(([k])=>k===e.t)).map(e=>({t:e.t,x:+e.x||0,y:+e.y||0,x2:+e.x2||0,y2:+e.y2||0,s:String(e.s||'').slice(0,18)}));LV.sf=LVSF.some(([k])=>k===o.sf)?o.sf:'meta';LV.tool='sposta'}}}catch(e){}}
@@ -2674,14 +2679,14 @@ $('lavtx').addEventListener('input',()=>{const s=LV.el[LV.sel];if(s&&s.t==='test
 $('lavsvg').addEventListener('pointerdown',ev=>{if(ev.button>0)return;const p=lvPt(ev),w=$('lavsvg');
   const h=ev.target.closest('[data-h]'),g=ev.target.closest('g[data-i]');
   if(h&&LV.sel>=0){lvSalvaStoria();LV.drag={k:'h',h:+h.dataset.h}}
-  else if(LV.tool==='sposta'){if(!g){LV.sel=-1;disegnaLav();return}lvSalvaStoria();LV.sel=+g.dataset.i;const e=LV.el[LV.sel];LV.drag={k:'m',dx:p.x-e.x,dy:p.y-e.y,dx2:p.x-e.x2,dy2:p.y-e.y2};if(e.t==='testo')$('lavtx').value=e.s||''}
+  else if(LV.tool==='sposta'){if(!g){LV.sel=-1;disegnaLav();return}lvSalvaStoria();LV.sel=+g.dataset.i;const e=LV.el[LV.sel];LV.drag={k:'m',dx:p.x-e.x,dy:p.y-e.y,dx2:p.x-(e.x2||0),dy2:p.y-(e.y2||0)};if(e.t==='testo')$('lavtx').value=e.s||''}
   else if(LINEA(LV.tool)){lvSalvaStoria();LV.el.push({t:LV.tool,x:p.x,y:p.y,x2:p.x,y2:p.y});LV.sel=LV.el.length-1;LV.drag={k:'h',h:2,nuova:true}}
   else if(LV.tool==='testo'){const s=$('lavtx').value.trim();if(!s){toast('Scrivi prima la parola nel riquadro «Scritta».');$('lavtx').focus();return}lvSalvaStoria();LV.el.push({t:'testo',x:p.x,y:p.y,s:s.slice(0,18)});LV.sel=LV.el.length-1;LV.drag={k:'m',dx:0,dy:0}}
   else{lvSalvaStoria();LV.el.push({t:LV.tool,x:p.x,y:p.y});LV.sel=LV.el.length-1;LV.drag={k:'m',dx:0,dy:0}}
   try{w.setPointerCapture(ev.pointerId)}catch(_){}ev.preventDefault();disegnaLav()});
 $('lavsvg').addEventListener('pointermove',ev=>{const d=LV.drag,e=LV.el[LV.sel];if(!d||!e)return;const p=lvPt(ev);
   if(d.k==='h'){if(d.h===1){e.x=p.x;e.y=p.y}else{e.x2=p.x;e.y2=p.y}}
-  else{e.x=Math.max(4,Math.min(316,p.x-d.dx));e.y=Math.max(4,Math.min(176,p.y-d.dy));if(LINEA(e.t)){e.x2=Math.max(4,Math.min(316,p.x-d.dx2));e.y2=Math.max(4,Math.min(176,p.y-d.dy2))}}
+  else{e.x=sn(p.x-d.dx);e.y=snY(p.y-d.dy);if(LINEA(e.t)){e.x2=sn(p.x-d.dx2);e.y2=snY(p.y-d.dy2)}}
   $('lavsvg').innerHTML=lvSvg(false)});
 const lvFine=()=>{const d=LV.drag,e=LV.el[LV.sel];LV.drag=null;if(d&&d.nuova&&e&&Math.hypot(e.x2-e.x,e.y2-e.y)<12){e.x2=Math.min(316,e.x+40);e.y2=e.y}
   // dopo aver messo un pezzo, il prossimo tocco ne mette un altro: la selezione resta solo in «Sposta» o per frecce e corde da ritoccare
@@ -2696,13 +2701,13 @@ const bozzaDaTesto=txt=>{const s=' '+String(txt||'').toLowerCase().normalize('NF
     coppie=ha(/ (a|in) coppi| coppie /),sparsi=ha(/ spars| liberamente | per tutto (il campo|lo spazio)| in tutto (il campo|lo spazio)| liberi nel| per la palestra /),
     ruolo=ha(/ cacciator| lupo | acchiappa| insegnante | maestr| capo | guardia| strega| gatto | volpe | contadino| pescator| re | regina | squalo | mago | orso /),centro=ha(/ al centro | in mezzo | nel mezzo /),
     palla=ha(/ pall[ae] | pallon[ei] | palline | pallina /),molte=ha(/ palloni | palle | palline | una palla (per|a|ogni) | ogni (alunno|bambino|coppia|squadra) (ha )?(una )?pall/),
-    coni=ha(/ cinesin| coni | cono | conetti | birill| paletti /),cerchiO=ha(/ cerchi | cerchietti | hula | cerchio a terra | dentro (il|un) cerchio /),corda=!fune&&ha(/ cord[ae] | funicell/),
+    cines=ha(/ cinesin| dischett/),conet=ha(/ coni | cono | conetti | conetto | birill| paletti /),coni=cines||conet,TC=cines||!conet?'cono':'conetto',cerchiO=ha(/ cerchi | cerchietti | hula | cerchio a terra | dentro (il|un) cerchio /),corda=!fune&&ha(/ cord[ae] | funicell/),
     pett=ha(/ pettorin| casacch/),porte=ha(/ port[ae] | portier| porticin| goal | gol /),meta=ha(/ meta campo | meta del campo | due meta | linea di meta | campo diviso | meta palestra /),
     corsie=ha(/ corsi[ae] /),muove=ha(/ corr| attravers| raggiung| scapp| insegu| tornano | vanno | arriv| si sposta/);
   let sf=porte?'porte':meta?'meta':corsie?'corsie':'libero',forma=true;
   if(fune){sf='meta';el.push({t:'corda',x:105,y:90,x2:215,y2:90});[40,62,84].forEach(x=>P('a',x,90));[236,258,280].forEach(x=>P('b',x,90))}
   else if(cerchioF){const n=8;for(let i=0;i<n;i++){const a=i/n*2*Math.PI-Math.PI/2;P(nsq>=2&&i%2?'b':'a',160+Math.cos(a)*72,90+Math.sin(a)*55)}if(ruolo||centro)P('r',160,90);if(palla)P('palla',ruolo||centro?176:160,90)}
-  else if(fila){const n=Math.max(nsq||2,1),gap=150/n;for(let k=0;k<n;k++){const y=15+gap*(k+.5);[20,42,64].forEach(x=>P(k%2?'b':'a',x,y));P('cono',86,y);P('cono',284,y);F(98,y,270,y)}if(palla)P('palla',64,15+gap*.5-14)}
+  else if(fila){const n=Math.max(nsq||2,1),gap=150/n;for(let k=0;k<n;k++){const y=15+gap*(k+.5);[20,42,64].forEach(x=>P(k%2?'b':'a',x,y));P(TC,86,y);P(TC,284,y);F(98,y,270,y)}if(palla)P('palla',64,15+gap*.5-14)}
   else if(coppie){[[80,50],[80,130],[240,50],[240,130]].forEach(([x,y],i)=>{P('a',x-18,y);P('b',x+18,y);if(palla)P('palla',x,y)})}
   else if(sparsi||(ruolo&&!nsq)){const L=[[50,40],[120,58],[205,36],[272,62],[64,122],[148,140],[232,118],[282,146]];L.forEach(([x,y],i)=>P(nsq>=2&&i%2?'b':'a',x,y));if(ruolo){P('r',160,90);if(muove)F(150,82,128,66)}if(palla&&!molte)P('palla',64,105)}
   else if(nsq>=2){if(nsq===2){[40,73,107,140].forEach(y=>{P('a',60,y);P('b',260,y)});if(muove){F(74,73,140,73);F(246,107,180,107)}}
@@ -2711,7 +2716,7 @@ const bozzaDaTesto=txt=>{const s=' '+String(txt||'').toLowerCase().normalize('NF
   else forma=false;
   let oggetti=0;
   if(palla){oggetti++;if(!el.some(e=>e.t==='palla')){if(molte)[[50,28],[160,152],[270,28]].forEach(([x,y])=>P('palla',x,y));else P('palla',forma?160:160,forma&&!(cerchioF||ruolo)?90:150)}}
-  if(coni&&!fila){oggetti++;[[30,28],[290,28],[30,152],[290,152]].forEach(([x,y])=>P('cono',x,y))}
+  if(coni&&!fila){oggetti++;[[30,28],[290,28],[30,152],[290,152]].forEach(([x,y])=>P(TC,x,y));if(cines&&conet)[[30,90],[290,90]].forEach(([x,y])=>P('conetto',x,y))}
   if(cerchiO){oggetti++;[130,160,190].forEach(x=>P('cerchio',x,cerchioF?166:28))}
   if(corda){oggetti++;el.push({t:'corda',x:110,y:160,x2:210,y2:160})}
   if(pett){oggetti++;P('pett',24,24);P('pett',40,24)}
@@ -3726,7 +3731,7 @@ const GUIDA=[
   {q:'Come sfoglio i giochi come carte?',a:'Nella pagina iniziale tocca <b>Sfoglia i giochi come carte</b>. Ogni carta è un gioco: trascinala a <b>destra</b> (o tocca la stella) per salvarla nei preferiti, a <b>sinistra</b> (o tocca ✕) per passare. Tocca la carta per <b>girarla</b> e leggere come si gioca. <b>Indietro</b> torna alla carta di prima. Se hai scelto dei filtri, sfogli solo quei giochi. La volta dopo ripartono prima le carte che non hai ancora visto. Anche <b>Sorpresa</b> ti mostra subito una carta a caso: tocca il dado per averne un\'altra.',go:vaiHome,sel:'.crhome'},
   {q:'Cosa indicano i cerchi nella pagina iniziale?',a:'Il numero al centro è quanti giochi ci sono. La parte colorata del cerchio di <b>Giochi</b> mostra quanti ne hai già usato quest\'anno con le tue classi (quelli segnati in <b>Svolto in</b>); quella di <b>Preferiti</b>, quanti dei tuoi preferiti hai usato. Il cerchio di <b>Nuovi</b> si colora quando ci sono giochi nuovi. Tocca un cerchio per vedere quei giochi.',go:vaiHome,sel:'.stats'},
   {q:'Cosa sono i consigli per le mie classi?',a:'Ludarium guarda i giochi che hai segnato in <b>Svolto in</b> e ti suggerisce come variare: obiettivi che con una classe non lavori da tempo, giochi che non fai da più di un mese, giochi simili a uno che ripeti spesso. In <b>Home</b> trovi un consiglio al giorno (lo chiudi con la <b>×</b>); in <b>Le mie classi</b>, toccando una classe, vedi tutti i suoi consigli. Tocca il nome di un gioco per aprirlo. Più segni i giochi svolti, più i consigli sono precisi.',go:()=>{vista='classi';aperto=null;render()},sel:['.cons','.tab[data-v="classi"]','#bnav [data-bn="classi"]']},
-  {q:'Come aggiungo un disegno al mio gioco?',a:'Quando crei o modifichi un gioco, al passo <b>Disegno e sport</b> tocca <b>Disegna il campo</b>. Scegli il campo (libero, metà campo, con le porte, corsie), poi tocca un pulsante e tocca il campo per mettere alunni della squadra A (arancioni) o B (azzurri), insegnante, palle, cinesini, cerchi e pettorine. Per frecce e corde trascina il dito. Con <b>Sposta</b> tocchi un elemento e lo trascini o lo elimini; <b>Indietro</b> annulla l\'ultima mossa. Alla fine premi <b>Usa questo disegno</b> e salva il gioco. Se hai già scritto il gioco, spesso trovi una <b>bozza preparata dal tuo testo</b>: tocca <b>Usala e sistemala</b> e correggila. Puoi riaprire il disegno quando vuoi per cambiarlo. In alternativa puoi caricare una foto del tuo disegno fatto a mano (senza alunni riconoscibili).'},
+  {q:'Come aggiungo un disegno al mio gioco?',a:'Quando crei o modifichi un gioco, al passo <b>Disegno e sport</b> tocca <b>Disegna il campo</b>. Scegli il campo (libero, metà campo, con le porte, corsie), poi tocca un pulsante e tocca il campo per mettere alunni della squadra A (arancioni) o B (azzurri), insegnante, palle, cinesini (i dischetti piatti), conetti, cerchi e pettorine. Gli elementi si allineano da soli su una griglia invisibile, così file e righe vengono dritte. Per frecce e corde trascina il dito. Con <b>Sposta</b> tocchi un elemento e lo trascini o lo elimini; <b>Indietro</b> annulla l\'ultima mossa. Alla fine premi <b>Usa questo disegno</b> e salva il gioco. Se hai già scritto il gioco, spesso trovi una <b>bozza preparata dal tuo testo</b>: tocca <b>Usala e sistemala</b> e correggila. Puoi riaprire il disegno quando vuoi per cambiarlo. In alternativa puoi caricare una foto del tuo disegno fatto a mano (senza alunni riconoscibili).'},
   {q:'Come voto un gioco?',a:'Alla fine della <b>Modalità lezione</b> compare <b>Com\'è andata?</b>: tocca da 1 a 5 stelle e premi <b>Salva</b>. Puoi votare o cambiare voto anche in fondo alla scheda del gioco, alla voce <b>Il tuo voto</b>, dove vedi le stelle che hai dato. Il voto lo vedete solo tu e l\'amministratore.',go:apriPrimo,sel:IN_G('.voto')},
   {q:'Ho dimenticato la password: cosa faccio?',a:'Chiedi all\'amministratore di <b>reimpostarla</b>. Poi entri con <b>lo stesso codice</b> e ne crei una nuova: preferiti, note, voti e Le mie classi restano.'},
   {q:'Come scrivo un appunto su un gioco?',a:'Apri il gioco e scorri fino a <b>Le mie note</b>. Scrivi quello che vuoi: si salva da solo e lo vedi solo tu. Lo ritrovi anche in modalità lezione.',go:apriPrimo,sel:IN_G('.nota textarea')},
@@ -4486,7 +4491,7 @@ if(ONLINE){ONLH=ONL;$('app').hidden=true;$('login').hidden=true;$('notaprova').h
 /* ---------- aggiornamenti senza domande: la nuova versione si usa e basta ----------
    Ogni aggiornamento: cambiare APP_VER e scrivere in NOVITA una frase. Nessuna conferma, nessuna nuova accettazione
    (l'informativa si fa riaccettare SOLO se cambia davvero il modo di usare i dati: in quel caso si cambia PRIV_TS). */
-const APP_VER='2026.12.29.1230',NOVITA='';
+const APP_VER='2026.12.30.1023',NOVITA='';
 setTimeout(()=>{try{const v=leggi('bacheca-versione',null);if(utente&&v&&v!==APP_VER&&NOVITA)toast('Ludarium si è aggiornato. '+NOVITA);scrivi('bacheca-versione',APP_VER)}catch(e){}},1500);
 }
 </script>
